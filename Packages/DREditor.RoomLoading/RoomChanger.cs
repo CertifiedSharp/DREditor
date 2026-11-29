@@ -6,7 +6,6 @@ using DREditor.Progressing.Handling;
 using DREditor.Services;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -23,8 +22,7 @@ namespace DREditor.RoomLoading
         /// <summary>
         ///
         /// </summary>
-        [Header("")]
-        [Divider]
+
         [Tooltip("")]
         [SerializeField] protected BoolWithEvent inLoading = null;
 
@@ -64,12 +62,6 @@ namespace DREditor.RoomLoading
         [Tooltip("")]
         [SerializeField] protected StringWithEvent currentObjectiveName = null;
 
-        /// <summary>
-        ///
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
-
 
         /// <summary>
         ///
@@ -93,7 +85,7 @@ namespace DREditor.RoomLoading
 
 
         /// <inheritdoc/>
-        public override void ChangeRoom(Gate destination, ScriptableObject options = null)
+        public override void ChangeRoom(GateBase destination, ScriptableObject options = null)
             => StartCoroutine(ChangeRoomRoutine(destination, (RoomLoadOptionsAsset)options));
 
         /// <summary>
@@ -101,7 +93,7 @@ namespace DREditor.RoomLoading
         /// </summary>
         /// <param name="destination"></param>
         /// <param name="options"></param>
-        protected virtual IEnumerator ChangeRoomRoutine(Gate destination, RoomLoadOptionsAsset options = null)
+        protected virtual IEnumerator ChangeRoomRoutine(GateBase destination, RoomLoadOptionsAsset options = null)
         {
             UnityEngine.Debug.Log($"REPORT: {ToString()}: Starting room change.");
 
@@ -189,46 +181,11 @@ namespace DREditor.RoomLoading
         }
 
         /// <summary>
-        ///
+        /// 
         /// </summary>
-        public override void AssignDestinationPosition()
-        {
-            if (options != null && options.toWaypoint > -1 && options.toWaypoint < destination.fastTravelMarkers.Count)
-                SetSpawnAtWaypoint();
-            else
-                SetSpawnAtFromGate();
-        }
+        public override void AssignDestinationPosition() => SetSpawnPositionAndRotation(ObtainDestinationPosition());
 
-        /// <summary>
-        ///
-        /// </summary>
-        protected virtual void SetSpawnAtWaypoint()
-        {
-            Waypoint waypoint = destination.fastTravelMarkers[options.toWaypoint];
-
-            SetSpawnPositionAndRotation(waypoint.position, waypoint.rotation);
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        protected virtual void SetSpawnAtFromGate()
-        {
-            GateFrom fromG = destination.GetFromLocation(SceneManager.GetActiveScene().name);
-
-            if (fromG != null)
-                SetSpawnPositionAndRotation(fromG.position, fromG.rotation);
-            else
-                SetSpawnPositionAndRotation(Vector3.zero, Vector3.zero);
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="position"></param>
-        /// <param name="rotation"></param>
-        protected virtual void SetSpawnPositionAndRotation(Vector3 position, Vector3 rotation)
-            => playerSpawnPoint.SetValue(new(position, Quaternion.Euler(rotation)));
+        
 
         /// <summary>
         ///
@@ -275,11 +232,17 @@ namespace DREditor.RoomLoading
         {
             variantScene = null;
 
-            if (destination.GetGateVariantDuring(currentChapterIndex.Value, objectiveName) is string resultScene &&
+            if (GetVariantContainer().GetGateVariantDuring(currentChapterIndex.Value, objectiveName) is string resultScene &&
                 !string.IsNullOrEmpty(resultScene))
                 variantScene = resultScene;
 
             return variantScene != null;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected virtual IGateVariantContainer GetVariantContainer() => destination as IGateVariantContainer;
     }
 }

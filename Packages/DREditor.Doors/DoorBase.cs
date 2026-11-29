@@ -307,6 +307,6 @@ namespace DREditor.Doors
         }
 
         /// <inheritdoc/>
-        public virtual Gate GetSetGateway() => setGateway;
+        public virtual IGate GetSetGateway() => setGateway;
     }
 }

@@ -78,7 +78,7 @@ namespace DREditor.RoomLoading
         {
             inTPFD.RemoveListener(ToTPFDRoom);
 
-            if (gateDatabase.GetArea(SceneManager.GetActiveScene().name).isTPFD && !inTPFD.Value)
+            if (gateDatabase.GetArea(SceneManager.GetActiveScene().name).IsTPFD && !inTPFD.Value)
                 inTPFD.SetValue(true);
 
             if (inThreeDMode.Value && inDialogue.Value)

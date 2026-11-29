@@ -148,8 +148,8 @@ namespace DREditor.DebugTesting
 
             ServiceLocator.GetService<RoomLoaderBase>().AllowRoomsToLoad();
 
-            if (GoToScene == "" && toGate != null)
-                GoToScene = toGate.ToAreaName;
+            if (string.IsNullOrEmpty(GoToScene))
+                GoToScene = toGate?.As<IGate>()?.ToAreaName;
 
             SceneManager.LoadSceneAsync(GoToScene);
 
@@ -161,16 +161,17 @@ namespace DREditor.DebugTesting
         /// <summary>
         ///
         /// </summary>
-        /// <param name="fromG"></param>
-        protected virtual void OverrideFromGate(GateFrom fromG)
+        /// <param name="spawnPoint"></param>
+        protected virtual void OverrideFromGate(ISpawnPoint spawnPoint)
         {
-            if (fromG != null)
-                UnityEngine.Debug.Log($"{ToString()}: OverrideFromGate: FromG was Null , most likely TPFD Area");
+            if (spawnPoint != null)
+                UnityEngine.Debug.Log($"REPORT: {nameof(DebugTester)}: OverrideFromGate: FromG was Null , most likely TPFD Area");
 
-            if (fromG != null)
-                playerSpawnPoint.SetValue(new(fromG.position, Quaternion.Euler(fromG.rotation)));
-            else
-                playerSpawnPoint.SetValue(new(Vector3.zero, Quaternion.Euler(Vector3.zero)));
+            Vector3 position = spawnPoint != null ? spawnPoint.Position : Vector3.zero;
+
+            Vector3 rotation = spawnPoint != null ? spawnPoint.Rotation : Vector3.zero;
+
+            playerSpawnPoint.SetValue(new(position, Quaternion.Euler(rotation)));
         }
     }
 }

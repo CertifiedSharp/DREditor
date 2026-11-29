@@ -4,7 +4,6 @@ using DREditor.Gates;
 using DREditor.Services;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 namespace DREditor.RoomLoading
@@ -52,12 +51,12 @@ namespace DREditor.RoomLoading
             // Added 8-27-2024 because going dorm hallway ch 1 free time, laundromat tp, then leaving, 
             // always had sprite billboard looking where the player last was.
 
-            Gate changerDestination = ServiceLocator.GetService<RoomChangerBase>().GetDestination();
+            GateBase changerDestination = ServiceLocator.GetService<RoomChangerBase>().GetDestination();
 
-            Gate destination = changerDestination != null ? 
-                changerDestination : gateDatabase.GetArea(SceneManager.GetActiveScene().name);
+            GateBase destination = changerDestination != null ? 
+                changerDestination : gateDatabase.GetArea();
 
-            if (destination != null && !destination.isTPFD && !isLoadingFile.Value)
+            if (destination != null && !destination.IsTPFD && !isLoadingFile.Value)
                 inThreeDMode.SetValue(true);
         }
     }

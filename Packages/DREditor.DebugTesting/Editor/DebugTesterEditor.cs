@@ -4,7 +4,6 @@ using DREditor.Editor.Utility;
 using DREditor.Gates;
 using DREditor.Progressing;
 using DREditor.RoomBuilding;
-using DREditor.Utility;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -167,7 +166,7 @@ namespace DREditor.DebugTesting.Editor
                     tester.SetToGate(gateIndex, (Gate)gateDatabase.Areas[tester.toGateIdx]);
 
 
-                if (tester.toGate != null && tester.toGate.isTPFD)
+                if (tester.toGate != null && ((GateBase)tester.toGate).IsTPFD)
                     EditorGUILayout.LabelField("TPFD Room", GUILayout.MaxWidth(100));
             }
 
@@ -179,19 +178,19 @@ namespace DREditor.DebugTesting.Editor
         /// </summary>
         protected virtual void DisplayInvestigationGates()
         {
-            if (tester.toGate == null || tester.toGate.fromLocations.Count == 0)
+            if (tester.toGate == null || tester.toGate.Values.Count == 0)
                 return;
 
             string toScene = "";
 
             int investigationGateIndex = -1;
 
-            if (tester.toGate.HasMany(out List<InvestigationGate> investigationGates))
+            if (tester.toGate.As<IDynamicCollection>().HasMany(out List<InvestigationGate> investigationGates))
             {
                 EditorGUILayout.LabelField("Inv Gate: ", GUILayout.MaxWidth(100));
 
                 string[] investigationGateNames = ContainerUtil
-                    .PrependedList(investigationGates.Select(invGate => invGate.sceneName).ToArray(), "None");
+                    .PrependedList(investigationGates.Select(invGate => invGate.SceneName).ToArray(), "None");
 
                 if (investigationGateNames.Length > 0)
                 {
@@ -201,7 +200,7 @@ namespace DREditor.DebugTesting.Editor
                     nameIndexes, GUILayout.MaxWidth(130));
 
                     toScene = tester.invGateIdx == -1 ?
-                        "" : investigationGates[tester.invGateIdx].sceneName;
+                        "" : investigationGates[tester.invGateIdx].SceneName;
                 }
             }
 
@@ -213,15 +212,15 @@ namespace DREditor.DebugTesting.Editor
         /// </summary>
         protected virtual void DisplayFromGate()
         {
-            if (tester.toGate == null || tester.toGate.fromLocations.Count == 0)
+            if (tester.toGate == null || tester.toGate.Values.Count == 0)
                 return;
 
-            var locationList = tester.toGate.fromLocations;
+            var locationList = tester.toGate.Values;
 
             EditorGUILayout.LabelField("Coming From: ", GUILayout.MaxWidth(100));
 
             var fromGateNames = ContainerUtil
-                .PrependedList(locationList.Select(fromGate => fromGate.gateFrom.ToAreaName).ToArray(), "None");
+                .PrependedList(locationList.Select(fromGate => fromGate.Gate.ToAreaName).ToArray(), "None");
 
             int fromGateIndex = tester.fromGateIdx;
 
@@ -234,7 +233,7 @@ namespace DREditor.DebugTesting.Editor
                 fromGateNames.Length != 0 &&
                 fromGateIndex != -1;
 
-            tester.SetFromGate(fromGateIndex, validFromGateIndex ? locationList[fromGateIndex] : null);
+            tester.SetFromGate(fromGateIndex, (GateFrom)(validFromGateIndex ? locationList[fromGateIndex] : null));
 
             GUILayout.Space(10);
         }
@@ -321,7 +320,7 @@ namespace DREditor.DebugTesting.Editor
         /// <returns></returns>
         protected virtual bool DisplayBuilder(out RoomStateBuilder builder)
         {
-            string builderName = tester.GoToScene != "" ? tester.GoToScene : tester.toGate.ToAreaName;
+            string builderName = tester.GoToScene != "" ? tester.GoToScene : ((IGate)tester.toGate).ToAreaName;
 
             builder = null;
 

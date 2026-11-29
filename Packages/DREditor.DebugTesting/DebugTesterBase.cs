@@ -44,7 +44,7 @@ namespace DREditor.DebugTesting
         ///
         /// </summary>
         [HideInInspector]
-        public Gate toGate = null;
+        public IFromLocationCollection toGate = null;
 
         /// <summary>
         ///
@@ -56,7 +56,8 @@ namespace DREditor.DebugTesting
         ///
         /// </summary>
         [HideInInspector]
-        public GateFrom fromGate = null;
+        [SerializeReference]
+        public ISpawnPoint fromGate = null;
 
         /// <summary>
         ///
@@ -124,7 +125,7 @@ namespace DREditor.DebugTesting
         /// </summary>
         /// <param name="fromGateIdx"></param>
         /// <param name="fromGate"></param>
-        public virtual void SetFromGate(int fromGateIdx, GateFrom fromGate)
+        public virtual void SetFromGate(int fromGateIdx, ISpawnPoint fromGate)
         {
             this.fromGateIdx = fromGateIdx;
 

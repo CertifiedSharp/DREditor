@@ -60,13 +60,13 @@ namespace DREditor.RoomLoading
         ///
         /// </summary>
         [Tooltip("")]
-        [SerializeField] Gate debugToGate = null;
+        [SerializeField] GateBase debugToGate = null;
 
         /// <summary>
         ///
         /// </summary>
         [Tooltip("")]
-        [SerializeField] Gate debugFromGate = null;
+        [SerializeField] GateBase debugFromGate = null;
 
 
         /// <summary>
@@ -101,38 +101,37 @@ namespace DREditor.RoomLoading
                 DebugTestOnLoad();
 
             if (debugLoadPositionFromGate)
-                DebugLoadPositionFromGate(debugToGate, debugFromGate);
+                DebugLoadPositionFromGate();
         }
 
         /// <summary>
         ///
         /// </summary>
-        /// <param name="debugToGate"></param>
-        /// <param name="debugFromGate"></param>
-        protected virtual void DebugLoadPositionFromGate(Gate debugToGate, Gate debugFromGate)
+        protected virtual void DebugLoadPositionFromGate()
         {
             if (debugToGate != null && debugFromGate != null)
                 roomChanger.SetDestination(debugToGate);
             else
                 UnityEngine.Debug.LogError($"ALERT: ERROR: {ToString()}: Debugging when DebugToGate or FromGate hasn't been filled!");
 
-            GateFrom fromG = debugToGate.GetFromLocation(debugFromGate);
-
-            if (fromG != null)
-                SetSpawnPositionAndRotation(fromG.position, fromG.rotation);
-            else
-                SetSpawnPositionAndRotation(Vector3.zero, Vector3.zero);
+            if (debugToGate is IFromLocationCollection fromLocations)
+                SetSpawnPositionAndRotation(fromLocations.GetFrom(debugFromGate));
 
             onSetPlayerState.Raise();
         }
 
         /// <summary>
-        ///
+        /// 
         /// </summary>
-        /// <param name="position"></param>
-        /// <param name="rotation"></param>
-        protected virtual void SetSpawnPositionAndRotation(Vector3 position, Vector3 rotation)
-            => playerSpawnPoint.SetValue(new(position, Quaternion.Euler(rotation)));
+        /// <param name="spawnPoint"></param>
+        protected virtual void SetSpawnPositionAndRotation(ISpawnPoint spawnPoint)
+        {
+            Vector3 position = spawnPoint != null ? spawnPoint.Position : Vector3.zero;
+
+            Vector3 rotation = spawnPoint != null ? spawnPoint.Rotation : Vector3.zero;
+
+            playerSpawnPoint.SetValue(new(position, Quaternion.Euler(rotation)));
+        }
 
         /// <summary>
         ///

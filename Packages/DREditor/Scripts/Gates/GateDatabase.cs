@@ -1,7 +1,7 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor.
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace DREditor.Gates
 {
@@ -17,7 +17,9 @@ namespace DREditor.Gates
         public List<string> gatelessLocations = new() { "GYM_Start" };
 
 
-        public Gate GetArea(string scene)
+        public virtual GateBase GetArea() => GetArea(SceneManager.GetActiveScene().name);
+
+        public virtual GateBase GetArea(string scene)
         {
             foreach (GateBase gate in Areas)
             {

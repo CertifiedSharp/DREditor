@@ -12,6 +12,6 @@ namespace DREditor.Gates
         ///
         /// </summary>
         /// <returns></returns>
-        Gate GetSetGateway();
+        IGate GetSetGateway();
     }
 }

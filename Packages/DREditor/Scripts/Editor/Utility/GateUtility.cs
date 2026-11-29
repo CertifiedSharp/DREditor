@@ -47,13 +47,16 @@ namespace DREditor.Editor.Utility
 
                     var holders = UnityEngine.Object.FindObjectsByType<MonoBehaviour>().OfType<IGateHolder>().ToArray().Cast<MonoBehaviour>();
 
-                    GateBase closestDoorGate = ((IGateHolder)GetClosestObject(player.transform.position, holders.ToArray())).GetSetGateway();
+                    GateBase closestDoorGate = ((IGateHolder)GetClosestObject(player.transform.position, holders.ToArray()))
+                        .GetSetGateway()
+                        .As<GateBase>();
 
                     Gate currentArea = GateUtility.GetCurrentArea();
 
                     if (CheckIf(closestDoorGate != null, failReason: "The closest door to the player could not be found.") &&
                         CheckIf(currentArea != null, failReason: "A Gate for this scene could not be found."))
-                        currentArea.fromLocations.Add(new(closestDoorGate, player.transform.position, player.transform.eulerAngles));
+                        currentArea.As<IFromLocationCollection>()?.Values
+                            .Add(new GateFrom(closestDoorGate, player.transform.position, player.transform.eulerAngles));
                     else
                         return;
 
@@ -61,7 +64,7 @@ namespace DREditor.Editor.Utility
 
                     Selection.activeObject = currentArea;
 
-                    UnityEngine.Debug.Log("Setting Gate Location Complete");
+                    UnityEngine.Debug.Log("REPORT: Setting Gate Location Complete");
                 }
                 catch (Exception exception)
                 {
@@ -84,17 +87,17 @@ namespace DREditor.Editor.Utility
         {
             T bestTarget = null;
 
-            float closestDistanceSqr = Mathf.Infinity;
+            float closestDistance = Mathf.Infinity;
 
             foreach (T potentialTarget in enemies)
             {
                 Vector3 directionToTarget = potentialTarget.transform.position - currentPosition;
 
-                float dSqrToTarget = directionToTarget.sqrMagnitude;
+                float squaredLengthToTarget = directionToTarget.sqrMagnitude;
 
-                if (dSqrToTarget < closestDistanceSqr)
+                if (squaredLengthToTarget < closestDistance)
                 {
-                    closestDistanceSqr = dSqrToTarget;
+                    closestDistance = squaredLengthToTarget;
 
                     bestTarget = potentialTarget;
                 }

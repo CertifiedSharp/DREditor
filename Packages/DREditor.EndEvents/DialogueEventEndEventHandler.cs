@@ -15,13 +15,10 @@ namespace DREditor.EndEvents
         /// <inheritdoc/>
         public virtual bool EvaluateEndEvent<T>(DialogueBase<T> currentDialogue, Action<DialogueCore[]> interruptDialogue) where T : Line
         {
-            if (currentDialogue is IEndEventCollection container)
-            {
-                var dialogueEndEvent = container.GetEndEvent<DialogueEventEndEvent>();
-
+            if (currentDialogue is IEndEventCollection container &&
+                container.GetEndEvent<DialogueEventEndEvent>() is DialogueEventEndEvent dialogueEndEvent)
                 foreach (var dialogueEvent in dialogueEndEvent.DialogueEvents)
                     dialogueEvent.TriggerDialogueEvent();
-            }
 
             return false;
         }

@@ -54,7 +54,7 @@ namespace DREditor.RoomLoading
         /// <summary>
         ///
         /// </summary>
-        protected Gate teleportGate;
+        protected GateBase teleportGate;
 
 
         /// <inheritdoc/>
