@@ -4,38 +4,45 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Scripting.APIUpdating;
 using UnityEngine.Serialization;
 
 namespace DREditor.Gates
 {
     /// <summary>
-    /// 
+    /// Represents a gateway to a specified scene, containing info on where to put the player depending on where the player is coming from, <br/>
+    /// and dynamic data to allow the game to divert the player to specific scenes depending on situations.
     /// </summary>
-    [Serializable]
+    [ClassHeader(nameof(GateBase) + ", " + nameof(IGate) + nameof(IGateIdentifiable) + ", " + nameof(IGateVariantContainer) + ", \n" + 
+        nameof(IDynamicCollection<IGateData>) + " of type: " + nameof(IGateData) + ", \n" + 
+        nameof(IMutableCollection<ISpawnPoint>) + " of type: " + nameof(ISpawnPoint) + ", \n" +
+        nameof(IFromLocationCollection) + "/" + nameof(IMutableCollection<IFromLocation>) + " of type: " + nameof(IFromLocation) +
+        "\n\nRepresents a gateway to a specified scene, containing info on where to put the player depending on where the player is coming from," +
+        "and dynamic data to allow the game to divert the player to specific scenes depending on situations.")]
     [CreateAssetMenu(menuName = "DREditor/Gates/Gate", fileName = "Gate")]
+    [Serializable]
     public class Gate : GateBase, IDynamicCollection<IGateData>, IMutableCollection<ISpawnPoint>, 
         IFromLocationCollection, IGateVariantContainer
     {
         /// <summary>
-        /// 
+        /// The list of positions and rotations to set the player coupled with 
+        /// another gate to represent where to place the player when coming from that gate.
         /// </summary>
-        [Header("")]
-        [Tooltip("")]
+        [Tooltip("The list of positions and rotations to set the player coupled with " +
+            "another gate to represent where to place the player when coming from that gate.")]
         [FormerlySerializedAs("fromLocationList")]
-        public List<GateFrom> fromLocations = new(); // Thank you Leo For the reminder ;)
+        [SerializeField] protected List<GateFrom> fromLocations = new(); // Thank you Leo For the reminder ;)
 
         /// <summary>
-        /// 
+        /// List of positions and rotations intended to be used for fast travel teleport positions.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("List of positions and rotations intended to be used for fast travel teleport positions.")]
         [SerializeField] protected List<Waypoint> fastTravelMarkers = new();
 
         /// <summary>
-        /// 
+        /// The list of different kinds of classes implementing <see cref="IGateData"/> that allow for this gate to move to other scenes.
         /// </summary>
-        [Tooltip("")]
         [SelectType]
+        [Tooltip("The list of different kinds of classes implementing IGateData that allow for this gate to move to other scenes.")]
         [SerializeReference] protected List<IGateData> gateDatas = new();
 
 
@@ -86,369 +93,16 @@ namespace DREditor.Gates
         /// <inheritdoc/>
         public virtual IFromLocation GetFrom(string roomName = "")
         {
-            roomName ??= SceneManager.GetActiveScene().name;
+            if (string.IsNullOrEmpty(roomName))
+                roomName = SceneManager.GetActiveScene().name;
 
             foreach (GateFrom from in fromLocations)
-                if (from.Gate.IsGateFor(roomName))
+                if (from.Gate.As<IGateIdentifiable>().IsGateFor(roomName))
                     return from;
 
             UnityEngine.Debug.Log($"REPORT: From Location for {roomName} not found in {ToAreaName}");
 
             return null;
         }
-
-        /// <inheritdoc/>
-        public virtual IFromLocation GetFrom(IGate gate)
-        {
-            if (gate is GateBase gateBase &&
-                fromLocations.Where(fromLocation => fromLocation.Gate == gateBase)?.First() is GateFrom gateFrom)
-                return gateFrom;
-
-            UnityEngine.Debug.Log($"REPORT: From Location for {gate.ToAreaName} not found in {ToAreaName}");
-
-            return null;
-        }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable]
-    public class GateFrom : IFromLocation
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected GateBase gateFrom = null;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected Vector3 position;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected Vector3 rotation;
-
-
-        /// <inheritdoc/>
-        public virtual GateBase Gate => gateFrom;
-
-        /// <inheritdoc/>
-        public virtual Vector3 Position => position;
-
-        /// <inheritdoc/>
-        public virtual Vector3 Rotation => rotation;
-
-
-        public GateFrom() { }
-
-        public GateFrom(GateBase gateFrom, Vector3 position, Vector3 rotation)
-        {
-            this.gateFrom = gateFrom;
-
-            this.position = position;
-
-            this.rotation = rotation;
-        }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public interface IGateVariantContainer
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="chapter"></param>
-        /// <param name="objectiveName"></param>
-        /// <returns></returns>
-        string GetGateVariantDuring(int chapter, string objectiveName);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    public interface IMutableCollection<T>
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        IList<T> Values { get; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="index"></param>
-        /// <returns></returns>
-        T this[int index] { get; }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable]
-    public class Waypoint : ISpawnPoint
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected Vector3 position;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected Vector3 rotation;
-
-
-        /// <inheritdoc/>
-        public virtual Vector3 Position => position;
-
-        /// <inheritdoc/>
-        public virtual Vector3 Rotation => rotation;
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public interface IFromLocationCollection : IMutableCollection<IFromLocation>
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="roomName"></param>
-        /// <returns></returns>
-        IFromLocation GetFrom(string roomName = "");
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="gate"></param>
-        /// <returns></returns>
-        IFromLocation GetFrom(IGate gate);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public interface IFromLocation : ISpawnPoint
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        GateBase Gate { get; }
-    }
-
-    /// <summary>
-    /// Interface for data that contains a position and rotation to update the players transform.
-    /// </summary>
-    public interface ISpawnPoint
-    {
-        /// <summary>
-        /// The position to spawn the player at.
-        /// </summary>
-        Vector3 Position { get; }
-
-        /// <summary>
-        /// The rotation as euler angles to spawn the player at.
-        /// </summary>
-        Vector3 Rotation { get; }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [MovedFrom(true, sourceClassName: "InvGate")]
-    [Serializable]
-    public class InvestigationGate : GateVariantBase
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected int chapter;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected string sceneName;
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public virtual string SceneName => sceneName;
-
-
-        /// <inheritdoc/>
-        public override bool IsGateFor(string scene) => sceneName == scene;
-
-        /// <inheritdoc/>
-        public override bool IsVariantDuring(int chapter, string objectiveName, out string sceneName)
-        {
-            bool result = this.chapter == chapter;
-
-            sceneName = result ? this.sceneName : null;
-
-            return result;
-        }
-    }
-
-
-    
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable]
-    public class VariantGate : GateVariantBase
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected int chapter = 0;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected string objectiveName;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected string sceneName;
-
-
-        /// <inheritdoc/>
-        public override bool IsGateFor(string scene) => sceneName == scene;
-
-
-        /// <inheritdoc/>
-        public override bool IsVariantDuring(int chapter, string objectiveName, out string sceneName) =>
-            (sceneName = GetSceneFor(chapter, objectiveName)) != null;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="chapter"></param>
-        /// <param name="objectiveName"></param>
-        /// <returns></returns>
-        protected virtual string GetSceneFor(int chapter, string objectiveName) => 
-            SceneNameValid() && ProgressionMatches(chapter, objectiveName) ? sceneName : null;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="chapter"></param>
-        /// <param name="objectiveName"></param>
-        /// <returns></returns>
-        protected virtual bool ProgressionMatches(int chapter, string objectiveName) => 
-            this.chapter == chapter && this.objectiveName == objectiveName;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        protected virtual bool SceneNameValid() => !string.IsNullOrEmpty(sceneName);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable]
-    public abstract class GateVariantBase : IGateData, IGateVariant, IGateIdentifiable
-    {
-        /// <inheritdoc/>
-        public abstract bool IsGateFor(string scene);
-
-        /// <inheritdoc/>
-        public abstract bool IsVariantDuring(int chapter, string objective, out string sceneName);
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable]
-    public abstract class GateBase : ScriptableObject, IGateIdentifiable, IGate
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected string toAreaName;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected bool isTPFD = false;
-
-
-        /// <inheritdoc/>
-        public virtual string ToAreaName { get => toAreaName; set => toAreaName = value; }
-
-        /// <inheritdoc/>
-        public virtual bool IsTPFD { get => isTPFD; }
-
-
-        /// <inheritdoc/>
-        public virtual bool IsGateFor(string scene) => ToAreaName == scene;
-    }
-
-    /// <summary>
-    /// Data that represents a specific scene in the game.
-    /// </summary>
-    public interface IGate
-    {
-        /// <summary>
-        /// The name of the scene this gate represents.
-        /// </summary>
-        string ToAreaName { get; set; }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public interface IGateIdentifiable
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="scene"></param>
-        /// <returns></returns>
-        bool IsGateFor(string scene);
-    }
-
-    /// <summary>
-    /// The interface that all dynamic gate data must inherit from. <br/>
-    /// It is assumed that all gate data will have some sort of affect on the evaluation on what scene a gate will direct the player to.
-    /// </summary>
-    public interface IGateData : IGateIdentifiable { }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    public interface IGateVariant
-    {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="chapter"></param>
-        /// <param name="objectiveName"></param>
-        /// <param name="sceneName"></param>
-        /// <returns></returns>
-        bool IsVariantDuring(int chapter, string objectiveName, out string sceneName);
     }
 }

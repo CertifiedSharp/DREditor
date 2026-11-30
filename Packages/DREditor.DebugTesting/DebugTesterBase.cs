@@ -113,7 +113,7 @@ namespace DREditor.DebugTesting
         /// </summary>
         /// <param name="toGateIdx"></param>
         /// <param name="toGate"></param>
-        public virtual void SetToGate(int toGateIdx, Gate toGate)
+        public virtual void SetToGate(int toGateIdx, IFromLocationCollection toGate)
         {
             this.toGateIdx = toGateIdx;
 

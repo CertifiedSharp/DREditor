@@ -158,12 +158,14 @@ namespace DREditor.DebugTesting.Editor
                 int gateIndex = EditorGUILayout.IntPopup(tester.toGateIdx, gateNames,
                     nameIndexes, GUILayout.MaxWidth(130));
 
-                tester.SetToGate(gateIndex, tester.toGateIdx == -1 ? null : (Gate)gateDatabase.Areas[tester.toGateIdx]);
+                var gate = tester.toGateIdx == -1 ? null : gateDatabase.Areas[tester.toGateIdx].As<IFromLocationCollection>();
+
+                tester.SetToGate(gateIndex, gate);
 
                 if (tester.toGate == null && serializedObject.FindProperty("GoToScene") is SerializedProperty sceneProperty)
                     HandyFields.HardPropertyField("Scene Name: ", sceneProperty);
                 else if (tester.toGateIdx < gateDatabase.Areas.Count && tester.toGateIdx > 0)
-                    tester.SetToGate(gateIndex, (Gate)gateDatabase.Areas[tester.toGateIdx]);
+                    tester.SetToGate(gateIndex, (IFromLocationCollection)gateDatabase.Areas[tester.toGateIdx]);
 
 
                 if (tester.toGate != null && ((GateBase)tester.toGate).IsTPFD)

@@ -1,0 +1,87 @@
+//Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
+using System.Collections.Generic;
+
+namespace DREditor
+{
+    /// <summary>
+    /// Class of extension functions to assist <see cref="IDynamicCollection{T}"/>/<see cref="IDynamicCollection"/>.
+    /// </summary>
+    public static class DynamicCollectionExtensions
+    {
+        /// <summary>
+        /// Checks an <see cref="IDynamicCollection"/> for an object of the specified type <typeparamref name="T"/>.
+        /// </summary>
+        /// <typeparam name="T">The type being searched for.</typeparam>
+        /// <param name="collection">The collection to search through.</param>
+        /// <returns>The first object of the specified type <typeparamref name="T"/>.</returns>
+        public static T Get<T>(this IDynamicCollection collection)
+        {
+            foreach (var data in collection.DynamicDatas)
+                if (data is T soughtData)
+                    return soughtData;
+
+            return default;
+        }
+
+        /// <summary>
+        /// Checks an <see cref="IDynamicCollection"/> for all objects of the specified type <typeparamref name="T"/>.
+        /// </summary>
+        /// <typeparam name="T">The type being searched for.</typeparam>
+        /// <param name="collection">The collection to search through.</param>
+        /// <returns>A list of all objects of the specified type <typeparamref name="T"/>.</returns>
+        public static List<T> GetAll<T>(this IDynamicCollection collection)
+        {
+            List<T> result = new();
+
+            foreach (var data in collection.DynamicDatas)
+                if (data is T soughtData)
+                    result.Add(soughtData);
+
+            return result;
+        }
+
+        /// <summary>
+        /// Checks an <see cref="IDynamicCollection"/> for an object of the specified type <typeparamref name="T"/>.
+        /// </summary>
+        /// <typeparam name="T">The type being searched for.</typeparam>
+        /// <param name="collection">The collection to search through.</param>
+        /// <param name="soughtData">The first found <typeparamref name="T"/> within the collection.</param>
+        /// <returns>True if the first found <typeparamref name="T"/> is not null.</returns>
+        public static bool Has<T>(this IDynamicCollection collection, out T soughtData)
+        {
+            soughtData = default;
+
+            foreach (var data in collection.DynamicDatas)
+                if (data is T foundData)
+                    soughtData = foundData;
+
+            return soughtData is not null;
+        }
+
+        /// <summary>
+        /// Checks an <see cref="IDynamicCollection"/> for any objects of the specified type <typeparamref name="T"/>.
+        /// </summary>
+        /// <typeparam name="T">The type being searched for.</typeparam>
+        /// <param name="collection">The collection to search through.</param>
+        /// <param name="soughtDatas">The list of the found <typeparamref name="T"/> within the collection.</param>
+        /// <returns>True if at least 1 type was found within the collection.</returns>
+        public static bool HasMany<T>(this IDynamicCollection collection, out List<T> soughtDatas)
+        {
+            soughtDatas = new();
+
+            foreach (var data in collection.DynamicDatas)
+                if (data is T foundData)
+                    soughtDatas.Add(foundData);
+
+            return soughtDatas.Count != 0;
+        }
+
+        /// <summary>
+        /// Changes the the object to the specified type <typeparamref name="T"/> and returns it.
+        /// </summary>
+        /// <typeparam name="T">The type to change the object to.</typeparam>
+        /// <param name="obj">The object to change to <typeparamref name="T"/>.</param>
+        /// <returns>The the object as the specified type <typeparamref name="T"/>.</returns>
+        public static T As<T>(this object obj) where T : class => obj as T;
+    }
+}

@@ -115,7 +115,7 @@ namespace DREditor.RoomLoading
                 UnityEngine.Debug.LogError($"ALERT: ERROR: {ToString()}: Debugging when DebugToGate or FromGate hasn't been filled!");
 
             if (debugToGate is IFromLocationCollection fromLocations)
-                SetSpawnPositionAndRotation(fromLocations.GetFrom(debugFromGate));
+                SetSpawnPositionAndRotation(fromLocations.GetFrom(debugFromGate.ToAreaName));
 
             onSetPlayerState.Raise();
         }

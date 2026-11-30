@@ -62,7 +62,7 @@ namespace DREditor.RoomLoading
         /// <summary>
         ///
         /// </summary>
-        protected Gate gateToMove = null;
+        protected GateBase gateToMove = null;
 
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace DREditor.RoomLoading
         ///
         /// </summary>
         /// <param name="o"></param>
-        public virtual void SetGateToMoveTo(object o = null) => gateToMove = (Gate)o;
+        public virtual void SetGateToMoveTo(object o = null) => gateToMove = (GateBase)o;
 
 
         /// <inheritdoc/>

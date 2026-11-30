@@ -27,7 +27,7 @@ namespace DREditor.Doors
         ///
         /// </summary>
         [Tooltip("")]
-        [SerializeField] protected Gate setGateway = null;
+        [SerializeField] protected GateBase setGateway = null;
 
         /// <summary>
         ///

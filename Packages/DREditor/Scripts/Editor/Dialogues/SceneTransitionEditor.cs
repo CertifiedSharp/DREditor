@@ -45,7 +45,7 @@ namespace DREditor.Editor.Dialogues
         /// </summary>
         protected virtual void DisplayGate() => 
             target.AtEnd = HandyFields.UnityField(new GUIContent("Move To At End: ", "The Gate to move to at the end of the dialogue."),
-                (Gates.Gate)target.AtEnd);
+                (Gates.GateBase)target.AtEnd);
     }
 }
 #endif

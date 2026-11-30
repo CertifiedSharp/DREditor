@@ -123,7 +123,7 @@ namespace DREditor.RoomLoading
         /// </summary>
         protected virtual void CheckChangeObjective()
         {
-            Gate progressionGate = (Gate)ServiceLocator.GetService<ProgressionManagerBase>().currentObjective.ProgressionGate;
+            GateBase progressionGate = (GateBase)ServiceLocator.GetService<ProgressionManagerBase>().currentObjective.ProgressionGate;
 
             if (requiredFlagsTriggered.Value && (progressionGate == null || progressionGate == destination))
                 ChangeObjectiveCheckInstanceData();

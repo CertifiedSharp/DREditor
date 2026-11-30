@@ -27,7 +27,7 @@ namespace DREditor.Trials
         /// <summary>
         ///
         /// </summary>
-        public Gate EndGate = null;
+        public GateBase EndGate = null;
 
 
         /// <summary>
@@ -38,6 +38,6 @@ namespace DREditor.Trials
         /// <summary>
         ///
         /// </summary>
-        public virtual void SetEndGate(Gate EndGate) => this.EndGate = EndGate;
+        public virtual void SetEndGate(GateBase EndGate) => this.EndGate = EndGate;
     }
 }
