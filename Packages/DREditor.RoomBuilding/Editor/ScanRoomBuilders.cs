@@ -41,9 +41,9 @@ namespace DREditor.RoomBuilding.Editor
             foreach (RoomStateBuilder builder in builders)
                 ReplaceObjectiveInBuilder(builder, replacement);
 
-            progressionDatabase.Chapters[chapterIndex].Objectives[objectiveIndex] = replacement;
+            progressionDatabase[chapterIndex].Objectives[objectiveIndex] = replacement;
 
-            EditorUtility.SetDirty(progressionDatabase.Chapters[chapterIndex]);
+            EditorUtility.SetDirty(progressionDatabase[chapterIndex]);
 
             AssetDatabase.StopAssetEditing();
         }

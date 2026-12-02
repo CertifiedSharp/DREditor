@@ -77,7 +77,7 @@ namespace DREditor.RoomBuilding.Editor
             {
                 chapterIndex = HandyFields.IntField("Chapter:", chapterIndex, 50, 8, false);
 
-                chapter = progressionDatabase.Chapters[chapterIndex];
+                chapter = progressionDatabase[chapterIndex];
 
                 objectiveIndex = EditorGUILayout.Popup(objectiveIndex, chapter.GetObjectives(), GUILayout.Width(200));
 

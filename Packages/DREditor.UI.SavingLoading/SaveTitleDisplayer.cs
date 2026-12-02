@@ -148,7 +148,7 @@ namespace DREditor.UI.SavingLoading
         /// <returns></returns>
         protected virtual string GetChapter() 
             => progressionDatabase != null ? 
-            progressionDatabase.Chapters[saveDatas.Get<int>(chapterKey)].saveTitle + " ": "";
+            progressionDatabase[saveDatas.Get<int>(chapterKey)].saveTitle + " ": "";
 
         /// <summary>
         ///

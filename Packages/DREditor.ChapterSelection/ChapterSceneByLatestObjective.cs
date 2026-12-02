@@ -105,14 +105,14 @@ namespace DREditor.ChapterSelection
         /// <inheritdoc/>
         public override int GetMaxScene(ChapterSectionBase parentSection)
         {
-            int loadedObjectiveIndex = progressionDatabase.GetObjectiveInt(loadedChapter, loadedCurrentObjective, loadedProgressionIndex);
+            int loadedObjectiveIndex = progressionDatabase.GetObjectiveIndex(loadedChapter, loadedCurrentObjective, loadedProgressionIndex);
 
             if (loadedObjectiveIndex < 0)
                 UnityEngine.Debug.LogError($"ALERT: Chapter Select: A problem has arisen in the {nameof(ChapterSceneHandler)}");
 
             int maxChapter = parentSection.GetMaxSection();
 
-            Chapter chapter = progressionDatabase.Chapters[maxChapter];
+            Chapter chapter = progressionDatabase[maxChapter];
 
             for (int i = 0; i < chapterSelectDatabase[maxChapter].GetDataCount(); i++)
             {

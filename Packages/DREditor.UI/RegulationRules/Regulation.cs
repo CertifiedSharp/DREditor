@@ -77,7 +77,7 @@ namespace DREditor.UI.RegulationRules
         /// <summary>
         ///
         /// </summary>
-        /// <param name="text"></param>
+        /// <param name="image"></param>
         public virtual void SetImage(Sprite image) => this.image = image;
 
 #endif

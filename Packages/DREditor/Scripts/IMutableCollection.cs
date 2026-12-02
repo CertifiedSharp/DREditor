@@ -20,5 +20,10 @@ namespace DREditor
         /// <param name="index">The index of the desired object in <see cref="Values"/>.</param>
         /// <returns>The <typeparamref name="T"/> at the index <paramref name="index"/> in <see cref="Values"/>.</returns>
         T this[int index] { get; }
+
+        /// <summary>
+        /// The count of <see cref="Values"/>.
+        /// </summary>
+        int Count { get; }
     }
 }

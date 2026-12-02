@@ -112,7 +112,7 @@ namespace DREditor.DebugTesting.Editor
         /// </summary>
         protected virtual void DisplayChapter()
         {
-            string[] names = progressionDatabase != null ? progressionDatabase.GetAllChapterNames() : new string[0];
+            string[] names = progressionDatabase != null ? progressionDatabase.Values.Select(chapter => chapter.title).ToArray() : new string[0];
 
             int dropdownWidth = names.Length > 0 ? names[tester.chapterIndex].Length : 0;
 
@@ -180,7 +180,7 @@ namespace DREditor.DebugTesting.Editor
         /// </summary>
         protected virtual void DisplayInvestigationGates()
         {
-            if (tester.toGate == null || tester.toGate.Values.Count == 0)
+            if (tester.toGate == null || tester.toGate.Count == 0)
                 return;
 
             string toScene = "";
@@ -214,15 +214,13 @@ namespace DREditor.DebugTesting.Editor
         /// </summary>
         protected virtual void DisplayFromGate()
         {
-            if (tester.toGate == null || tester.toGate.Values.Count == 0)
+            if (tester.toGate == null || tester.toGate.Count == 0)
                 return;
-
-            var locationList = tester.toGate.Values;
 
             EditorGUILayout.LabelField("Coming From: ", GUILayout.MaxWidth(100));
 
             var fromGateNames = ContainerUtil
-                .PrependedList(locationList.Select(fromGate => fromGate.Gate.ToAreaName).ToArray(), "None");
+                .PrependedList(tester.toGate.Values.Select(fromGate => fromGate.Gate.ToAreaName).ToArray(), "None");
 
             int fromGateIndex = tester.fromGateIdx;
 
@@ -231,11 +229,11 @@ namespace DREditor.DebugTesting.Editor
                 ContainerUtil.Iota(fromGateNames.Length, -1), GUILayout.MaxWidth(130));
 
             bool validFromGateIndex =
-                fromGateIndex < locationList.Count &&
+                fromGateIndex < tester.toGate.Count &&
                 fromGateNames.Length != 0 &&
                 fromGateIndex != -1;
 
-            tester.SetFromGate(fromGateIndex, (GateFrom)(validFromGateIndex ? locationList[fromGateIndex] : null));
+            tester.SetFromGate(fromGateIndex, (GateFrom)(validFromGateIndex ? tester.toGate[fromGateIndex] : null));
 
             GUILayout.Space(10);
         }
@@ -277,7 +275,14 @@ namespace DREditor.DebugTesting.Editor
             {
                 EditorGUILayout.LabelField("Any Moment: ", GUILayout.Width(100));
 
-                string[] objectiveNames = progressionDatabase.GetObjectiveNames(tester.chapterIndex);
+                int chapterIndex = tester.chapterIndex;
+
+                string[] objectiveNames = null;
+
+                if (chapterIndex >= 0 && chapterIndex < progressionDatabase.Count)
+                    objectiveNames = progressionDatabase[chapterIndex].Objectives
+                        .Select(objective => objective.Description)
+                        .ToArray();
 
                 if (objectiveNames != null && objectiveNames.Length != 0)
                 {
@@ -286,7 +291,7 @@ namespace DREditor.DebugTesting.Editor
                     tester.SetObjectiveIndex(EditorGUILayout.IntPopup(tester.objectiveIndex, objectiveNames,
                     nameIndexes, GUILayout.MaxWidth(130)));
 
-                    tester.SetObjective(progressionDatabase.Chapters[tester.chapterIndex].Objectives[tester.objectiveIndex]);
+                    tester.SetObjective(progressionDatabase[tester.chapterIndex].Objectives[tester.objectiveIndex]);
                 }
                 else
                     EditorGUILayout.LabelField("No Available Objectives for that chapter", GUILayout.Width(100));
@@ -352,11 +357,11 @@ namespace DREditor.DebugTesting.Editor
             if (builder == null || builder.Sections.Count == 0)
                 return false;
 
-            bool chapterIndexValid = tester.chapterIndex < progressionDatabase.Chapters.Count && tester.chapterIndex >= 0;
+            bool chapterIndexValid = tester.chapterIndex < progressionDatabase.Count && tester.chapterIndex >= 0;
 
             bool chapterIndexMatches = builder.Sections
                 .Any(roomStateSection =>
-                progressionDatabase.GetChapterIndex(roomStateSection.Chapter) == tester.chapterIndex);
+                progressionDatabase.Values.IndexOf(roomStateSection.Chapter) == tester.chapterIndex);
 
             if (chapterIndexValid && chapterIndexMatches)
                 section = builder.Sections[tester.chapterIndex];

@@ -98,7 +98,7 @@ namespace DREditor.RoomLoading
             options != null &&
             options.toWaypoint >= 0 &&
             destination is IMutableCollection<ISpawnPoint> spawnPoints &&
-            options.toWaypoint < spawnPoints.Values.Count;
+            options.toWaypoint < spawnPoints.Count;
 
         /// <summary>
         /// 

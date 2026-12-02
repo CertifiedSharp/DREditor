@@ -51,7 +51,7 @@ namespace DREditor.Progressing.Handling
         protected virtual void InitializeCurrentChapter()
         {
             if (CurrentChapterCanBeAssigned())
-                currentChapter = progressionDatabase.Chapters[0];
+                currentChapter = progressionDatabase[0];
             else
                 UnityEngine.Debug.LogError("ALERT: You must have a valid progression database with a chapter and objective assigned!");
         }
@@ -61,7 +61,7 @@ namespace DREditor.Progressing.Handling
         /// </summary>
         /// <returns></returns>
         protected virtual bool CurrentChapterCanBeAssigned() =>
-            progressionDatabase != null && progressionDatabase.Chapters.Count > 0 && progressionDatabase.Chapters[0] != null && currentChapter == null;
+            progressionDatabase != null && progressionDatabase.Count > 0 && progressionDatabase[0] != null && currentChapter == null;
 
         /// <summary>
         ///

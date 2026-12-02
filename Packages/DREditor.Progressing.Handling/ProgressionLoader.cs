@@ -79,7 +79,7 @@ namespace DREditor.Progressing.Handling
         {
             currentChapterIndex.SetValue(saveDatas.Get<int>(chapterKey));
 
-            manager.SetCurrentChapter(progressionDatabase.Chapters[currentChapterIndex.Value]);
+            manager.SetCurrentChapter(progressionDatabase[currentChapterIndex.Value]);
 
 
             Objective saveObjective = saveDatas.Get<Objective>(objectiveKey);
@@ -106,7 +106,7 @@ namespace DREditor.Progressing.Handling
                 int finishedObjectives = ServiceLocator.GetService<IHistory>().GetAmountOfFinishedObjectives();
 
                 baseObjective = progressionDatabase
-                    .GetObjective(progressionDatabase.Chapters[currentChapterIndex.Value].Objectives[finishedObjectives].Description);
+                    .GetObjective(progressionDatabase[currentChapterIndex.Value].Objectives[finishedObjectives].Description);
 
                 manager.ResetCurrentObjective(baseObjective, saveObjective);
             }

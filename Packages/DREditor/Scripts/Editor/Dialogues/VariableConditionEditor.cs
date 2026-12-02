@@ -58,7 +58,7 @@ namespace DREditor.Editor.Dialogues
 
             target.Chapter = HandyFields.IntField("Chapter: ", target.Chapter, 200, 6, false);
 
-            if (progression != null && progression.Chapters.Count != 0)
+            if (progression != null && progression.Values.Count != 0)
                 OnProgressionValid();
             else
                 GUILayout.Label("Set up a ProgressionDatabase or add some chapters to it " +
@@ -70,10 +70,10 @@ namespace DREditor.Editor.Dialogues
         /// </summary>
         protected virtual void OnProgressionValid()
         {
-            if (target.Chapter < 0 || target.Chapter > progression.Chapters.Count)
+            if (target.Chapter < 0 || target.Chapter > progression.Count)
                 target.Chapter = 0;
 
-            chapter = progression.Chapters[target.Chapter];
+            chapter = progression[target.Chapter];
 
             if (chapter.Objectives.Count > 0 && target.Objective <= chapter.Objectives.Count)
                 OnObjectivesValid();

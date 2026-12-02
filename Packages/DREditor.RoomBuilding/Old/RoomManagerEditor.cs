@@ -168,7 +168,7 @@ namespace DREditor.RoomBuilding.Old
 
             foreach (RoomSection r in builder.Sections)
             {
-                if (r.Chapter == pDB.Chapters[pDB.Chapters.IndexOf(managerBase.Chapter)])
+                if (r.Chapter == pDB.Values[pDB.Values.IndexOf(managerBase.Chapter)])
                 {
                     current = r;
 

@@ -29,7 +29,7 @@ namespace DREditor.Editor.Dialogues
 
         protected virtual bool ShouldBeDisplayed()
         {
-            bool result = progression != null && progression.Chapters.Count != 0;
+            bool result = progression != null && progression.Count != 0;
 
             if (!result)
                 GUILayout.Label("Set up a ProgressionDatabase or add some chapters to it " +
@@ -55,10 +55,10 @@ namespace DREditor.Editor.Dialogues
         {
             target.Chapter = HandyFields.IntField("Chapter: ", target.Chapter, 200, 6, false);
 
-            if (target.Chapter < 0 || target.Chapter > progression.Chapters.Count)
+            if (target.Chapter < 0 || target.Chapter > progression.Count)
                 target.Chapter = 0;
 
-            chapter = progression.Chapters[target.Chapter];
+            chapter = progression.Values[target.Chapter];
 
             GUILayout.Space(10);
         }

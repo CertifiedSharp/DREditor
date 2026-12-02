@@ -95,7 +95,7 @@ namespace DREditor.RoomBuilding
             if (!IsChapterValid())
                 return;
 
-            managerBase.SetChapter(pDB.Chapters[managerBase.intChapter]);
+            managerBase.SetChapter(pDB[managerBase.intChapter]);
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace DREditor.RoomBuilding
         /// </summary>
         protected virtual bool IsChapterValid()
         {
-            if (managerBase.intChapter < 0 || managerBase.intChapter >= pDB.Chapters.Count)
+            if (managerBase.intChapter < 0 || managerBase.intChapter >= pDB.Count)
             {
                 GUILayout.Label("Please enter a valid chapter number.");
 

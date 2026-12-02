@@ -59,6 +59,12 @@ namespace DREditor.Gates
         IList<ISpawnPoint> IMutableCollection<ISpawnPoint>.Values => fastTravelMarkers.Cast<ISpawnPoint>().ToList();
 
         /// <inheritdoc/>
+        int IMutableCollection<ISpawnPoint>.Count => fastTravelMarkers.Count;
+
+        /// <inheritdoc/>
+        int IMutableCollection<IFromLocation>.Count => fromLocations.Count;
+
+        /// <inheritdoc/>
         IFromLocation IMutableCollection<IFromLocation>.this[int index] => fromLocations[index];
 
         /// <inheritdoc/>

@@ -149,7 +149,7 @@ namespace DREditor.Progressing.Handling
         /// <param name="chapterIndex"></param>
         protected void GenerateChapterObjectives(int chapterIndex)
         {
-            foreach (Objective objective in progressionDatabase.Chapters[chapterIndex].Objectives)
+            foreach (Objective objective in progressionDatabase[chapterIndex].Objectives)
             {
                 if (objective.Description == manager.currentObjective.Description)
                     break;

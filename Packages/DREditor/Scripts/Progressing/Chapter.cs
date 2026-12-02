@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
+using UnityEngine.Serialization;
 
 namespace DREditor.Progressing
 {
@@ -14,47 +15,52 @@ namespace DREditor.Progressing
     public class Chapter : ScriptableObject
     {
         public string saveTitle;
-        public string title;
-        public List<Objective> Objectives = new List<Objective>();
 
-        public string[] GetObjectives()
+        public string title;
+
+        
+        public List<Objective> Objectives = new();
+
+        public virtual string[] GetObjectives()
         {
-            List<string> vs = new List<string>();
+            List<string> vs = new();
+
             foreach (Objective o in Objectives)
-            {
                 vs.Add(o.Description);
-            }
-            string[] x = vs.ToArray();
-            return x;
+
+            return vs.ToArray();
         }
-        public Objective GetObjective(string o)
+
+        public virtual Objective GetObjective(string o)
         {
-            foreach(Objective ob in Objectives)
-            {
-                if(ob.Description == o)
-                {
-                    return ob;
-                }
-            }
+            foreach(Objective objective in Objectives)
+                if (objective.Description == o)
+                    return objective;
+
             return null;
         }
 
-        public bool HasObjective(Objective sent)
+        public virtual bool HasObjective(Objective sent)
         {
-            foreach (Objective ob in Objectives)
-                if (ob.Description == sent.Description)
+            foreach (Objective objective in Objectives)
+                if (objective.Description == sent.Description)
                     return true;
+
             return false;
         }
     }
+
     [System.Serializable]
     [MovedFrom(true, "DREditor.Progression")]
     public class Objective
     {
+        //[FormerlySerializedAs("")]
         public string Description = "";
+
         public ScriptableObject ProgressionGate = null;
+
         public bool KeepInstanceData = false;
-        public List<ScriptableObject> ProgressionGateways = new();
+
         public List<ProgressionFlag> Flags = new();
 
         public virtual void SetProgressionGate(ScriptableObject ProgressionGate) => this.ProgressionGate = ProgressionGate;
@@ -139,7 +145,7 @@ namespace DREditor.Progressing
 
         public ProgressionFlag(bool triggered) => this.triggered = triggered;
 
-        public object Clone()
+        public virtual object Clone()
         {
             ProgressionFlag newFlag = new(triggered)
             {

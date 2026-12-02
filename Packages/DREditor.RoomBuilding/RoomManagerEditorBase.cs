@@ -57,12 +57,12 @@ namespace DREditor.RoomBuilding
             using (new EditorGUILayout.HorizontalScope())
             {
                 if (managerBase.Chapter == null)
-                    managerBase.SetChapter(pDB.Chapters[managerBase.intChapter]);
+                    managerBase.SetChapter(pDB[managerBase.intChapter]);
 
                 intObjective = EditorGUILayout.Popup(intObjective, managerBase.Chapter.GetObjectives());
 
                 if (GUILayout.Button("Create Room Save"))
-                    SaveRoom(pDB.Chapters[managerBase.intChapter].Objectives[intObjective]);
+                    SaveRoom(pDB[managerBase.intChapter].Objectives[intObjective]);
             }
 
             DisplayShellData();

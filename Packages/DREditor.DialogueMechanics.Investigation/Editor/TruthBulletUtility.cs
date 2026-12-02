@@ -22,8 +22,8 @@ namespace DREditor.DialogueMechanics.Investigation.Editor
         {
             ProgressionDatabase progressionDatabase = DatabaseUtility.LoadDatabase<ProgressionDatabase>();
 
-            int chapterIndex = progressionDatabase
-                .GetChapterIndex(MonoBehaviour.FindAnyObjectByType<ProgressionManagerBase>().GetCurrentChapter());
+            int chapterIndex = progressionDatabase.Values
+                .IndexOf(MonoBehaviour.FindAnyObjectByType<ProgressionManagerBase>().GetCurrentChapter());
 
             TruthBulletDataHandler playerInfo = MonoBehaviour.FindAnyObjectByType<TruthBulletDataHandler>();
 

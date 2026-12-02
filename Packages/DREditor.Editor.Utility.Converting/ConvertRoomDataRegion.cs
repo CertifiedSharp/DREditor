@@ -137,7 +137,7 @@ namespace DREditor.Editor.Utility.Converting
         /// <param name="builder"></param>
         protected virtual void InitializeSections(RoomStateBuilder builder)
         {
-            foreach (Chapter chapter in pDB.Chapters)
+            foreach (Chapter chapter in pDB.Values)
             {
                 var sectionAsset = ScriptableObject.CreateInstance<RoomStateSection>();
 
@@ -180,7 +180,7 @@ namespace DREditor.Editor.Utility.Converting
 
             string sectionPath = builderPath.Replace("/" + builder.name + ".asset", "");
 
-            string sectionFolderName = builderPrefix + $"_{pDB.GetChapterIndex(chapter)}";
+            string sectionFolderName = builderPrefix + $"_{pDB.Values.IndexOf(chapter)}";
 
             string sectionFolder = AssetDatabase.CreateFolder(sectionPath, sectionFolderName);
 
@@ -195,7 +195,7 @@ namespace DREditor.Editor.Utility.Converting
 
             string newFolderPath = AssetDatabase.GUIDToAssetPath(sectionFolder);
 
-            return newFolderPath + "/" + builderPrefix + $"_{pDB.GetChapterIndex(chapter)}.asset";
+            return newFolderPath + "/" + builderPrefix + $"_{pDB.Values.IndexOf(chapter)}.asset";
         }
 
         /// <summary>
@@ -235,7 +235,7 @@ namespace DREditor.Editor.Utility.Converting
         /// <param name="pValue"></param>
         protected virtual void SaveRoom(Objective pValue)
         {
-            int index = pDB.Chapters.IndexOf(currentRoomStateSection.Chapter);
+            int index = pDB.Values.IndexOf(currentRoomStateSection.Chapter);
 
             string sectionPath = currentRoomStateBuilder.Sections[index].GetFolderPath();
 

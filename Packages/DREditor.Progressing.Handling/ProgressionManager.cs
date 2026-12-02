@@ -126,7 +126,7 @@ namespace DREditor.Progressing.Handling
         /// <remarks>
         ///
         /// </remarks>
-        protected virtual void SetCurrentChapterByIndex(int index) => SetCurrentChapter(progressionDatabase.Chapters[index]);
+        protected virtual void SetCurrentChapterByIndex(int index) => SetCurrentChapter(progressionDatabase[index]);
 
         /// <inheritdoc/>
         public override bool PassedPoint(int chapter, string objectiveName)
@@ -145,7 +145,7 @@ namespace DREditor.Progressing.Handling
         {
             base.SetCurrentChapter(chapter);
 
-            currentChapterIndex.SetValue(progressionDatabase.Chapters.IndexOf(chapter));
+            currentChapterIndex.SetValue(progressionDatabase.Values.IndexOf(chapter));
 
             UnityEngine.Debug.Log($"REPORT: {nameof(ProgressionManager)}: The Chapter index has changed to {chapter}.");
         }
@@ -173,7 +173,7 @@ namespace DREditor.Progressing.Handling
         /// </summary>
         protected virtual void ResetProgression()
         {
-            SetCurrentChapter(progressionDatabase.Chapters[0]);
+            SetCurrentChapter(progressionDatabase[0]);
 
             currentChapterIndex.SetValue(0);
 
@@ -218,9 +218,9 @@ namespace DREditor.Progressing.Handling
         /// </summary>
         protected virtual void MoveToNextChapter()
         {
-            for (int i = 0; i < progressionDatabase.Chapters.Count; i++)
-                if (progressionDatabase.Chapters[i] == currentChapter && (i + 1) < progressionDatabase.Chapters.Count)
-                    SetCurrentChapter(progressionDatabase.Chapters[i + 1]);
+            for (int i = 0; i < progressionDatabase.Count; i++)
+                if (progressionDatabase[i] == currentChapter && (i + 1) < progressionDatabase.Count)
+                    SetCurrentChapter(progressionDatabase[i + 1]);
         }
 
         /// <summary>
