@@ -45,7 +45,7 @@ namespace DREditor.RoomBuilding
         public RoomStateSection GetSectionWithObjective(Chapter chapter, Objective objective)
         {
             foreach (RoomStateSection section in Sections)
-                if (section.Chapter == chapter && section.HasDataFor(objective.Description))
+                if (section.Chapter == chapter && section.HasDataFor(objective.Title))
                     return section;
 
             return null;

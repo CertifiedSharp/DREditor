@@ -47,7 +47,7 @@ namespace DREditor.RoomBuilding.Editor
                             foreach (var actorData in actorStateData.datas)
                                 if (actorData.aReference == characterName)
                                     UnityEngine.Debug.Log("Area: " + builder.name + " Chapter: " +
-                                        section.Chapter.name + " Save: " + save.progressionValue.Description);
+                                        section.Chapter.name + " Save: " + save.progressionValue.Title);
 
             UnityEngine.Debug.Log("Scan Complete");
         }

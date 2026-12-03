@@ -81,7 +81,7 @@ namespace DREditor.Progressing
             Chapter chapter = chapters[chapterIndex];
 
             for (int i = 0; i < chapter.Objectives.Count; i++)
-                if (chapter.Objectives[i].Description == objective.Description)
+                if (chapter.Objectives[i].Title == objective.Title)
                     return i;
 
             if (loadedProgressionIndex >= 0)

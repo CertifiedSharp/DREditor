@@ -132,7 +132,7 @@ namespace DREditor.RoomBuilding
         /// <returns></returns>
         protected virtual RoomStateData OnBaseRoomEmpty(Objective pValue, RoomStateSection current)
         {
-            UnityEngine.Debug.Log("Couldn't find Base Room data for Objective: " + pValue.Description + " " +
+            UnityEngine.Debug.Log("Couldn't find Base Room data for Objective: " + pValue.Title + " " +
                 "within chapter: " + current.Chapter.name + ", Checking for Room Shell.");
 
             int shellIndex = Builder.Sections.IndexOf(current);
@@ -169,7 +169,7 @@ namespace DREditor.RoomBuilding
         /// <param name="current"></param>
         /// <returns></returns>
         protected virtual RoomStateData GetBaseData(Objective pValue, RoomStateSection current) =>
-            current.Rooms.FirstOrDefault(room => room.progressionValue.Description == pValue.Description);
+            current.Rooms.FirstOrDefault(room => room.progressionValue.Title == pValue.Title);
 
         /// <summary>
         ///

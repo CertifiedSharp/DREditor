@@ -281,7 +281,7 @@ namespace DREditor.DebugTesting.Editor
 
                 if (chapterIndex >= 0 && chapterIndex < progressionDatabase.Count)
                     objectiveNames = progressionDatabase[chapterIndex].Objectives
-                        .Select(objective => objective.Description)
+                        .Select(objective => objective.Title)
                         .ToArray();
 
                 if (objectiveNames != null && objectiveNames.Length != 0)
@@ -383,7 +383,7 @@ namespace DREditor.DebugTesting.Editor
         {
             EditorGUILayout.LabelField("At Moment: ", GUILayout.Width(100));
 
-            string[] rooms = section.Rooms.Select(roomStateData => roomStateData.progressionValue.Description).ToArray();
+            string[] rooms = section.Rooms.Select(roomStateData => roomStateData.progressionValue.Title).ToArray();
 
             int[] roomIndexes = ContainerUtil.Iota(rooms.Length, 0);
 

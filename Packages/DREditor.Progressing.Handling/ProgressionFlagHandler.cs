@@ -89,7 +89,7 @@ namespace DREditor.Progressing.Handling
         /// <param name="objective"></param>
         /// <returns></returns>
         protected virtual bool ObjectiveFlagsDontMatchBase(Objective objective)
-            => objective.Flags.Count != progressionDatabase.GetObjective(objective.Description).Flags.Count;
+            => objective.Flags.Count != progressionDatabase.GetObjective(objective.Title).Flags.Count;
 
         /// <summary>
         ///
@@ -118,7 +118,7 @@ namespace DREditor.Progressing.Handling
 
             Objective currentObjectiveCopy = (Objective)objective.Clone();
 
-            objective = (Objective)progressionDatabase.GetObjective(objective.Description).Clone();
+            objective = (Objective)progressionDatabase.GetObjective(objective.Title).Clone();
 
             CopyFlagsToObjective(currentObjectiveCopy, ref objective);
         }
@@ -159,7 +159,7 @@ namespace DREditor.Progressing.Handling
                     return flag;
 
             UnityEngine.Debug.LogWarning("ALERT: Flag: " + flagName + " could not be found on Objective: " + 
-                currentObjective.Description + " Make sure you spell the flag name correctly!");
+                currentObjective.Title + " Make sure you spell the flag name correctly!");
 
             return null;
         }

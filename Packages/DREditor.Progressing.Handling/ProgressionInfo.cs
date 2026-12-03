@@ -31,7 +31,7 @@ namespace DREditor.Progressing.Handling
         /// <param name="objective"></param>
         public virtual void Add(Objective objective)
         {
-            if (ContainsObjective(objective.Description))
+            if (ContainsObjective(objective.Title))
                 return;
 
             objectives.Add(objective);
@@ -45,7 +45,7 @@ namespace DREditor.Progressing.Handling
         public virtual bool ContainsObjective(string objectiveName)
         {
             for (int i = 0; i < objectives.Count; i++)
-                if (objectives[i].Description == objectiveName)
+                if (objectives[i].Title == objectiveName)
                     return true;
 
             return false;

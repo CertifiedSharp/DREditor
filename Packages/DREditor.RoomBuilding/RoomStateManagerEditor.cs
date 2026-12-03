@@ -278,7 +278,7 @@ namespace DREditor.RoomBuilding
 
             string sectionPrefix = builder.Sections[index].name.Replace(".asset", "");
 
-            string roomStateName = sectionPrefix + "_" + pValue.Description;
+            string roomStateName = sectionPrefix + "_" + pValue.Title;
 
             if (!FolderUtility.TryCreateFolder(ref sectionPath, roomStateName))
                 return;
@@ -382,7 +382,7 @@ namespace DREditor.RoomBuilding
                     GUILayout.Label("On Load will remove REFERENCED Actors");
 
                     for (int i = 0; i < current.Rooms.Count; i++)
-                        roomStateEditor.DisplayRoomSave(current, i, current.Rooms[i], current.Rooms[i].progressionValue.Description);
+                        roomStateEditor.DisplayRoomSave(current, i, current.Rooms[i], current.Rooms[i].progressionValue.Title);
                 }
             }
         }

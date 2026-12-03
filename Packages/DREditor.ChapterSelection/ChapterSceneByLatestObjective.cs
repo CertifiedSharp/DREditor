@@ -120,9 +120,7 @@ namespace DREditor.ChapterSelection
 
                 var saveDict = ((SerializableDictionary)data.GetData()).ToDictionary();
 
-                Objective saveObjective = chapter.GetObjective(saveDict.Get<Objective>(objectiveKey).Description);
-
-                int sceneObjectiveIndex = chapter.Objectives.IndexOf(saveObjective);
+                int sceneObjectiveIndex = chapter.IndexOf(saveDict.Get<IObjective>(objectiveKey).Title);
 
                 List<string> sceneDeaths = saveDict.Get<List<string>>(deathsKey);
 

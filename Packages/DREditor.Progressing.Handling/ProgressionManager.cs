@@ -155,15 +155,15 @@ namespace DREditor.Progressing.Handling
         {
             base.SetCurrentObjective(objective);
 
-            bool isFinalObjective = currentObjective.Description == currentChapter.Objectives[^1].Description;
+            bool isFinalObjective = currentObjective.Title == currentChapter.Objectives[^1].Title;
 
             onLastObjective.SetValue(isFinalObjective);
 
             currentObjectiveIndex.SetValue(currentChapter.Objectives.IndexOf(currentObjective));
 
-            currentObjectiveName.SetValue(currentObjective.Description);
+            currentObjectiveName.SetValue(currentObjective.Title);
 
-            objectiveKeepsInstanceData.SetValue(progressionDatabase.GetObjective(currentObjective.Description).KeepInstanceData);
+            objectiveKeepsInstanceData.SetValue(progressionDatabase.GetObjective(currentObjective.Title).KeepInstanceData);
 
             requiredFlagsTriggered.SetValue(false);
         }
@@ -195,7 +195,7 @@ namespace DREditor.Progressing.Handling
             {
                 Objective iteratedObjective = currentChapter.Objectives[i];
 
-                if (iteratedObjective.Description == objective.Description)
+                if (iteratedObjective.Title == objective.Title)
                 {
                     if (i + 1 < currentChapter.Objectives.Count)
                         return currentChapter.Objectives[i + 1];
@@ -257,13 +257,18 @@ namespace DREditor.Progressing.Handling
         /// </summary>
         protected virtual void MoveToNextNaturalObjective()
         {
-            bool isFTEObjective = currentChapter.GetObjective(currentObjective.Description) == null;
-
-            if (isFTEObjective)
+            if (MissingObjective())
                 SetCurrentObjective((Objective)GetNextObjective(ServiceLocator.GetService<IHistory>().GetLastObjective()).Clone());
             else
                 ChangeObjective();
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        /// <remarks>Usually true when the current objective is and FTE objective.</remarks>
+        protected virtual bool MissingObjective() => !currentChapter.HasObjective(currentObjective);
 
         /// <summary>
         ///
@@ -271,7 +276,7 @@ namespace DREditor.Progressing.Handling
         protected virtual void ChangeObjective()
         {
             UnityEngine.Debug.Log($"REPORT: {nameof(ProgressionManager)}: Changing objective from current objective: " 
-                + currentObjective.Description);
+                + currentObjective.Title);
 
             ServiceLocator.GetService<IHistory>().Add(currentChapterIndex.Value, currentObjective);
 

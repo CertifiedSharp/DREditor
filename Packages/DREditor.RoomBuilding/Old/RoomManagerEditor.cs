@@ -199,7 +199,7 @@ namespace DREditor.RoomBuilding.Old
                     GUILayout.Label("On Load will remove REFERENCED Actors");
 
                     for (int i = 0; i < current.Rooms.Count; i++)
-                        editor.DisplayRoomSave(current, i, current.Rooms[i], current.Rooms[i].progressionValue.Description);
+                        editor.DisplayRoomSave(current, i, current.Rooms[i], current.Rooms[i].progressionValue.Title);
                 }
             }
         }

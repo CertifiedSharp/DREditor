@@ -241,7 +241,7 @@ namespace DREditor.Editor.Utility.Converting
 
             string sectionPrefix = currentRoomStateBuilder.Sections[index].name.Replace(".asset", "");
 
-            string roomStateName = sectionPrefix + "_" + pValue.Description;
+            string roomStateName = sectionPrefix + "_" + pValue.Title;
 
             if (!ConvertUtility.TryCreateFolder(ref sectionPath, roomStateName))
                 return;

@@ -84,7 +84,7 @@ namespace DREditor.RoomBuilding.Instances
         /// <inheritdoc/>
         public override void SaveRoomInstance(string roomName)
         {
-            if (data.CurrentObjective.Description == "")
+            if (data.CurrentObjective.Title == "")
             {
                 CreateNewInstanceData();
 
@@ -121,7 +121,7 @@ namespace DREditor.RoomBuilding.Instances
         {
             data.SetCurrentObjective(ServiceLocator.GetService<ProgressionManagerBase>().currentObjective);
 
-            UnityEngine.Debug.Log(nameof(RoomInstanceManager) + ": Load File Objective is: " + data.CurrentObjective.Description);
+            UnityEngine.Debug.Log(nameof(RoomInstanceManager) + ": Load File Objective is: " + data.CurrentObjective.Title);
         }
 
         /// <summary>
@@ -215,7 +215,7 @@ namespace DREditor.RoomBuilding.Instances
         {
             var progressionManager = ServiceLocator.GetService<ProgressionManagerBase>();
 
-            bool currentObjectiveInvalid = data.CurrentObjective.Description == "";
+            bool currentObjectiveInvalid = data.CurrentObjective.Title == "";
 
             bool objectivesDontMatch = data.CurrentObjective != progressionManager.currentObjective;
 
@@ -395,7 +395,7 @@ namespace DREditor.RoomBuilding.Instances
             data.SetCurrentRoom(CurrentRoom);
 
             UnityEngine.Debug.Log(nameof(RoomInstanceManager) +
-                ": Current Room Progress Saved at Objective: " + data.CurrentObjective.Description);
+                ": Current Room Progress Saved at Objective: " + data.CurrentObjective.Title);
 
             saveData.Set(saveKey, data);
         }

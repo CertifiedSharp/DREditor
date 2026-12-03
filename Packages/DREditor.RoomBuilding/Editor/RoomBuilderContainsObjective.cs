@@ -31,7 +31,7 @@ namespace DREditor.RoomBuilding.Editor
                 builder.GetSectionWithObjective(chapter, objective);
 
                 if (builder != null)
-                    UnityEngine.Debug.Log(builder.name + $" has a Room Save for {chapter.title}: {objective.Description}");
+                    UnityEngine.Debug.Log(builder.name + $" has a Room Save for {chapter.title}: {objective.Title}");
             }
         }
     }

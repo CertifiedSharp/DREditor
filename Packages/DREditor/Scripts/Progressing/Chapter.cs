@@ -26,24 +26,27 @@ namespace DREditor.Progressing
             List<string> vs = new();
 
             foreach (Objective o in Objectives)
-                vs.Add(o.Description);
+                vs.Add(o.Title);
 
             return vs.ToArray();
         }
 
-        public virtual Objective GetObjective(string o)
+
+        public virtual int IndexOf(string objectiveTitle) => Objectives.IndexOf(GetObjective(objectiveTitle));
+
+        public virtual Objective GetObjective(string objectiveTitle)
         {
             foreach(Objective objective in Objectives)
-                if (objective.Description == o)
+                if (objective.Title == objectiveTitle)
                     return objective;
 
             return null;
         }
 
-        public virtual bool HasObjective(Objective sent)
+        public virtual bool HasObjective(IObjective sent)
         {
             foreach (Objective objective in Objectives)
-                if (objective.Description == sent.Description)
+                if (objective.Title == sent.Title)
                     return true;
 
             return false;
@@ -52,84 +55,79 @@ namespace DREditor.Progressing
 
     [System.Serializable]
     [MovedFrom(true, "DREditor.Progression")]
-    public class Objective
+    public class Objective : IObjective
     {
-        //[FormerlySerializedAs("")]
-        public string Description = "";
+        [Tooltip("")]
+        [SerializeField] protected string Description = "";
 
+        [Tooltip("")]
         public ScriptableObject ProgressionGate = null;
 
+        [Tooltip("")]
         public bool KeepInstanceData = false;
 
+        [Tooltip("")]
         public List<ProgressionFlag> Flags = new();
+
+
+        public virtual string Title => Description;
+
 
         public virtual void SetProgressionGate(ScriptableObject ProgressionGate) => this.ProgressionGate = ProgressionGate;
 
-        public int GetRequiredFlagCount() => GetRequiredFlagList().Count;
-        public List<ProgressionFlag> GetRequiredFlagList()
+        public virtual int GetRequiredFlagCount() => GetRequiredFlagList().Count;
+
+        public virtual List<ProgressionFlag> GetRequiredFlagList()
         {
-            List<ProgressionFlag> tmpFlags = new List<ProgressionFlag>();
+            List<ProgressionFlag> tmpFlags = new();
+
             foreach (ProgressionFlag flag in Flags)
-            {
                 if (!flag.optional)
-                {
                     tmpFlags.Add(flag);
-                }
-            }
+
             return tmpFlags;
         }
-        public string[] GetFlagNames()
+
+        public virtual string[] GetFlagNames()
         {
             string[] tmp = new string[Flags.Count];
 
-            for(int i = 0; i < Flags.Count; i++)
-            {
+            for (int i = 0; i < Flags.Count; i++)
                 tmp[i] = Flags[i].name;
-            }
 
             return tmp;
         }
-        public string GetOverrideFlag()
+
+        public virtual string GetOverrideFlag()
         {
-            foreach(ProgressionFlag flag in Flags)
-            {
-                if(flag.toObjective != "")
-                {
+            foreach (ProgressionFlag flag in Flags)
+                if (!string.IsNullOrEmpty(flag.toObjective))
                     return flag.toObjective;
-                }
-            }
+
             return "";
         }
-        public object Clone()
+
+        public virtual object Clone()
         {
-            Objective o = new()
+            Objective objective = new()
             {
-                Description = Description,
+                Description = Title,
                 ProgressionGate = ProgressionGate,
                 KeepInstanceData = KeepInstanceData
             };
 
             for (int i = 0; i < Flags.Count; i++)
-            {
-                o.Flags.Add((ProgressionFlag)Flags[i].Clone());
-            }
+                objective.Flags.Add((ProgressionFlag)Flags[i].Clone());
 
-            return o;
+            return objective;
         }
     }
 
-    /// <summary>
-    ///
-    /// </summary>
-    [MovedFrom(true, "DREditor.Progression")]
-    public interface IPersistentData
+    public interface IObjective
     {
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="persistentData"></param>
-        void CarryOver(IPersistentData persistentData);
+        string Title { get; }
     }
+
     [System.Serializable]
     [MovedFrom(true, "DREditor.Progression")]
     public class ProgressionFlag

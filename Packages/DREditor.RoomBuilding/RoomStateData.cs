@@ -54,6 +54,6 @@ namespace DREditor.RoomBuilding
         ///
         /// </summary>
         /// <returns></returns>
-        public virtual string GetProgressionDescription() => progressionValue.Description;
+        public virtual string GetProgressionDescription() => progressionValue.Title;
     }
 }

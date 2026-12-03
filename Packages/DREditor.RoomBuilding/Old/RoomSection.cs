@@ -18,7 +18,7 @@ namespace DREditor.RoomBuilding.Old
         public bool HasDataFor(Objective pValue)
         {
             foreach (RoomData r in Rooms)
-                if (pValue.Description == r.progressionValue.Description)
+                if (pValue.Title == r.progressionValue.Title)
                     return true;
 
             return false;
@@ -27,7 +27,7 @@ namespace DREditor.RoomBuilding.Old
         public RoomData GetDataWithObjective(Objective pValue)
         {
             foreach (RoomData r in Rooms)
-                if (pValue.Description == r.progressionValue.Description)
+                if (pValue.Title == r.progressionValue.Title)
                     return r;
 
             return null;

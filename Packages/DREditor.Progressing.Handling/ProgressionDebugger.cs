@@ -151,7 +151,7 @@ namespace DREditor.Progressing.Handling
         {
             foreach (Objective objective in progressionDatabase[chapterIndex].Objectives)
             {
-                if (objective.Description == manager.currentObjective.Description)
+                if (objective.Title == manager.currentObjective.Title)
                     break;
 
                 GenerateCompletedObjectiveToHistory(chapterIndex, objective);

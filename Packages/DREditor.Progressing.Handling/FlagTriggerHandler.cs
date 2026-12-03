@@ -95,7 +95,7 @@ namespace DREditor.Progressing.Handling
 
                 Objective targetObjective = progressionDatabase[chapterIndex].Objectives[objectiveIndex];
 
-                bool targetIsCurrentObjective = targetObjective.Description == manager.currentObjective.Description;
+                bool targetIsCurrentObjective = targetObjective.Title == manager.currentObjective.Title;
 
                 if (onCurrentChapter && targetIsCurrentObjective)
                     TriggerFlagsInCurrentObjective(flagIndexes);
@@ -113,9 +113,7 @@ namespace DREditor.Progressing.Handling
 
         public override void TriggerFlag(List<int> flagIndexes)
         {
-            var activeObjective = progressionDatabase[currentChapterIndex.Value].GetObjective(manager.currentObjective.Description);
-
-            int objectiveIndex = progressionDatabase[currentChapterIndex.Value].Objectives.IndexOf(activeObjective);
+            int objectiveIndex = progressionDatabase[currentChapterIndex.Value].IndexOf(manager.currentObjective.Title);
 
             TriggerFlag(currentChapterIndex.Value, objectiveIndex, flagIndexes);
         }
@@ -166,7 +164,7 @@ namespace DREditor.Progressing.Handling
         public override bool EvaluateVariable(int chapter, int objective, List<int> flags, List<int> falseFlags = null)
         {
             bool checkingCurrentObjective =
-                progressionDatabase[chapter].Objectives[objective].Description == manager.currentObjective.Description;
+                progressionDatabase[chapter].Objectives[objective].Title == manager.currentObjective.Title;
 
             Objective evaluateObjective = checkingCurrentObjective ?
                 manager.currentObjective : ServiceLocator.GetService<IHistory>().GetHistoryObjective(chapter, objective);
@@ -224,9 +222,9 @@ namespace DREditor.Progressing.Handling
         {
             bool onCurrentChapter = chapter == currentChapterIndex.Value;
 
-            string sentObjectiveName = progressionDatabase[currentChapterIndex.Value].Objectives[objective].Description;
+            string sentObjectiveName = progressionDatabase[currentChapterIndex.Value].Objectives[objective].Title;
 
-            bool onCurrentObjective = sentObjectiveName == manager.currentObjective.Description;
+            bool onCurrentObjective = sentObjectiveName == manager.currentObjective.Title;
 
             if (onCurrentChapter && onCurrentObjective)
                 return manager.currentObjective.Flags[flag];

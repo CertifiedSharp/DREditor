@@ -96,7 +96,7 @@ namespace DREditor.Progressing.Handling
         /// <param name="saveObjective"></param>
         protected void LoadBaseObjective(Objective saveObjective)
         {
-            Objective baseObjective = progressionDatabase.GetObjective(manager.currentObjective.Description);
+            Objective baseObjective = progressionDatabase.GetObjective(manager.currentObjective.Title);
 
             if (baseObjective == null)
             {
@@ -106,7 +106,7 @@ namespace DREditor.Progressing.Handling
                 int finishedObjectives = ServiceLocator.GetService<IHistory>().GetAmountOfFinishedObjectives();
 
                 baseObjective = progressionDatabase
-                    .GetObjective(progressionDatabase[currentChapterIndex.Value].Objectives[finishedObjectives].Description);
+                    .GetObjective(progressionDatabase[currentChapterIndex.Value].Objectives[finishedObjectives].Title);
 
                 manager.ResetCurrentObjective(baseObjective, saveObjective);
             }
@@ -124,6 +124,6 @@ namespace DREditor.Progressing.Handling
         /// <param name="saveObjective"></param>
         /// <returns></returns>
         protected virtual bool FlagCountUpdated(Objective baseObjective, Objective saveObjective) =>
-            baseObjective.Description == saveObjective.Description && baseObjective.Flags.Count != saveObjective.Flags.Count;
+            baseObjective.Title == saveObjective.Title && baseObjective.Flags.Count != saveObjective.Flags.Count;
     }
 }

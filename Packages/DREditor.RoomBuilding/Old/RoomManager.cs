@@ -62,7 +62,7 @@ namespace DREditor.RoomBuilding.Old
             RoomSection current = Builder.Sections.Find(n => n.Chapter == ServiceLocator.GetService<ProgressionManagerBase>().GetCurrentChapter());
 
             for (int i = 0; i < current.Rooms.Count; i++)
-                if (current.Rooms[i].progressionValue.Description == pValue.Description)
+                if (current.Rooms[i].progressionValue.Title == pValue.Title)
                     return current.Rooms[i];
 
             return null;
@@ -99,7 +99,7 @@ namespace DREditor.RoomBuilding.Old
         {
             if (room != null)
             {
-                UnityEngine.Debug.Log("Loading Room Save: " + room.progressionValue.Description);
+                UnityEngine.Debug.Log("Loading Room Save: " + room.progressionValue.Title);
 
                 SpawnableLoader.LoadSpawnables(room.spawnDatas);
 
@@ -156,7 +156,7 @@ namespace DREditor.RoomBuilding.Old
             {
                 RoomData room = current.Rooms[i];
 
-                if (room.progressionValue.Description == ((Objective)pValue).Description)
+                if (room.progressionValue.Title == ((Objective)pValue).Title)
                 {
                     baseRoom = room;
 
@@ -196,9 +196,9 @@ namespace DREditor.RoomBuilding.Old
                 {
                     RoomData room = current.Rooms[i];
 
-                    if (room.progressionValue.Description == ((Objective)pValue).Description ||
+                    if (room.progressionValue.Title == ((Objective)pValue).Title ||
                         (data != null &&
-                        room.progressionValue.Description == ((RoomData)data).progressionValue.Description))
+                        room.progressionValue.Title == ((RoomData)data).progressionValue.Title))
                     {
                         found = true;
 
@@ -218,7 +218,7 @@ namespace DREditor.RoomBuilding.Old
         {
             baseRoom = null;
 
-            UnityEngine.Debug.Log("Couldn't find Base Room data for Objective: " + ((Objective)pValue).Description +
+            UnityEngine.Debug.Log("Couldn't find Base Room data for Objective: " + ((Objective)pValue).Title +
                     " , Checking for Room Shell.");
 
             if (Builder.Shells.Count != 0)

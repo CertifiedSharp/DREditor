@@ -47,7 +47,7 @@ namespace DREditor.RoomBuilding
             foreach (RoomStateData roomStateData in Rooms)
                 if (pValue is string progressionValue &&
                     progressionValue == roomStateData.GetProgressionDescription() ||
-                    ((Objective)pValue).Description == roomStateData.GetProgressionDescription())
+                    ((Objective)pValue).Title == roomStateData.GetProgressionDescription())
                     return true;
 
             return false;
@@ -61,7 +61,7 @@ namespace DREditor.RoomBuilding
         public virtual object GetDataWithObjective(Objective pValue)
         {
             foreach (RoomStateData roomStateData in Rooms)
-                if (pValue.Description == roomStateData.GetProgressionDescription())
+                if (pValue.Title == roomStateData.GetProgressionDescription())
                     return roomStateData;
 
             return null;

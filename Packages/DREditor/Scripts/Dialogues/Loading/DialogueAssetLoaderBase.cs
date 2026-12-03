@@ -273,7 +273,7 @@ namespace DREditor.Dialogues.Loading
         {
             UnityEngine.Debug.Log($"REPORT: Reached end of Load Through: Has DirectTo: {directNum} out of {DirectToNum}");
 
-            bool directToDialogueIsValid = dialogue.GetEndEvent<DirectTo>().NewDialogue != null;
+            bool directToDialogueIsValid = dialogue.GetEndEvent<DirectTo>()?.NewDialogue != null;
 
             bool conditionNumNotReached = conditionNum != Conditionals.Count;
 
