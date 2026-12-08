@@ -84,9 +84,7 @@ namespace DREditor.Presents.UI
             if (CurrentPresentValid())
                 return;
 
-            IReactionEntry reaction = currentPresent.attributes
-                .OfType<StudentReactionCollection>()
-                .FirstOrDefault()
+            IReactionEntry reaction = currentPresent.FirstOfType<StudentReactionCollection>()
                 .GetReactionByName(characterName);
 
             if (reaction != null)

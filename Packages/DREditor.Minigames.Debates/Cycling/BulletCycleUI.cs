@@ -198,8 +198,8 @@ namespace DREditor.Minigames.Debates.Cycling
         /// </summary>
         protected virtual void UpdateBulletImage()
         {
-            if (bulletImage != null && bulletIndex < TruthBullets.Count && TruthBullets[bulletIndex].Image != null)
-                bulletImage.texture = TruthBullets[bulletIndex].Image.texture;
+            if (bulletImage != null && bulletIndex < TruthBullets.Count && TruthBullets[bulletIndex].Sprite != null)
+                bulletImage.texture = TruthBullets[bulletIndex].Sprite.texture;
         }
     }
 }

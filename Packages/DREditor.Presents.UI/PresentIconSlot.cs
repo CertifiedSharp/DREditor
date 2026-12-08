@@ -108,7 +108,7 @@ namespace DREditor.Presents.UI
         {
             if (presentData != null)
             {
-                presentIcon.sprite = entry.Image;
+                presentIcon.sprite = entry.Sprite;
 
                 if (newIcon != null && presentData is INewPresentObtained obtainable)
                     newIcon.SetActive(obtainable.JustObtained);

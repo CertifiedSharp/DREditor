@@ -53,7 +53,7 @@ namespace DREditor.DialogueMechanics.Investigation
                 bulletDataHandler.AddBullet(truthBulletData.truthBullet.DisplayName);
 
                 string fragmentDisplayName = truthBulletData.truthBullet
-                .OfType<IBuildableDescription>()?[truthBulletData.pieceIndex];
+                .FirstOfType<IBuildableDescription>()?[truthBulletData.pieceIndex];
 
                 if (!string.IsNullOrEmpty(fragmentDisplayName))
                     bulletDataHandler.AddPiece(fragmentDisplayName);

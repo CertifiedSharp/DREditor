@@ -32,7 +32,7 @@ namespace DREditor.Investigations
                 truthBullet,
                 typeof(TruthBullet), false);
 
-            if (truthBullet != null && truthBullet.OfType<IBuildableDescription>() is IBuildableDescription collection)
+            if (truthBullet != null && truthBullet.FirstOfType<IBuildableDescription>() is IBuildableDescription collection)
                 pieceIndex = IntDrop(pieceIndex, collection.GetFragmentNames());
             else
                 pieceIndex = -1;

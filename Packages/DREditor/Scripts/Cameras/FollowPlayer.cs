@@ -6,47 +6,46 @@ using UnityEngine.Serialization;
 namespace DREditor.Cameras
 {
     /// <summary>
-    /// 
+    /// Calculator for moving this Game Object along the player transform.
     /// </summary>
     public class FollowPlayer : MonoBehaviour
     {
         /// <summary>
-        /// 
+        /// The player for this Game Object to follow.
         /// </summary>
-        [Header("")]
-        [Tooltip("")]
+        [Header("Calculator for moving this Game Object along the player transform.")]
+        [Space]
+        [Tooltip("The player for this Game Object to follow.")]
         [FormerlySerializedAs("Player")]
         [SerializeField] protected Transform player;
         
-
         /// <summary>
-        /// 
+        /// The camera height of the player, to visualize how tall the player is.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("The camera height of the player, to visualize how tall the player is.")]
         [FormerlySerializedAs("YOffset")]
         [SerializeField] protected float yOffset = 0.75f;
-        
 
         /// <summary>
-        /// 
+        /// The rate at which the game object containing <see cref="FollowPlayer"/> follows the player.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("The rate at which the game object containing " + nameof(FollowPlayer) + " follows the player.")]
         [FormerlySerializedAs("FollowSpeedOmega")]
         [SerializeField] protected float followSpeedOmega = 8;
 
-       
+
         /// <summary>
-        /// 
+        /// The player for this Game Object to follow.
         /// </summary>
         public virtual Transform Player => player;
 
         /// <summary>
-        /// 
+        /// The camera height of the player, to visualize how tall the player is.
         /// </summary>
         public virtual float YOffset => yOffset;
 
         /// <summary>
-        /// 
+        /// The rate at which the game object containing <see cref="FollowPlayer"/> follows the player.
         /// </summary>
         public virtual float FollowSpeedOmega => followSpeedOmega;
 

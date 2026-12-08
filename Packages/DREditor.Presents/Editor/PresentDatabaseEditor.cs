@@ -125,7 +125,7 @@ namespace DREditor.Presents.Editor
         protected virtual void ShowPresentImage(Present present)
         {
             using (new EditorGUILayout.VerticalScope())
-                GUILayout.Label(AssetPreview.GetAssetPreview(present.Image));
+                GUILayout.Label(AssetPreview.GetAssetPreview(present.Sprite));
         }
 
         /// <summary>
@@ -170,9 +170,9 @@ namespace DREditor.Presents.Editor
         {
             foreach (Present present in database.presents)
             {
-                if (present.Image != null)
+                if (present.Sprite != null)
                 {
-                    present.ID = Int32.Parse(Regex.Match(present.Image.name, @"\d+").Value);
+                    present.ID = Int32.Parse(Regex.Match(present.Sprite.name, @"\d+").Value);
 
                     EditorUtility.SetDirty(present);
                 }

@@ -142,9 +142,7 @@ namespace DREditor.FreeTime
 
             IReactionEntry studentReaction =
                 ((Present)o)
-                .attributes
-                .OfType<StudentReactionCollection>()
-                .FirstOrDefault()
+                .FirstOfType<StudentReactionCollection>()
                 .studentReactions
                 .Find(studentReaction => studentReaction.Character == character);
 

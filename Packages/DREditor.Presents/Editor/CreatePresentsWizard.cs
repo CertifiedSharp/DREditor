@@ -122,7 +122,7 @@ namespace DREditor.Presents.Editor
 
             present.ID = EvaluatePresentID(image, id);
 
-            present.Image = image;
+            present.Sprite = image;
 
             StudentReactionCollection collection = new();
 

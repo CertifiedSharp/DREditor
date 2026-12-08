@@ -35,7 +35,7 @@ namespace DREditor.DialogueMechanics.Investigation.Editor
             {
                 playerInfo.AddBullet(bullet.DisplayName);
 
-                if (bullet.OfType<IBuildableDescription>() is IBuildableDescription collection &&
+                if (bullet.FirstOfType<IBuildableDescription>() is IBuildableDescription collection &&
                     collection.GetFragmentNames() is string[] fragments)
                     foreach (var piece in fragments)
                         playerInfo.AddPiece(piece);

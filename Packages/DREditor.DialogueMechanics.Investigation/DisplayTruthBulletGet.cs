@@ -71,7 +71,7 @@ namespace DREditor.DialogueMechanics.Investigation
         protected virtual void CheckTruthBulletGet(TruthBulletGet truthBulletData)
         {
             if (truthBulletData.truthBullet != null)
-                DisplayTruthBullet(truthBulletData.truthBullet.Image);
+                DisplayTruthBullet(truthBulletData.truthBullet.Sprite);
             else
                 UnityEngine.Debug.LogError($"{ToString()}: Don't make a TruthBulletGet Event " +
                     $"without referencing a Truth Bullet you moron.");

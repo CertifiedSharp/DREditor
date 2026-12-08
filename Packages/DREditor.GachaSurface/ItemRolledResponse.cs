@@ -95,7 +95,7 @@ namespace DREditor.GachaSurface
         /// </summary>
         protected virtual void DisplayItemData()
         {
-            itemImage.sprite = rolledItem.Image;
+            itemImage.sprite = rolledItem.Sprite;
 
             itemNameText.text = rolledItem.DisplayName + presentNameSuffix;
         }

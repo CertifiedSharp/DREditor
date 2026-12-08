@@ -124,7 +124,7 @@ namespace DREditor.UI.Menus
                 {
                     TruthBulletDataHandler.AddBullet(bullet.DisplayName);
 
-                    if (bullet.OfType<IBuildableDescription>() is IBuildableDescription collection)
+                    if (bullet.FirstOfType<IBuildableDescription>() is IBuildableDescription collection)
                         foreach (var fragment in collection.GetFragmentNames())
                             TruthBulletDataHandler.AddPiece(fragment);
                 }
@@ -224,11 +224,11 @@ namespace DREditor.UI.Menus
         /// <param name="truthBullet"></param>
         protected virtual void DisplayBulletInfo(TruthBullet truthBullet)
         {
-            if (truthBullet.Image != null)
-                bulletImage.sprite = truthBullet.Image;
+            if (truthBullet.Sprite != null)
+                bulletImage.sprite = truthBullet.Sprite;
 
             string builtDescription = truthBullet
-                .OfType<IBuildableDescription>()?[truthBullet.Description, TruthBulletDataHandler.pieceBullets];
+                .FirstOfType<IBuildableDescription>()?[truthBullet.Description, TruthBulletDataHandler.pieceBullets];
 
             if (!string.IsNullOrEmpty(builtDescription))
                 bulletText.text = builtDescription;
