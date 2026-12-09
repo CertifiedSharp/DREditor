@@ -37,18 +37,14 @@ namespace DREditor.EndEvents
         protected virtual bool EvaluateCustomEndEvent<T>(DialogueBase<T> dialogue, Action<DialogueCore[]> interruptDialogue)
             where T : Line
         {
-            if (dialogue is Dialogue currentDialogue && currentDialogue != null)
+            if (dialogue.GetEndEvent<EndEvent>() is EndEvent eventInvoke)
             {
-                bool isntLeaving = !isLeaving.Value;
-
-                bool endEventIsValid = currentDialogue.EndEvent.Enabled && currentDialogue.EndEvent.CustomCall != "";
-
-                bool shouldTriggerEvent = endEventIsValid && isntLeaving;
+                bool shouldTriggerEvent = eventInvoke.CustomCall != "" && !isLeaving.Value;
 
                 if (shouldTriggerEvent)
-                    DialogueEventSystem.TriggerEvent(currentDialogue.EndEvent.CustomCall);
+                    DialogueEventSystem.TriggerEvent(eventInvoke.CustomCall);
 
-                if (shouldTriggerEvent && currentDialogue.EndEvent.CallBreak)
+                if (shouldTriggerEvent && eventInvoke.CallBreak)
                     return true;
             }
 

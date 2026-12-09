@@ -38,16 +38,13 @@ namespace DREditor.EndEvents
         protected virtual bool EvaluateEndPhaseChangeEvent<T>(DialogueBase<T> dialogue) 
             where T : Line
         {
-            if (dialogue is Dialogue currentDialogue && currentDialogue != null)
+            if (dialogue.GetEndEvent<StartInvestigation>() is StartInvestigation phase)
             {
-                if (currentDialogue.StartInvestigation.Enabled)
-                {
-                    cleanUpDialogueReader.Raise();
+                cleanUpDialogueReader.Raise();
 
-                    PhaseChanged?.Invoke(currentDialogue.StartInvestigation);
-                }
+                PhaseChanged?.Invoke(phase);
 
-                return currentDialogue.StartInvestigation.Enabled;
+                return true;
             }
 
             return false;
