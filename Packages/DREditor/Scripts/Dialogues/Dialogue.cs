@@ -39,32 +39,25 @@ namespace DREditor.Dialogues
         public virtual void SetInstant(bool IsInstant) => this.IsInstant = IsInstant;
 
 
-        public bool HasChoiceDialogueAtIndex(int index)
-        {
-            if (Choices.Count == 0) return false;
-            return Choices[index].NextDialogue != null;
-        }
-
         public override bool IsNested(DialogueCore dia, List<DialogueCore> history)
         {
-            if (Choices.Count > 0)
+            var choices = GetEndEvent<ChoiceEvent>().Choices;
+
+            foreach (var choice in choices)
             {
-                foreach (Choice choice in Choices)
+                if (choice is Choice Choice && Choice.NextDialogue != null)
                 {
-                    if (choice.NextDialogue != null)
+                    if (history.Contains(Choice.NextDialogue))
+                        return false;
+
+                    if (Choice.NextDialogue == dia)
+                        return true;
+                    else
                     {
-                        if (history.Contains(choice.NextDialogue))
-                            return false;
+                        history.Add(Choice.NextDialogue);
 
-                        if (choice.NextDialogue == dia)
+                        if (Choice.NextDialogue.IsNested(dia, history))
                             return true;
-                        else
-                        {
-                            history.Add(choice.NextDialogue);
-
-                            if (choice.NextDialogue.IsNested(dia, history))
-                                return true;
-                        }
                     }
                 }
             }
@@ -95,8 +88,9 @@ namespace DREditor.Dialogues
             {
                 var choiceEvent = new ChoiceEvent();
 
-                foreach (var c in Choices)
-                    choiceEvent.Choices.Add(c);
+                foreach (var choice in Choices)
+                    if (!string.IsNullOrEmpty(choice.ChoiceText) || choice.nextDialogue != null || choice.callBreak)
+                        choiceEvent.Choices.Add(choice);
 
                 EndEvents.Add(choiceEvent);
             }

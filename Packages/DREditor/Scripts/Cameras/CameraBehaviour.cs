@@ -1,4 +1,5 @@
 //Author: Happy30
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.EventObjects;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,7 +13,6 @@ namespace DREditor.Cameras
         public bool DR_Style => drCam != null?
             drCam.Value : DR_Cam;
         [SerializeField] bool DR_Cam = false;
-        public Crouch CrouchModifier;
         public Headbobbing HeadbobbingModifier;
         [SerializeField] ValueWithEvent<bool, BoolEvent> headbobbing = null;
         public bool HeadbobbingEnabled => headbobbing != null?

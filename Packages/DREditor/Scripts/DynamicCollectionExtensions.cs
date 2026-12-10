@@ -1,5 +1,6 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace DREditor
 {
@@ -83,5 +84,18 @@ namespace DREditor
         /// <param name="obj">The object to change to <typeparamref name="T"/>.</param>
         /// <returns>The the object as the specified type <typeparamref name="T"/>.</returns>
         public static T As<T>(this object obj) where T : class => obj as T;
+
+        /// <summary>
+        /// If the object is a MonoBehaviour, sets it's enabled state for more cleaner looking code.
+        /// </summary>
+        /// <param name="obj">The assumed MonoBehaviour object.</param>
+        /// <param name="enabled">The enabled state to set on the MonoBehaviour.</param>
+        public static void Enable(this object obj, bool enabled)
+        {
+            if (obj is MonoBehaviour behaviour)
+                behaviour.enabled = enabled;
+            else
+                Debug.LogWarning("ALERT: Do not call the Enable() function if it is not a MonoBehaviour!");
+        }
     }
 }

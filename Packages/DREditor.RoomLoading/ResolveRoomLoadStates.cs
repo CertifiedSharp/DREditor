@@ -12,21 +12,21 @@ namespace DREditor.RoomLoading
     public class ResolveRoomLoadStates : RoomLoadComponent, IRoomLoadResolver
     {
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in a menu that isn't the pause menu.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in a menu that isn't the pause menu.")]
         [SerializeField] protected BoolWithEvent inMenu = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in TPFD Mode.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in TPFD Mode.")]
         [SerializeField] protected BoolWithEvent inTPFD = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the game is in the loading process.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the game is in the loading process.")]
         [SerializeField] protected BoolWithEvent inLoading = null;
 
         /// <summary>

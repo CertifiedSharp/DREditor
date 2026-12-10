@@ -2,9 +2,9 @@
 #if DOTWEEN
 using DG.Tweening;
 #endif
+using DREditor.Cameras;
 using DREditor.Doors;
 using DREditor.EventObjects;
-using DREditor.FPC;
 using DREditor.TwoPointFiveD;
 using System;
 using System.Collections;
@@ -89,7 +89,7 @@ namespace DREditor.SubAreas
         /// <summary>
         ///
         /// </summary>
-        protected ControlMonobehaviours playerSystem;
+        protected IPlayerBehaviourController playerSystem;
 
         /// <summary>
         ///
@@ -128,7 +128,7 @@ namespace DREditor.SubAreas
         {
             mainCamera = GameObject.FindGameObjectWithTag(mainCameraTag).GetComponent<UnityEngine.Camera>();
 
-            playerSystem = mainCamera.transform.root.GetComponent<ControlMonobehaviours>();
+            playerSystem = mainCamera.transform.root.GetComponent<IPlayerBehaviourController>();
 
             managers = FindObjectsByType<TPFDManager>().Where(manager => manager.enabled).ToArray();
         }

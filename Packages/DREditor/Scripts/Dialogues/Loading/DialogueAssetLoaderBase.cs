@@ -326,7 +326,9 @@ namespace DREditor.Dialogues.Loading
         {
             UnityEngine.Debug.Log("Reached end of Load Through: Loading next save choice: " + choiceCount);
 
-            if (dialogue is Dialogue dia && dia.Choices[Choices[choiceCount]].NextDialogue is DialogueBase<T> viableDialogue)
+            Choice choice = dialogue.GetEndEvent<ChoiceEvent>()?.Choices[Choices[choiceCount]].As<Choice>();
+
+            if (choice.NextDialogue is DialogueBase<T> viableDialogue)
             {
                 choiceCount++;
 

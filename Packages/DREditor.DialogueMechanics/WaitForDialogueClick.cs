@@ -34,9 +34,9 @@ namespace DREditor.DialogueMechanics
         [SerializeField] protected BoolWithEvent inFastForwardMode = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in a menu that isn't the pause menu.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in a menu that isn't the pause menu.")]
         [SerializeField] protected BoolWithEvent inMenu = null;
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace DREditor.DialogueMechanics
             {
                 bool OnLastLine = dialogue.Lines.IndexOf(currentLine) == currentDialogue.Lines.Count - 1;
 
-                bool hasChoices = OnLastLine && dialogue.Choices.Count != 0;
+                bool hasChoices = OnLastLine && dialogue.GetEndEvent<ChoiceEvent>() is ChoiceEvent choiceEvent && choiceEvent.Choices.Count != 0;
 
                 if (!hasChoices)
                     yield return WaitForButtonClick(currentDialogue, currentLine);

@@ -25,9 +25,9 @@ namespace DREditor.EndEvents
     public class SceneTransitionEndEventHandler : DialogueComponent, IDialogueEndEventRoutine, IClearDialogueSaveData, IDRESaveable
     {
         /// <summary>
-        ///
+        /// Global event for whether the game is in the loading process.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the game is in the loading process.")]
         [SerializeField] protected BoolWithEvent inLoading = null;
 
         /// <summary>

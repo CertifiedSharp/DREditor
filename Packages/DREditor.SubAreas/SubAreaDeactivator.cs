@@ -52,9 +52,9 @@ namespace DREditor.SubAreas
         [SerializeField] protected string onDidntLeaveEvent = "SubAreaOnDidntLeave";
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in a menu that isn't the pause menu.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in a menu that isn't the pause menu.")]
         [SerializeField] protected BoolWithEvent inMenu = null;
 
         /// <summary>
@@ -89,7 +89,11 @@ namespace DREditor.SubAreas
             ResubscribeLeaveInput = () => ServiceLocator.GetService<IInputManager>().GetLeave().performed += Release;
         }
 
-        protected virtual void OnDestroy() => ServiceLocator.GetService<IInputManager>().GetLeave().performed -= Release;
+        protected virtual void OnDestroy()
+        {
+            if (ServiceLocator.HasService(out IInputManager inputManager))
+                inputManager.GetLeave().performed -= Release;
+        }
 
         /// <inheritdoc/>
         public override void Initialize(object subAreaData) => Data = (SubAreaData)subAreaData;
@@ -212,7 +216,7 @@ namespace DREditor.SubAreas
         {
             inLeaveProcess.SetValue(!to);
 
-            playerSystem.TPFDScript.enabled = to;
+            playerSystem.EnableTPFD(to);
 
             hasMenuAccess.SetValue(to);
         }
@@ -282,7 +286,7 @@ namespace DREditor.SubAreas
         {
             playerSystem.EnableBehaviours(false);
 
-            playerSystem.enabled = false;
+            playerSystem.Enable(false);
 
             inTPFD.Value = false;
 
@@ -292,7 +296,7 @@ namespace DREditor.SubAreas
 
             yield return MoveCameraToPosition(Data.returnPosition, Data.returnRotation, panToBodyTime, panToBodyBufferTime);
 
-            playerSystem.enabled = true;
+            playerSystem.Enable(true);
 
             playerSystem.EnableBehaviours(true);
         }
@@ -304,9 +308,9 @@ namespace DREditor.SubAreas
         {
             yield return new WaitUntil(() => ServiceLocator.GetService<GlobalFade>().IsDark);
 
-            playerSystem.enabled = true;
+            playerSystem.Enable(true);
 
-            playerSystem.TPFDScript.enabled = true;
+            playerSystem.EnableTPFD(true);
         }
 
         /// <inheritdoc/>

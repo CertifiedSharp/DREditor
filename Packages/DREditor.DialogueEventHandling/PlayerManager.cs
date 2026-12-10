@@ -1,7 +1,7 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+using DREditor.Cameras;
 using DREditor.Dialogues.Events;
 using DREditor.EventObjects;
-using DREditor.FPC;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,8 +12,9 @@ namespace DREditor.DialogueEventHandling
     /// <summary>
     ///
     /// </summary>
-    /// <remarks></remarks>
-	[ClassHeader("")]
+    /// <remarks>The strings for the events in this script are static due to how core their functionality is.</remarks>
+	[ClassHeader(nameof(SceneEventListener) +
+        "\n\n")]
     [DefaultExecutionOrder(-1000)]
     public class PlayerManager : SceneEventListener
     {
@@ -50,7 +51,7 @@ namespace DREditor.DialogueEventHandling
         /// <summary>
         ///
         /// </summary>
-        protected ControlMonobehaviours[] controllers = null;
+        protected IPlayerBehaviourController[] controllers = null;
 
 
         /// <summary>
@@ -70,7 +71,7 @@ namespace DREditor.DialogueEventHandling
                 Destroy(gameObject);
             }
 
-            controllers = FindObjectsByType<ControlMonobehaviours>();
+            controllers = FindObjectsByType<MonoBehaviour>().OfType<IPlayerBehaviourController>().ToArray();
 
             Initialize();
         }
@@ -182,9 +183,9 @@ namespace DREditor.DialogueEventHandling
         {
             foreach (var controller in controllers)
             {
-                controller.enabled = to;
+                controller.Enable(to);
 
-                controller.SetSetting(to);
+                controller.SetLastDisabledState(to);
             }
 
             controllersEnabled.SetValue(to);
@@ -199,9 +200,9 @@ namespace DREditor.DialogueEventHandling
 
             foreach (var controller in controllers)
             {
-                controller.SetDisable(false);
+                controller.SetInputDisabled(false);
 
-                controller.SetSetting(false);
+                controller.SetLastDisabledState(false);
             }
         }
     }

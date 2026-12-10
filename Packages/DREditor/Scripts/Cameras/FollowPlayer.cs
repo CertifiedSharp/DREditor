@@ -1,5 +1,5 @@
 ﻿//Author: Happy30
-//Reworked/Cleaned Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using UnityEngine;
 using UnityEngine.Serialization;
 

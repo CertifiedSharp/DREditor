@@ -2,7 +2,7 @@
 using DREditor.Dialogues;
 using DREditor.Dialogues.Loading;
 using DREditor.EventObjects;
-using DREditor.FPC;
+using DREditor.Cameras;
 using DREditor.Saving;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,9 +20,9 @@ namespace DREditor.RoomLoading
     public class DialogueRoomLoader : RoomLoadComponent, IDRELoadable, IRoomLoadRoutine, IRoomLoadResolver
     {
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in dialogue gameplay.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
         /// <summary>

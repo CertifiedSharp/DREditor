@@ -72,9 +72,9 @@ namespace DREditor.Tutorials
         [SerializeField] protected BoolWithEvent callTutorialUI = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in a menu that isn't the pause menu.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in a menu that isn't the pause menu.")]
         [SerializeField] protected BoolWithEvent inMenu = null;
 
 

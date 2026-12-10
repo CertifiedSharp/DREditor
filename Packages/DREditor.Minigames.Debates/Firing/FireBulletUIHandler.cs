@@ -22,9 +22,9 @@ namespace DREditor.Minigames.Debates.Firing
     public class FireBulletUIHandler : ControlledComponent, IFireBulletUIEvent, IReloadResolverRoutine
     {
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in dialogue gameplay.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
         /// <summary>

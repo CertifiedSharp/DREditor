@@ -1,5 +1,5 @@
 ﻿//Author: SeleniumSoul
-//Updated by Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using UnityEngine;
 
 namespace DREditor.Cameras

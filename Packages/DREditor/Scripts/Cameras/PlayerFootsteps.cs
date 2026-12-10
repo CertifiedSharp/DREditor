@@ -8,7 +8,7 @@ using DREditor.EventObjects;
 using System.Collections;
 using UnityEngine;
 
-namespace DREditor.FPC
+namespace DREditor.Cameras
 {
 
     public class PlayerFootsteps : MonoBehaviour

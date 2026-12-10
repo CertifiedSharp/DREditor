@@ -20,9 +20,9 @@ namespace DREditor.RoomLoading
         [SerializeField] protected GateDatabase gateDatabase = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in TPFD Mode.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in TPFD Mode.")]
         [SerializeField] protected BoolWithEvent inTPFD = null;
 
         /// <summary>

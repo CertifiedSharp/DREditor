@@ -12,8 +12,10 @@ namespace DREditor.Services
         /// <summary>
         /// When true, only allows one of this script to be active in the game at a time.
         /// </summary>
-        [Header("Service Holders are scripts that may hold a service that carries over this game object across scenes instead of destroying it. " +
-            "\n\nIf there is no header displaying what type the service is being held, it is likely on another script and is just here to hold it.")]
+        [Header("Service Holders are scripts that may hold a service that carries over this game object across scenes instead of destroying it.")]
+        [Space]
+        [Header("If there is no header displaying what type the service is being held, it is likely on another script and is just here to hold it.")]
+        [Space]
         [Header("Service Settings")]
         [Space]
         [Tooltip("When true, only allows one of this script to be active in the game at a time.")]

@@ -1,6 +1,6 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+using DREditor.Cameras;
 using DREditor.EventObjects;
-using DREditor.FPC;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -43,17 +43,17 @@ namespace DREditor.UIHandling.Reticles
 
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in dialogue gameplay.
         /// </summary>
         [Header("")]
         [Divider]
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in TPFD Mode.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in TPFD Mode.")]
         [SerializeField] protected BoolWithEvent inTPFD = null;
 
         /// <summary>
@@ -119,17 +119,10 @@ namespace DREditor.UIHandling.Reticles
         {
             base.Start();
 
-            var behaviourControllers = FindObjectsByType<ControlMonobehaviours>().ToList();
+            var behaviourControllers = FindObjectsByType<MonoBehaviour>().OfType<IPlayerBehaviourController>();
 
             foreach (var controller in behaviourControllers)
-            {
-                if (controller.RaycastScript == null)
-                {
-                    controller.SetRaycastScript(this);
-
-                    controller.MonoBehaviours.Add(this);
-                }
-            }
+                controller.SetRaycastScript(this);
 
             if (targetCamera == null)
                 targetCamera = UnityEngine.Camera.main;

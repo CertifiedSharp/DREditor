@@ -173,13 +173,16 @@ namespace DREditor.Choices
         /// </summary>
         protected virtual void InitializeChoices()
         {
-            for (int i = 0; i < currentDialogue.Choices.Count; i++)
+            ChoiceEvent choiceEvent = currentDialogue.GetEndEvent<ChoiceEvent>();
+
+            for (int i = 0; i < choiceEvent?.Choices.Count; i++)
             {
-                if (currentDialogue.Choices[i].ChoiceText != "")
+                if (choiceEvent.Choices[i].ChoiceText is string choiceText && 
+                    !string.IsNullOrEmpty(choiceText))
                 {
                     choiceOptions[i].gameObject.SetActive(true);
 
-                    choiceOptions[i].SetText(currentDialogue.Choices[i].ChoiceText);
+                    choiceOptions[i].SetText(choiceText);
                 }
                 else
                     choiceOptions[i].gameObject.SetActive(false);
@@ -229,13 +232,15 @@ namespace DREditor.Choices
         /// </summary>
         protected virtual void PlayChoiceDialogue()
         {
-            if (!isLeaving.Value && currentDialogue.HasChoiceDialogueAtIndex(selectedChoiceIndex))
+            Choice choice = currentDialogue.GetEndEvent<ChoiceEvent>()?.Choices[selectedChoiceIndex]?.As<Choice>();
+
+            if (!isLeaving.Value && choice != null)
             {
                 TriggerDialogueFlag();
 
                 fastForwardModeWasEnabled.SetValue(true);
 
-                Dialogue[] dialogues = { currentDialogue.Choices[selectedChoiceIndex].NextDialogue };
+                Dialogue[] dialogues = { choice.NextDialogue };
 
                 choiceSaveHandler.AddChoice(selectedChoiceIndex);
 
@@ -250,13 +255,15 @@ namespace DREditor.Choices
         /// </summary>
         protected virtual void TriggerCustomChoiceDialogueEvent()
         {
-            if (!isLeaving.Value && currentDialogue.Choices[selectedChoiceIndex].CustomCall != "")
+            Choice choice = currentDialogue.GetEndEvent<ChoiceEvent>()?.Choices[selectedChoiceIndex].As<Choice>();
+
+            if (!isLeaving.Value && choice?.CustomCall != "")
             {
                 TriggerDialogueFlag();
 
-                DialogueEventSystem.TriggerEvent(currentDialogue.Choices[selectedChoiceIndex].CustomCall);
+                DialogueEventSystem.TriggerEvent(choice.CustomCall);
 
-                if (currentDialogue.Choices[selectedChoiceIndex].CallBreak)
+                if (choice.CallBreak)
                     exitParentRoutine?.Invoke();
             }
         }

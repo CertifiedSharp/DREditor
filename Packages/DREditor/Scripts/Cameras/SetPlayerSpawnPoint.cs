@@ -1,8 +1,9 @@
 ﻿//Author: SeleniumSoul
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.EventObjects;
 using UnityEngine;
 
-namespace DREditor.FPC
+namespace DREditor.Cameras
 {
     public class SetPlayerSpawnPoint : MonoBehaviour
     {

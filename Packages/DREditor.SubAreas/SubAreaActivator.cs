@@ -162,7 +162,7 @@ namespace DREditor.SubAreas
 
             if (Data.isWaitingAuto)
             {
-                UnityEngine.Debug.Log(ToString() + ": Is Waiting Auto Was True");
+                UnityEngine.Debug.Log("REPORT: Is Waiting Auto Was True");
 
                 SubscribeEndDialogueEvent(EndOfActivationHandler);
 
@@ -189,13 +189,11 @@ namespace DREditor.SubAreas
 
                 SubscribeEndDialogueEvent(ActivateSubAreaOnDialogueEnd);
 
-                UnityEngine.Debug.Log("Start Dialogue and Data hasn't finished start");
-
-                return;
+                UnityEngine.Debug.Log("REPORT: Start Dialogue and Data hasn't finished start");
             }
             else
             {
-                UnityEngine.Debug.Log("Activation else");
+                UnityEngine.Debug.Log("REPORT: Activation else");
 
                 Activate();
             }
@@ -242,7 +240,7 @@ namespace DREditor.SubAreas
 
             playerSystem.EnableBehaviours(false);
 
-            playerSystem.enabled = false;
+            playerSystem.Enable(false);
 
             if (AlreadyInTPFD())
                 GetTPFDDoors().ForEach(door => door.RemoveDoorControl());
@@ -314,11 +312,11 @@ namespace DREditor.SubAreas
 
             inTPFD.Value = true;
 
-            playerSystem.TPFDScript.enabled = true;
+            playerSystem.EnableTPFD(true);
 
-            ((PnCCamera)playerSystem.TPFDScript).Controllable = true;
+            FindAnyObjectByType<PnCCamera>().Controllable = true;
 
-            playerSystem.RaycastScript.enabled = true;
+            playerSystem.EnableRaycast(true);
 
             if (!reticleCanSelect.Value)
                 reticleCanSelect.SetValue(true);
@@ -340,7 +338,7 @@ namespace DREditor.SubAreas
         /// </summary>
         protected virtual IEnumerator MoveToSubAreaPosition()
         {
-            PnCCamera pnc = (PnCCamera)playerSystem.TPFDScript;
+            PnCCamera pnc = FindAnyObjectByType<PnCCamera>();
 
             pnc.ClearPosition();
 

@@ -25,9 +25,6 @@ namespace DREditor.Choices
         }
 
 
-        /// <summary>
-        ///
-        /// </summary>
         /// <inheritdoc/>
         public virtual IEnumerator LineWaitForClick<T>
             (DialogueBase<T> currentDialogue, Line currentLine, Action exitParentCallback = null)
@@ -38,7 +35,7 @@ namespace DREditor.Choices
 
             bool OnLastLine = dialogue.Lines.IndexOf(currentLine) == dialogue.Lines.Count - 1;
 
-            bool hasChoices = OnLastLine && dialogue.Choices.Count != 0;
+            bool hasChoices = OnLastLine && dialogue.GetEndEvent<ChoiceEvent>() is ChoiceEvent choiceEvent && choiceEvent.Choices.Count != 0;
 
             if (hasChoices)
             {

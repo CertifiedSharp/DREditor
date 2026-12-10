@@ -1,9 +1,10 @@
 ﻿//Author: Happy30
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.EventObjects;
 using System.Collections;
 using UnityEngine;
 
-namespace DREditor.FPC
+namespace DREditor.Cameras
 {
     public class InitializePosition : MonoBehaviour
     {

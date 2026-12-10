@@ -36,9 +36,9 @@ namespace DREditor.UIHandling
         [SerializeField] protected BoolWithEvent inVideoMode = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in dialogue gameplay.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
 

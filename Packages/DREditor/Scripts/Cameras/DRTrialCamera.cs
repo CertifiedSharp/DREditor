@@ -1,5 +1,5 @@
 ﻿// Main Trial Camera Script for DREditor Author: SeleniumSoul
-//Edited by: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using UnityEngine;
 
 namespace DREditor.Cameras

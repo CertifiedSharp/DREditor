@@ -32,9 +32,9 @@ namespace DREditor.Doors
         [SerializeField] protected BoolWithEvent changingObserve = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in a menu that isn't the pause menu.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in a menu that isn't the pause menu.")]
         [SerializeField] protected BoolWithEvent inMenu = null;
 
         /// <summary>
@@ -44,9 +44,9 @@ namespace DREditor.Doors
         [SerializeField] protected BoolWithEvent isLoadingToRoom = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in dialogue gameplay.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
         /// <summary>

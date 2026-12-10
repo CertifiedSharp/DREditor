@@ -24,11 +24,11 @@ namespace DREditor.Minigames.RS.Managers
     public class RSGroupManager : DebateGroupManagerBase<RSGroup>
     {
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in dialogue gameplay.
         /// </summary>
         [Header("")]
         [Divider]
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
         /// <summary>

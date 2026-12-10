@@ -1,4 +1,5 @@
 ﻿//Author: Happy30
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using System;
 using DREditor.EventObjects;
 using UnityEngine;

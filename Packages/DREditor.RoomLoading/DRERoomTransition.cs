@@ -21,9 +21,9 @@ namespace DREditor.RoomLoading
         [SerializeField] protected bool replaceActiveTransition = false;
 
         /// <summary>
-        ///
+        /// Global event for whether the game is in the loading process.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the game is in the loading process.")]
         [SerializeField] protected BoolWithEvent inLoading = null;
 
 

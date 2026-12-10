@@ -1,12 +1,11 @@
-//Camera Script for DREditor Author: SeleniumSoul
-//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+﻿//Camera Script for DREditor Author: SeleniumSoul
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.EventObjects;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace DREditor.Cameras
 {
-    using Debug = UnityEngine.Debug;
     [AddComponentMenu("DREditor/Cameras/Point and Click Camera")]
     public class PnCCamera : SceneEventListener
     {
@@ -37,14 +36,15 @@ namespace DREditor.Cameras
 
         protected int invertXInt;
 
+        /// <summary>
+        /// 
+        /// </summary>
         [Tooltip("")]
         [SerializeField] protected InputActionReference tpfdMove;
 
-        [SerializeField] ValueWithEvent<bool, BoolEvent> invertX = null;
+        [SerializeField] protected ValueWithEvent<bool, BoolEvent> invertX = null;
 
 
-
-        
         void Update()
         {
             if (Controllable)
@@ -115,7 +115,7 @@ namespace DREditor.Cameras
         {
             FocusCamera(GameObject.Find(TarObj), Vector3.zero, 8f);
 
-            Debug.Log($"REPORT: {nameof(PnCCamera)}: Focusing on " + TargetObject.name + "using a string.");
+            Debug.Log($"REPORT: {nameof(PnCCamera)}: Focusing on " + TargetObject.name + " using a string.");
         }
 
         public void FocusCamera(GameObject target, Vector3 rotation, float distance)

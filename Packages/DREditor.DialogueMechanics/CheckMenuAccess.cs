@@ -70,7 +70,7 @@ namespace DREditor.DialogueMechanics
         {
             bool OnLastLine = currentDialogue.Lines.IndexOf((T)currentLine) == currentDialogue.Lines.Count - 1;
 
-            bool hasChoices = OnLastLine && currentDialogue is Dialogue dialogue && dialogue.Choices.Count != 0;
+            bool hasChoices = OnLastLine && currentDialogue.GetEndEvent<ChoiceEvent>() is ChoiceEvent choiceEvent && choiceEvent.Choices.Count != 0;
 
             bool notFastForwardInRegularDialogue = !inInstant.Value && !inFastForwardMode.Value;
 

@@ -1,9 +1,10 @@
 //Author: Happy30
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.EventObjects;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace DREditor.FPC
+namespace DREditor.Cameras
 {
     [RequireComponent(typeof(CharacterController))]
     public class MovePlayer : MonoBehaviour

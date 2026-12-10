@@ -37,11 +37,11 @@ namespace DREditor.Presents.UI
 
 
         /// <summary>
-        ///
+        /// Global event for whether the player is currently in a menu that isn't the pause menu.
         /// </summary>
         [Header("")]
         [Divider]
-        [Tooltip("")]
+        [Tooltip("Global event for whether the player is currently in a menu that isn't the pause menu.")]
         [SerializeField] protected BoolWithEvent inMenu = null;
 
         /// <summary>

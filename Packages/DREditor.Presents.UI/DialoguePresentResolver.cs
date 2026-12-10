@@ -93,12 +93,19 @@ namespace DREditor.Presents.UI
         protected virtual void ResolveNotGivingPresent()
         {
             if (ServiceLocator.HasService<IDialogueManager>())
-                if (((Dialogue)ServiceLocator.GetService<IDialogueManager>().GetReader().GetCurrentDialogue())
-                    .Choices[noSelectionIndex].NextDialogue != null)
+                if (GetSelectedChoiceDialogue() != null)
                     ForceDidntGivePresentChoice();
                 else
                     ServiceLocator.GetService<IDialogueManager>().GetEnder().StopDialogue();
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected virtual Dialogue GetSelectedChoiceDialogue() =>
+            ((Dialogue)ServiceLocator.GetService<IDialogueManager>().GetReader().GetCurrentDialogue())
+                    .GetEndEvent<ChoiceEvent>()?.Choices[noSelectionIndex].As<Choice>().NextDialogue;
 
         /// <summary>
         ///
@@ -109,7 +116,7 @@ namespace DREditor.Presents.UI
 
             Dialogue[] originalDialogue = new Dialogue[1];
 
-            originalDialogue[0] = ((Dialogue)dialogueReader.GetCurrentDialogue()).Choices[noSelectionIndex].NextDialogue;
+            originalDialogue[0] = GetSelectedChoiceDialogue();
 
             dialogueReader.PlayDialogues(originalDialogue);
 
