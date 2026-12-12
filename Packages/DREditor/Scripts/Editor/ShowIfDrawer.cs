@@ -17,6 +17,7 @@ namespace DREditor.Editor
         /// </summary>
         private bool showField = true;
 
+
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             object target = property.propertyType == SerializedPropertyType.ManagedReference?
@@ -43,7 +44,7 @@ namespace DREditor.Editor
                     BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
             if (method != null && method.ReturnType == typeof(bool))
-                showField = (bool)method.Invoke(method.IsStatic ? null : target, null);
+                showField = (bool)method.Invoke(method.IsStatic ? null : target, null) == showIfAttr.MatchingResult;
             else if (method != null)
                 UnityEngine.Debug.LogWarning($"ALERT: Method '{showIfAttr.MethodName}' returning bool not found on {targetType.Name}");
         }

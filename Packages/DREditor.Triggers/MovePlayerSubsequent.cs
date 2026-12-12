@@ -40,9 +40,9 @@ namespace DREditor.Triggers
         [SerializeField] protected string playerGameObjectName = "Player";
 
         /// <summary>
-        ///
+        /// The Unity GameObject Tag for the main camera. Only the main camera should have this tag.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("The Unity GameObject Tag for the main camera. Only the main camera should have this tag.")]
         [SerializeField] protected string mainCameraTag = "MainCamera";
 
 
@@ -102,9 +102,9 @@ namespace DREditor.Triggers
 
             FollowPlayer followPlayer = pncCamera.gameObject.GetComponent<FollowPlayer>();
 
-            mainCamera.transform.SetPositionAndRotation(followPlayer.GetPlayerNoLerp(), data.rotation);//0.4008825
+            followPlayer.OnSetPlayerPosition();
 
-            //ServiceLocator.GetService<PlayerManager>().DialogueCamToMain();
+            mainCamera.transform.SetPositionAndRotation(mainCamera.transform.position, data.rotation);//0.4008825
 
             DialogueEventSystem.TriggerEvent(dialogueCameraToMainEventString);
         }

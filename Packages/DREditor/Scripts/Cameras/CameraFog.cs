@@ -1,51 +1,79 @@
 //Author: Happy30
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
+using DREditor.EventObjects;
 using System.Collections;
 using UnityEngine;
 
 namespace DREditor.Cameras
 {
     /// <summary>
-    ///
+    /// Handles fog rendering through global settings.
     /// </summary>
+    [ClassHeader("Handles fog rendering through global settings.")]
     public class CameraFog : MonoBehaviour
     {
-        public float EnableDensity;
-        public float DisableDensity;
+        /// <summary>
+        /// Global event for the amount of fog density being rendered. (From 0-1)
+        /// </summary>
+        [Tooltip("Global event for the amount of fog density being rendered. (From 0-1)")]
+        [SerializeField] protected ValueWithEvent<float, FloatEvent> fogDensity = null;
+
+        /// <summary>
+        /// Global event for the multiplier the game takes to reach the target <see cref="fogDensity"/>.
+        /// </summary>
+        [Tooltip("Global event for the multiplier the game takes to reach the target fog density.")]
+        [SerializeField] protected ValueWithEvent<float, FloatEvent> fogDensityRate = null;
 
 
-        public void EnableFog()
+        protected virtual void Awake()
         {
-            StartCoroutine(EnableFogTransition());
+            if (RenderSettings.fog)
+                return;
+
+            RenderSettings.fog = fogDensity.Value > 0;
+
+            RenderSettings.fogDensity = fogDensity.Value;
         }
 
-        public void DisableFog()
+        protected virtual void OnEnable() => fogDensity.AddListener(OnFogDensityUpdated);
+
+        protected virtual void OnDisable() => fogDensity.RemoveListener(OnFogDensityUpdated);
+
+        /// <summary>
+        /// Stops any active transitions then transitions to the newly update fog density over the course of the fog density rate.
+        /// </summary>
+        /// <param name="fogEnabledDensity">The newly updated fog density.</param>
+        protected virtual void OnFogDensityUpdated(float fogEnabledDensity)
         {
-            StartCoroutine(DisableFogTransition());
+            StopAllCoroutines();
+
+            StartCoroutine(FogTransition());
         }
 
-
-        IEnumerator EnableFogTransition()
+        /// <summary>
+        /// Transitions to the newly update fog density over the course of the fog density rate.
+        /// </summary>
+        /// <remarks>I fucking hate math.</remarks>
+        protected virtual IEnumerator FogTransition()
         {
+            float targetDensity = Mathf.Clamp01(fogDensity.Value);
+
+            if (Mathf.Approximately(RenderSettings.fogDensity, targetDensity))
+                yield break;
+
             RenderSettings.fog = true;
 
-
-            while (RenderSettings.fogDensity < EnableDensity)
+            while (!Mathf.Approximately(RenderSettings.fogDensity, targetDensity))
             {
-                RenderSettings.fogDensity += Time.deltaTime / 5f;
+                RenderSettings.fogDensity = Mathf.MoveTowards(RenderSettings.fogDensity, targetDensity, fogDensityRate.Value * Time.deltaTime);
+
                 yield return null;
             }
-        }
 
+            RenderSettings.fogDensity = targetDensity;
 
-        IEnumerator DisableFogTransition()
-        {
-            RenderSettings.fog = true;
-
-            while (RenderSettings.fogDensity > DisableDensity)
-            {
-                RenderSettings.fogDensity -= Time.deltaTime / 5f;
-                yield return null;
-            }
+            if (RenderSettings.fogDensity <= 0f)
+                RenderSettings.fog = false;
         }
     }
 }

@@ -2,11 +2,13 @@
 using DREditor.EventObjects;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace DREditor.Cameras
 {
-    public class SmoothMouseLook : MonoBehaviour
+    public class SmoothMouseLook : CameraBehaviourBase, ICameraBehaviourUpdater, ICameraUpdateFromPlayerPosition
     {
+        
         [SerializeField] Vector2 _mouseAbsolute;
         [SerializeField] Vector2 _smoothMouse;
 
@@ -24,14 +26,19 @@ namespace DREditor.Cameras
 
         [SerializeField] bool InvertLook = false;
 
-        public Vector2 clampInDegrees = new Vector2(360, 180);
+        public Vector2 clampInDegrees = new(360, 180);
         public bool lockCursor;
-        public Vector2 sensitivity = new Vector2(2, 2);
-        public Vector2 smoothing = new Vector2(3, 3);
+        public Vector2 sensitivity = new(2, 2);
+        public Vector2 smoothing = new(3, 3);
         public Vector2 targetDirection;
         public Vector2 targetCharacterDirection;
 
-        public BoolWithEvent InDialogue;
+        /// <summary>
+        /// Global event for whether the player is currently in dialogue gameplay.
+        /// </summary>
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
+        [FormerlySerializedAs("InDialogue")]
+        [SerializeField] protected BoolWithEvent inDialogue = null;
 
         [Tooltip("")]
         [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
@@ -110,7 +117,7 @@ namespace DREditor.Cameras
 
             var newSensiv = sensitivity;
 
-            if (InDialogue.Value)
+            if (inDialogue.Value)
             {
                 newSensiv /= 20;
             }
@@ -159,7 +166,7 @@ namespace DREditor.Cameras
 
             var newSensiv = sensitivity;
 
-            if (InDialogue.Value)
+            if (inDialogue.Value)
             {
                 newSensiv /= 20;
             }
@@ -225,17 +232,49 @@ namespace DREditor.Cameras
         [Tooltip("")]
         [SerializeField] protected TransformWithEvent mouseAbs = null;
 
-        public virtual void OnSetPlayerState() // Called from Scene Event Listener OnSetPlayerState Scene Event
+        public bool IsMoving = false;
+
+
+        [SerializeField] ValueWithEvent<bool, BoolEvent> drCam = null;
+        public bool DR_Style => drCam != null ?
+            drCam.Value : DR_Cam;
+        [SerializeField] bool DR_Cam = false;
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected InputActionReference move;
+        public Transform Player;
+        protected virtual void Update()
+        {
+            IsMoving = move.action.ReadValue<Vector2>() != Vector2.zero;
+        }
+
+        public virtual void CameraBehaviourUpdate() => ApplyRotation(regular: true);
+
+        public virtual void OnSetPlayerPosition()
         {
             if (isLoadingFile.Value)
                 SetCorePos(mouseAbs.Value.Pos);
             else
                 SetCore();
+
+            ApplyRotation(regular: false);
         }
 
-        public void ClearPlayerSpawnTransform() // Called from Scene Event Listener StartedNewGame Scene Event
+        protected virtual void ApplyRotation(bool regular)
         {
-            playerSpawnPoint.Value.Clear();
+            if (DR_Style)
+            {
+                if (!IsMoving)
+                    transform.localRotation = GetRotation();
+                else
+                    transform.localRotation = DRGetRotation(regular);
+            }
+            else
+                transform.localRotation = GetRotation(regular);
+
+            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, Player.localEulerAngles.y, transform.localEulerAngles.z);
         }
     }
 }

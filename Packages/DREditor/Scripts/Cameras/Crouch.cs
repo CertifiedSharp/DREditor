@@ -6,24 +6,26 @@ using UnityEngine.InputSystem;
 namespace DREditor.Cameras
 {
     /// <summary>
-    /// Simple System to allow the player to crouch during ThreeD gameplay.
+    /// Allows the player to crouch during ThreeD gameplay.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
+    [ClassHeader("Allows the player to crouch during ThreeD gameplay.")]
     public class Crouch : MonoBehaviour
     {
         /// <summary>
         /// The input action (the key press) for performing the crouch behaviour.
         /// </summary>
-        [Header("Simple System to allow the player to crouch during ThreeD gameplay.")]
-        [Space]
         [Header("Input")]
+        [Divider]
         [Tooltip("The input action (the key press) for performing the crouch behaviour.")]
         [SerializeField] protected InputActionReference crouch;
+
 
         /// <summary>
         /// When true, the player only needs to click the toggle input once between crouching instead of holding the input.
         /// </summary>
         [Header("Settings")]
+        [Divider]
         [Tooltip("When true, the player only needs to click the toggle input once between crouching instead of holding the input.")]
         [SerializeField] protected bool toggleToCrouch;
 

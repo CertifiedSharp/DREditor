@@ -75,9 +75,9 @@ namespace DREditor.Talkables
         [SerializeField] protected string dialogueCameraToMainEventString = "DialogueCameraToMainCamera";
 
         /// <summary>
-        ///
+        /// The Unity GameObject Tag for the main camera. Only the main camera should have this tag.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("The Unity GameObject Tag for the main camera. Only the main camera should have this tag.")]
         [SerializeField] protected string mainCameraTag = "MainCamera";
 
         /// <summary>

@@ -30,6 +30,10 @@ namespace DREditor.EventObjects
             if (debug)
                 UnityEngine.Debug.Log(name + "'s value Initialized to: " + x.Pos);
         }
+
+        public virtual void SetValuePosition(Vector3 position) => SetValue(new(position, Value.Rot));
+
+        public void Clear() => Value.Clear();
     }
 
 

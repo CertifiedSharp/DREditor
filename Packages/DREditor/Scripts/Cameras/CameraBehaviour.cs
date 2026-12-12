@@ -3,6 +3,7 @@
 using DREditor.EventObjects;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 
 namespace DREditor.Cameras
@@ -20,20 +21,13 @@ namespace DREditor.Cameras
         [SerializeField] bool Bobbing = true;
         public FollowPlayer FollowPlayerModifier;
         public SmoothMouseLook MouseLookModifier;
-        public CameraShake CameraShake;
         public Transform Player;
-        public BoolWithEvent InCameraShakeMode;
 
         [Tooltip("")]
         [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
 
         public bool IsMoving;
-        private float _timer;
-        private float TimeForNewShake;
 
-        private Vector3 ShakeOffset;
-
-        private Vector3 originalPos;
         public bool Fog;
 
         [Tooltip("")]
@@ -43,7 +37,6 @@ namespace DREditor.Cameras
         void Start()
         {
             RenderSettings.fog = Fog;
-            InCameraShakeMode.Value = false;
         }
 
         // Update is called once per frame
@@ -57,8 +50,6 @@ namespace DREditor.Cameras
 
             UpdateHeadBobbing();
 
-            UpdateCameraShake();
-
             UpdateEnabled();
         }
 
@@ -66,74 +57,37 @@ namespace DREditor.Cameras
         protected virtual void UpdateFollowPlayer()
         {
             if (FollowPlayerModifier)
-                transform.position = FollowPlayerModifier.GetPlayerPosition();
+                FollowPlayerModifier.CameraBehaviourUpdate();
         }
 
         protected virtual void UpdateMouseLook()
         {
             if (MouseLookModifier.enabled)
             {
-                if (DR_Style)
-                {
-                    if (!IsMoving)
-                        transform.localRotation = MouseLookModifier.GetRotation();
-                    else
-                        transform.localRotation = MouseLookModifier.DRGetRotation();
-                }
-                else
-                    transform.localRotation = MouseLookModifier.GetRotation();
-
-                transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, Player.localEulerAngles.y, transform.localEulerAngles.z);
+                MouseLookModifier.CameraBehaviourUpdate();
             }
         }
-
         protected virtual void UpdateHeadBobbing()
         {
             if (HeadbobbingEnabled && HeadbobbingModifier.enabled)
-                transform.position = transform.position + new Vector3(0, HeadbobbingModifier.GetYBobAmount(), 0);
+                HeadbobbingModifier.CameraBehaviourUpdate();
         }
-
-        protected virtual void UpdateCameraShake()
-        {
-            if (CameraShake && InCameraShakeMode.Value & CameraShake.Enabled)
-            {
-                TimeForNewShake = 2 - (CameraShake.Omega.Value * 2);
-
-                _timer += Time.deltaTime;
-
-                if (_timer > TimeForNewShake)
-                {
-                    originalPos = transform.localPosition;
-                    ShakeOffset = CameraShake.GetRandomOffset();
-                    _timer = 0f;
-                }
-
-                transform.localPosition = Vector3.Lerp(transform.localPosition, originalPos + ShakeOffset, 0.2f * Time.deltaTime);
-
-                // ETween.Step(transform.localPosition, originalPos + ShakeOffset, 0.2f);
-            }
-        }
-
+        /// <summary>
+        /// Global event for whether the player is currently in dialogue gameplay.
+        /// </summary>
+        [Tooltip("Global event for whether the player is currently in dialogue gameplay.")]
+        [FormerlySerializedAs("InDialogue")]
+        [SerializeField] protected BoolWithEvent inDialogue = null;
         protected virtual void UpdateEnabled()
         {
-            if (MouseLookModifier.InDialogue.Value)
+            if (inDialogue.Value)
                 enabled = false;
         }
 
         public void CallLook()
         {
-            transform.position = FollowPlayerModifier.GetPlayerNoLerp();
-            if (DR_Style)
-            {
-                if (!IsMoving) transform.localRotation = MouseLookModifier.GetRotation();
-                else transform.localRotation = MouseLookModifier.DRGetRotation(false);
-            }
-            else
-            {
-                transform.localRotation = MouseLookModifier.GetRotation(false);
-            }
-
-            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, Player.localEulerAngles.y, transform.localEulerAngles.z);
+            FollowPlayerModifier.OnSetPlayerPosition();
+            MouseLookModifier.OnSetPlayerPosition();
         }
 
         public void OnSetPlayerState() // Called from Scene Event Listener OnSetPlayerState Scene Event
@@ -142,4 +96,59 @@ namespace DREditor.Cameras
                 CallLook();
         }
     }
+
+    //[ClassHeader(nameof(SceneEventListener) +
+    //    "\n\n" +
+    //    "\nThe scene event should be OnSetPlayerState.")]
+    //public class CameraBehaviour : SceneEventListener
+    //{
+    //    /// <summary>
+    //    /// 
+    //    /// </summary>
+    //    [Tooltip("")]
+    //    [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
+
+    //    /// <summary>
+    //    /// 
+    //    /// </summary>
+    //    [Tooltip("")]
+    //    [SerializeField] protected List<CameraBehaviourBase> cameraBehaviours = new();
+
+
+    //    protected virtual void Start() => cameraBehaviours = GetComponentsInChildren<CameraBehaviourBase>().ToList();
+
+    //    protected virtual void Update()
+    //    {
+    //        //UpdateFollowPlayer();
+
+    //        //UpdateMouseLook();
+
+    //        //UpdateHeadBobbing();
+
+    //        //UpdateEnabled();
+
+    //        foreach (var cameraBehaviour in cameraBehaviours)
+    //            if (cameraBehaviour is ICameraBehaviourUpdater updater)
+    //                updater.CameraBehaviourUpdate();
+    //    }
+
+    //    /// <inheritdoc/>
+    //    protected override void OnResponseInvoked()
+    //    {
+    //        SetPlayerState();
+
+    //        base.OnResponseInvoked();
+    //    }
+
+    //    /// <summary>
+    //    /// 
+    //    /// </summary>
+    //    protected virtual void SetPlayerState()
+    //    {
+    //        if (playerSpawnPoint.Value.Pos != Vector3.zero)
+    //            foreach (var cameraBehaviour in cameraBehaviours)
+    //                if (cameraBehaviour is ICameraUpdateFromPlayerPosition updater)
+    //                    updater.OnSetPlayerPosition();
+    //    }
+    //}
 }

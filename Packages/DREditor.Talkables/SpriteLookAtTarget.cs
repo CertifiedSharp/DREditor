@@ -54,9 +54,9 @@ namespace DREditor.Talkables
         [SerializeField] protected bool ignoreReaderCheck = false;
 
         /// <summary>
-        ///
+        /// The Unity GameObject Tag for the main camera. Only the main camera should have this tag.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("The Unity GameObject Tag for the main camera. Only the main camera should have this tag.")]
         [SerializeField] protected string mainCameraTag = "MainCamera";
 
 
