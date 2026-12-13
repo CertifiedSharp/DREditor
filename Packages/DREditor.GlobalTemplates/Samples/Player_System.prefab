@@ -749,12 +749,10 @@ GameObject:
   - component: {fileID: 6315153746243678952}
   - component: {fileID: 6315153746243678953}
   - component: {fileID: 6315153746243678950}
-  - component: {fileID: 6315153746243678958}
   - component: {fileID: 1510087550050450779}
-  - component: {fileID: 4434788618213664854}
+  - component: {fileID: 6315153746243678955}
   - component: {fileID: 6315153746243678959}
   - component: {fileID: 6315153746243678956}
-  - component: {fileID: 6315153746243678955}
   - component: {fileID: 6029320681529574325}
   - component: {fileID: 458289738}
   - component: {fileID: 458289734}
@@ -849,31 +847,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6315153746243678951}
   m_Enabled: 1
---- !u!114 &6315153746243678958
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6315153746243678951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 530b6d2620dffac4ca09741c6eec4795, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  drCam: {fileID: 11400000, guid: 9ff2d0fe31afdf7409b0fff13a896682, type: 2}
-  DR_Cam: 0
-  HeadbobbingModifier: {fileID: 6315153746243678956}
-  headbobbing: {fileID: 11400000, guid: 6c3a330b5ac4d74498723a122acf41af, type: 2}
-  Bobbing: 1
-  FollowPlayerModifier: {fileID: 6315153746243678955}
-  MouseLookModifier: {fileID: 6315153746243678959}
-  Player: {fileID: 6315153747125576899}
-  playerSpawnPoint: {fileID: 11400000, guid: cb6bbeaa532cdf144a4588b0102e27bf, type: 2}
-  IsMoving: 0
-  Fog: 1
-  move: {fileID: -2537653343038290460, guid: 5db4984853779e74db3e8e6c0ebb48c9, type: 3}
-  inDialogue: {fileID: 11400000, guid: b2839fc222ba4bc4eb8bcfee73b0c53d, type: 2}
 --- !u!114 &1510087550050450779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -893,6 +866,18 @@ MonoBehaviour:
   Response:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 6315153746243678955}
+        m_TargetAssemblyTypeName: DREditor.Cameras.FollowPlayer, DREditor
+        m_MethodName: OnSetPlayerPosition
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 6315153746243678959}
         m_TargetAssemblyTypeName: DREditor.Cameras.SmoothMouseLook, DREditor
         m_MethodName: OnSetPlayerPosition
@@ -905,19 +890,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6315153746243678958}
-        m_TargetAssemblyTypeName: DREditor.Camera.CameraBehaviour, DREditor
-        m_MethodName: OnSetPlayerState
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &4434788618213664854
+--- !u!114 &6315153746243678955
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -926,28 +899,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 6315153746243678951}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9122f094a109f78448db952c36a264a9, type: 3}
+  m_Script: {fileID: 11500000, guid: cd49434e8000b6c4c81a0af8ea126a2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Event: {fileID: 11400000, guid: 7905f84979818c34baf12a4982f46e9e, type: 2}
-  Condition: {fileID: 0}
-  conditionMustBe: 1
-  priority: 0
-  Response:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 11400000, guid: cb6bbeaa532cdf144a4588b0102e27bf, type: 2}
-        m_TargetAssemblyTypeName: DREditor.EventObjects.TransformWithEvent, DREditor
-        m_MethodName: Clear
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  mainCameraIsTarget: 1
+  mainCameraTag: MainCamera
+  cameraTransform: {fileID: 0}
+  playerSpawnPoint: {fileID: 11400000, guid: cb6bbeaa532cdf144a4588b0102e27bf, type: 2}
+  player: {fileID: 6315153747125576899}
+  yOffset: 0.75
+  followSpeedOmega: 8
 --- !u!114 &6315153746243678959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -985,7 +946,7 @@ MonoBehaviour:
   drCam: {fileID: 11400000, guid: 9ff2d0fe31afdf7409b0fff13a896682, type: 2}
   DR_Cam: 0
   move: {fileID: -2537653343038290460, guid: 5db4984853779e74db3e8e6c0ebb48c9, type: 3}
-  Player: {fileID: 6315153747125576899}
+  player: {fileID: 6315153747125576899}
 --- !u!114 &6315153746243678956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1010,24 +971,6 @@ MonoBehaviour:
   bobSpeed: 10
   bobAmount: 0.23
   runningMultiplier: 2
---- !u!114 &6315153746243678955
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6315153746243678951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd49434e8000b6c4c81a0af8ea126a2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mainCameraIsTarget: 1
-  mainCameraTag: MainCamera
-  cameraTransform: {fileID: 0}
-  player: {fileID: 6315153747125576899}
-  yOffset: 0.75
-  followSpeedOmega: 8
 --- !u!114 &6029320681529574325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1376,7 +1319,7 @@ MonoBehaviour:
   monoBehaviours:
   - {fileID: 6315153747125576902}
   - {fileID: 6315153747125576898}
-  - {fileID: 6315153746243678958}
+  - {fileID: 6315153746243678955}
   - {fileID: 6315153746243678956}
   - {fileID: 6315153746243678959}
   tpfdScript: {fileID: 6029320681529574325}

@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 namespace DREditor.Cameras
 {
-    public class SmoothMouseLook : CameraBehaviourBase, ICameraBehaviourUpdater, ICameraUpdateFromPlayerPosition
+    public class SmoothMouseLook : CameraUpdaterBase
     {
         
         [SerializeField] Vector2 _mouseAbsolute;
@@ -40,7 +40,10 @@ namespace DREditor.Cameras
         [FormerlySerializedAs("InDialogue")]
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
-        [Tooltip("")]
+        /// <summary>
+        /// Global event for assigning the players position when entering a room.
+        /// </summary>
+        [Tooltip("Global event for assigning the players position when entering a room.")]
         [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
 
         [Tooltip("")]
@@ -244,15 +247,37 @@ namespace DREditor.Cameras
         /// </summary>
         [Tooltip("")]
         [SerializeField] protected InputActionReference move;
-        public Transform Player;
-        protected virtual void Update()
+        /// <summary>
+        /// The player for this Game Object to follow.
+        /// </summary>
+        [Tooltip("The player for this Game Object to follow.")]
+        [FormerlySerializedAs("Player")]
+        [SerializeField] protected Transform player;
+
+        protected override void Update()
         {
             IsMoving = move.action.ReadValue<Vector2>() != Vector2.zero;
+
+            base.Update();
         }
 
-        public virtual void CameraBehaviourUpdate() => ApplyRotation(regular: true);
+        public override void CameraBehaviourUpdate() => ApplyRotation(regular: true);
 
+
+        /// <summary>
+        /// Updates the camera rotation when a scene event for the players position being changed has invoked.
+        /// </summary>
+        /// <remarks>Called from Scene Event Listener OnSetPlayerState Scene Event at a priority of 1.</remarks>
         public virtual void OnSetPlayerPosition()
+        {
+            if (playerSpawnPoint.Value.Pos != Vector3.zero)
+                OnPlayerPositionUpdated();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected virtual void OnPlayerPositionUpdated()
         {
             if (isLoadingFile.Value)
                 SetCorePos(mouseAbs.Value.Pos);
@@ -262,6 +287,10 @@ namespace DREditor.Cameras
             ApplyRotation(regular: false);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="regular"></param>
         protected virtual void ApplyRotation(bool regular)
         {
             if (DR_Style)
@@ -274,7 +303,7 @@ namespace DREditor.Cameras
             else
                 transform.localRotation = GetRotation(regular);
 
-            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, Player.localEulerAngles.y, transform.localEulerAngles.z);
+            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, player.localEulerAngles.y, transform.localEulerAngles.z);
         }
     }
 }

@@ -10,24 +10,25 @@ namespace DREditor.Cameras
     /// <summary>
     /// Controls a collection of behaviours depending on states for player behaviour.
     /// </summary>
+    [ClassHeader(nameof(IPlayerBehaviourController) +
+        "\n\nControls a collection of behaviours depending on states for player behaviour.")]
     public class ControlMonobehaviours : MonoBehaviour, IPlayerBehaviourController
     {
         /// <summary>
         /// When true, logs the active state (ThreeD or TPFD) to the console every time behaviours are updated.
         /// </summary>
-        [Header(nameof(IPlayerBehaviourController) +
-            "\n\nControls a collection of behaviours depending on states for player behaviour.")]
-        [Space]
-        [Space]
+        [Header("Debugging")]
+        [Divider]
         [Tooltip("When true, logs the active state (ThreeD or TPFD) to the console every time behaviours are updated.")]
         [FormerlySerializedAs("DebugOn")]
         [SerializeField] protected bool debugOn = true;
 
+
         /// <summary>
         /// Global event for whether the player is currently in a menu that isn't the pause menu.
         /// </summary>
-        [Space]
         [Header("Global Events")]
+        [Divider]
         [Tooltip("Global event for whether the player is currently in a menu that isn't the pause menu.")]
         [FormerlySerializedAs("InMenu")]
         [SerializeField] protected BoolWithEvent inMenu = null;
@@ -58,6 +59,7 @@ namespace DREditor.Cameras
         /// The locally stored state for whether the game is in TPFD mode.
         /// </summary>
         [Header("Debug Viewing States")]
+        [Divider]
         [Tooltip("The locally stored state for whether the game is in TPFD mode.")]
         [SerializeField] protected bool tpfdState = false;
 
@@ -78,6 +80,7 @@ namespace DREditor.Cameras
         /// The collection of behaviours that are responsible for different parts of the player.
         /// </summary>
         [Header("Behaviours")]
+        [Divider]
         [Tooltip("The collection of behaviours that are responsible for different parts of the player.")]
         [FormerlySerializedAs("MonoBehaviours")]
         [SerializeField] protected List<MonoBehaviour> monoBehaviours = new();

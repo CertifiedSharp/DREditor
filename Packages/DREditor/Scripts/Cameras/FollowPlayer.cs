@@ -1,5 +1,6 @@
 ﻿//Author: Happy30
 //Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
+using DREditor.EventObjects;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -8,13 +9,22 @@ namespace DREditor.Cameras
     /// <summary>
     /// Calculator for moving this Game Object along the player transform.
     /// </summary>
-    [ClassHeader(nameof(CameraBehaviourBase) + ", " + nameof(ICameraBehaviourUpdater) + nameof(ICameraUpdateFromPlayerPosition) + ", " +
+    [ClassHeader(nameof(CameraUpdaterBase) + 
         "\n\nCalculator for moving this Game Object along the player transform.")]
-    public class FollowPlayer : CameraBehaviourBase, ICameraBehaviourUpdater, ICameraUpdateFromPlayerPosition
+    public class FollowPlayer : CameraUpdaterBase
     {
+        /// <summary>
+        /// Global event for assigning the players position when entering a room.
+        /// </summary>
+        [Tooltip("Global event for assigning the players position when entering a room.")]
+        [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
+
+
         /// <summary>
         /// The player for this Game Object to follow.
         /// </summary>
+        [Header("Follow Player")]
+        [Divider]
         [Tooltip("The player for this Game Object to follow.")]
         [FormerlySerializedAs("Player")]
         [SerializeField] protected Transform player;
@@ -34,40 +44,31 @@ namespace DREditor.Cameras
         [SerializeField] protected float followSpeedOmega = 8;
 
 
-        /// <summary>
-        /// The player for this Game Object to follow.
-        /// </summary>
-        public virtual Transform Player => player;
-
-        /// <summary>
-        /// The camera height of the player, to visualize how tall the player is.
-        /// </summary>
-        public virtual float YOffset => yOffset;
-
-        /// <summary>
-        /// The rate at which the game object containing <see cref="FollowPlayer"/> follows the player.
-        /// </summary>
-        public virtual float FollowSpeedOmega => followSpeedOmega;
-
-
         /// <inheritdoc/>
-        public virtual void CameraBehaviourUpdate() => Position = GetPlayerPosition();
+        public override void CameraBehaviourUpdate() => Position = GetPlayerPosition();
 
         /// <summary>
         /// Gets the current position of the player with linear interpolation.
         /// </summary>
         /// <returns>The Vector3 position of the player.</returns>
-        public virtual Vector3 GetPlayerPosition() => 
-            Vector3.Lerp(transform.position, GetPlayerNoLerp(), FollowSpeedOmega * Time.deltaTime);
+        protected virtual Vector3 GetPlayerPosition() => 
+            Vector3.Lerp(transform.position, GetPlayerNoLerp(), followSpeedOmega * Time.deltaTime);
 
         /// <summary>
         /// Gets the current position of the player without linear interpolation.
         /// </summary>
         /// <returns>The Vector3 position of the player without linear interpolation.</returns>
-        public virtual Vector3 GetPlayerNoLerp() => Player.position + Vector3.up * YOffset;
+        protected virtual Vector3 GetPlayerNoLerp() => player.position + Vector3.up * yOffset;
 
 
-        /// <inheritdoc/>
-        public virtual void OnSetPlayerPosition() => Position = GetPlayerNoLerp();
+        /// <summary>
+        /// Updates the camera position when a scene event for the players position being changed has invoked.
+        /// </summary>
+        /// <remarks>Called from Scene Event Listener OnSetPlayerState Scene Event at a priority of 1.</remarks>
+        public virtual void OnSetPlayerPosition()
+        {
+            if (playerSpawnPoint.Value.Pos != Vector3.zero)
+                Position = GetPlayerNoLerp();
+        }
     }
 }

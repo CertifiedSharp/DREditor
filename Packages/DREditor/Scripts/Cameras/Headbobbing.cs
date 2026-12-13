@@ -10,9 +10,9 @@ namespace DREditor.Cameras
     /// <summary>
     /// Moves the head of the camera as the player moves to create a headbobbing effect.
     /// </summary>
-    [ClassHeader(nameof(CameraBehaviourBase) + ", " + nameof(ICameraBehaviourUpdater) +
+    [ClassHeader(nameof(CameraUpdaterBase) + 
         "\n\nMoves the head of the camera as the player moves to create a headbobbing effect.")]
-    public class Headbobbing : CameraBehaviourBase, ICameraBehaviourUpdater
+    public class Headbobbing : CameraUpdaterBase
     {
         /// <summary>
         /// The character controller of the player moving.
@@ -131,7 +131,7 @@ namespace DREditor.Cameras
 
 
         /// <inheritdoc/>
-        public virtual void CameraBehaviourUpdate()
+        public override void CameraBehaviourUpdate()
         {
             if (HeadbobbingEnabled)
                 Position += new Vector3(0, EvaluateYBobAmount(), 0);

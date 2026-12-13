@@ -6,11 +6,13 @@ namespace DREditor.Cameras
     /// <summary>
     /// The abstract base class that all behaviours that effect cameras (most notably the main camera) must inherit from.
     /// </summary>
-    public abstract class CameraBehaviourBase : MonoBehaviour
+    public abstract class CameraUpdaterBase : MonoBehaviour
     {
         /// <summary>
         /// Whether this script targets the game's main camera.
         /// </summary>
+        [Header("Camera Updater")]
+        [Divider]
         [Tooltip("Whether this script targets the game's main camera.")]
         [ShowIf("!" + nameof(CameraTransformFilled))]
         [SerializeField] protected bool mainCameraIsTarget = true;
@@ -78,5 +80,13 @@ namespace DREditor.Cameras
             if (cameraTransform == null)
                 Debug.LogError("ALERT: The camera transform field MUST be filled!");
         }
+
+
+        protected virtual void Update() => CameraBehaviourUpdate();
+
+        /// <summary>
+        /// Invokes the behaviour as if called from the monobehaviour update function for this cameras specific behaviour.
+        /// </summary>
+        public abstract void CameraBehaviourUpdate();
     }
 }

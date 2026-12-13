@@ -7,7 +7,11 @@ namespace DREditor.EventObjects
 {
     public class SceneEventListener : MonoBehaviour, ISceneEventListener, IPrioritizable
     {
-        public SceneEvent Event;
+        /// <summary>
+        /// The global event this script will listen to.
+        /// </summary>
+        [Tooltip("The global event this script will listen to.")]
+        [SerializeField] protected SceneEvent Event;
 
         /// <summary>
         /// 
@@ -23,12 +27,13 @@ namespace DREditor.EventObjects
         [SerializeField] protected bool conditionMustBe = true;
 
         /// <summary>
-        /// 
+        /// The priorty level for this object.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("The priorty level for this object.")]
         [SerializeField] protected int priority = 0;
 
 
+        /// <inheritdoc/>
         public virtual int Priority { get => priority; set => priority = value; }
 
 
