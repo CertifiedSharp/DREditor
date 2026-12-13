@@ -8,11 +8,10 @@ namespace DREditor.Cameras
     /// Manages keeping track of enabling or disabling cameras through events.
     /// </summary>
     [RequireComponent(typeof(Camera))]
+    [ClassHeader(nameof(ICameraEnabler) +
+        "\n\nManages keeping track of enabling or disabling cameras through events.")]
     public class CameraEnabler : MonoBehaviour, ICameraEnabler
     {
-        [Header(nameof(ICameraEnabler) +
-            "\n\nManages keeping track of enabling or disabling cameras through events.")]
-        [Space]
         [Tooltip("Event asset to represent the currently enabled state of the camera.")]
         [SerializeField] protected BoolWithEvent cameraEnabled = null;
 

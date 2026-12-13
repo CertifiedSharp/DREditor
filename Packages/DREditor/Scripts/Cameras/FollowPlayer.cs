@@ -7,10 +7,10 @@ using UnityEngine.Serialization;
 namespace DREditor.Cameras
 {
     /// <summary>
-    /// Calculator for moving this Game Object along the player transform.
+    /// Calculator for moving the target camera's position along the player transform.
     /// </summary>
-    [ClassHeader(nameof(CameraUpdaterBase) + 
-        "\n\nCalculator for moving this Game Object along the player transform.")]
+    [ClassHeader(nameof(CameraUpdaterBase) +
+        "\n\nCalculator for moving the target camera's position along the player transform.")]
     public class FollowPlayer : CameraUpdaterBase
     {
         /// <summary>

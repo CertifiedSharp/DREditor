@@ -21,9 +21,9 @@ namespace DREditor.Talkables
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
         /// <summary>
-        ///
+        /// Global event for whether the game is currently loading a save file.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the game is currently loading a save file.")]
         [SerializeField] protected BoolWithEvent isLoadingFile = null;
 
         /// <summary>

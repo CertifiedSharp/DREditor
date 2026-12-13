@@ -68,7 +68,9 @@ namespace DREditor.Cameras
             //    MoveSpeed = MoveSpeed == WalkSpeed ? RunSpeed : WalkSpeed;
             //    return;
             //}
+
             SetMoveSpeed(RunSpeed);
+
             Running.Value = true;
         }
         void CancelSprint()
@@ -77,6 +79,7 @@ namespace DREditor.Cameras
             //    return;
 
             SetMoveSpeed(WalkSpeed);
+
             Running.Value = false;
         }
 
@@ -84,60 +87,51 @@ namespace DREditor.Cameras
 
         private void Update()
         {
-            if (InDialogue.Value) return;
-
-            //MoveSpeed = (Input.GetKey(KeyCode.LeftShift) ? RunSpeed : WalkSpeed);
-            //Running.Value = Input.GetKey(KeyCode.LeftShift);
-
-
-
-
+            if (InDialogue.Value) 
+                return;
 #if ENABLE_INPUT_SYSTEM
             hVelocity = move.action.ReadValue<Vector2>().x;
+
             vVelocity = move.action.ReadValue<Vector2>().y;
 #elif ENABLE_LEGACY_INPUT_MANAGER
 			MoveSpeed = (Input.GetKey(KeyCode.LeftShift) ? RunSpeed : WalkSpeed);
+
 			Running.Value = Input.GetKey(KeyCode.LeftShift);
+
 			hVelocity = Input.GetAxisRaw("Horizontal");
+
 			vVelocity = Input.GetAxisRaw("Vertical");
+
 			if (_characterController.isGrounded && Input.GetButton("Jump")) {
 				_downForce = JumpSpeed;
 			}
 #endif
-
             var moveTowardsPos = new Vector3(hVelocity, 0, vVelocity);
+
             moveTowardsPos = transform.TransformDirection(moveTowardsPos);
-            
-            
-            /*if (_characterController.isGrounded && Input.GetButton("Jump")) {
-                _downForce = JumpSpeed;
-            }*/
 
             if (!_characterController.isGrounded)
-            {
                 _downForce -= Gravity * Time.deltaTime;
-            }
             else
-            {
                 _downForce = 0;  //FIX THIS STINKY CODE
-            }
 
-
-            moveTowardsPos = moveTowardsPos.normalized;
-            moveTowardsPos = moveTowardsPos * moveSpeed * Time.deltaTime;
+            moveTowardsPos = moveSpeed * Time.deltaTime * moveTowardsPos.normalized;
 
             if (transform.parent.position != _initialParentPos)
             {
                 moveTowardsPos += transform.parent.position;
+
                 transform.parent.position = _initialParentPos;
             }
-                   
 
-             _characterController.Move(new Vector3(moveTowardsPos.x, _downForce * Time.deltaTime, moveTowardsPos.z));
+            _characterController.Move(new Vector3(moveTowardsPos.x, _downForce * Time.deltaTime, moveTowardsPos.z));
         }
 
-
-        public virtual void SetPlayerPosition() // Called from Scene Event Listener OnSetPlayerState Scene Event
+        /// <summary>
+        /// Updates the camera position when a scene event for the players position being changed has invoked.
+        /// </summary>
+        /// <remarks>Called from Scene Event Listener OnSetPlayerState Scene Event at a priority of 0.</remarks>
+        public virtual void SetPlayerPosition()
         {
             transform.position = playerSpawnPoint.Value.Pos;
 

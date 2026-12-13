@@ -24,9 +24,9 @@ namespace DREditor.Actors.Implementation
         [SerializeField] protected float prepareOrder = 3;
 
         /// <summary>
-        ///
+        /// Global event for whether the game is currently loading a save file.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for whether the game is currently loading a save file.")]
         [SerializeField] protected BoolWithEvent isLoadingFile = null;
 
         /// <summary>

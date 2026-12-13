@@ -29,9 +29,9 @@ namespace DREditor.RoomLoading
         [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
 
         /// <summary>
-        ///
+        /// Global event for the mouse absolute value transform.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for the mouse absolute value transform.")]
         [SerializeField] protected TransformWithEvent mouseAbs = null;
 
 

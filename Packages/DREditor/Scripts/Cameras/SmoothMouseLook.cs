@@ -1,4 +1,5 @@
 //Author: Happy30
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.EventObjects;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,33 +7,13 @@ using UnityEngine.Serialization;
 
 namespace DREditor.Cameras
 {
-    public class SmoothMouseLook : CameraUpdaterBase
+    /// <summary>
+    /// Smooth calculator for moving the target camera's rotation along the player transform.
+    /// </summary>
+    [ClassHeader(nameof(FollowPlayerRotation) + ", " + nameof(CameraUpdaterBase) +
+        "\n\nSmooth calculator for moving the target camera's rotation along the player transform.")]
+    public class SmoothMouseLook : FollowPlayerRotation
     {
-        
-        [SerializeField] Vector2 _mouseAbsolute;
-        [SerializeField] Vector2 _smoothMouse;
-
-        [SerializeField] ValueWithEvent<bool, BoolEvent> invertX = null;
-        public bool XInvert => invertX != null? 
-            invertX.Value : InvertX;
-
-        [SerializeField] bool InvertX = false;
-
-
-        [SerializeField] ValueWithEvent<bool, BoolEvent> invertLook = null;
-
-        public bool LookInvert => invertLook != null?
-            invertLook.Value : InvertLook;
-
-        [SerializeField] bool InvertLook = false;
-
-        public Vector2 clampInDegrees = new(360, 180);
-        public bool lockCursor;
-        public Vector2 sensitivity = new(2, 2);
-        public Vector2 smoothing = new(3, 3);
-        public Vector2 targetDirection;
-        public Vector2 targetCharacterDirection;
-
         /// <summary>
         /// Global event for whether the player is currently in dialogue gameplay.
         /// </summary>
@@ -41,20 +22,114 @@ namespace DREditor.Cameras
         [SerializeField] protected BoolWithEvent inDialogue = null;
 
         /// <summary>
-        /// Global event for assigning the players position when entering a room.
+        /// 
         /// </summary>
-        [Tooltip("Global event for assigning the players position when entering a room.")]
-        [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
+        [Tooltip("")]
+        [SerializeField] protected ValueWithEvent<bool, BoolEvent> invertX = null;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected ValueWithEvent<bool, BoolEvent> invertLook = null;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected ValueWithEvent<bool, BoolEvent> drCam = null;
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Header("Input")]
+        [Divider]
         [Tooltip("")]
         [SerializeField] protected InputActionReference look;
 
-        // Assign this if there's a parent object controlling motion, such as a Character Controller.
-        // Yaw rotation will affect this object instead of the camera if set.
-        public GameObject characterBody;
+        /// <summary>
+        /// The input action (the key press) for moving the player.
+        /// </summary>
+        [Tooltip("The input action (the key press) for moving the player.")]
+        [SerializeField] protected InputActionReference move;
+
+        /// <summary>
+        /// Assign this if there's a parent object controlling motion, such as a Character Controller.
+        /// Yaw rotation will affect this object instead of the camera if set.
+        /// </summary>
+        [Tooltip("Assign this if there's a parent object controlling motion, such as a Character Controller." +
+            "\nYaw rotation will affect this object instead of the camera if set.")]
+        [SerializeField] protected GameObject characterBody;
 
 
-        void Start()
+        /// <summary>
+        /// The current mouse absolute value.
+        /// </summary>
+        [Header("")]
+        [Divider]
+        [Tooltip("The current mouse absolute value.")]
+        [FormerlySerializedAs("_mouseAbsolute")]
+        [SerializeField] protected Vector2 mouseAbsolute;
+
+        /// <summary>
+        /// The current smoothing vector from the mouse.
+        /// </summary>
+        [Tooltip("")]
+        [FormerlySerializedAs("_smoothMouse")]
+        [SerializeField] protected Vector2 smoothMouse;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected Vector2 clampInDegrees = new(360, 180);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected Vector2 sensitivity = new(2, 2);
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected Vector2 smoothing = new(3, 3);
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected Vector2 targetDirection;
+        /// <summary>
+        /// 
+        /// </summary>
+        [Tooltip("")]
+        [SerializeField] protected Vector2 targetCharacterDirection;
+
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        protected bool isMoving = false;
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool DR_Style => drCam != null && drCam.Value;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool XInvert => invertX != null && invertX.Value;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool LookInvert => invertLook != null && invertLook.Value;
+
+
+        protected virtual void Start()
         {
             // Set target direction to the camera's initial orientation.
             targetDirection = transform.localRotation.eulerAngles;
@@ -67,24 +142,27 @@ namespace DREditor.Cameras
         public void SetSenstitivity(float nextSensitivity)
         {
             nextSensitivity--;
+
             sensitivity = new Vector2(nextSensitivity, nextSensitivity);
         }
-        public Vector2 GetAbsolute() => _mouseAbsolute;
-        public Vector2 GetSmooth() => _smoothMouse;
-        //const Vector2 defaultSmooth = ;
 
-        public void SetCore()
+        public Vector2 GetAbsolute() => mouseAbsolute;
+
+        public Vector2 GetSmooth() => smoothMouse;
+        
+        /// <inheritdoc/>
+        protected override void SetCore()
         {
             ClearCorePos();
 
             if (playerSpawnPoint.Value.Pos != Vector3.zero)
                 SetCorePos(new Vector2(playerSpawnPoint.Value.Rot.eulerAngles.y, characterBody.transform.localEulerAngles.x));
             else
-                transform.localEulerAngles
-                    = new Vector2(characterBody.transform.localEulerAngles.x, playerSpawnPoint.Value.Rot.eulerAngles.y);
+                LocalEulerAngles = new Vector2(characterBody.transform.localEulerAngles.x, playerSpawnPoint.Value.Rot.eulerAngles.y);
         }
 
-        public void SetCorePos(Vector2 abs, Vector2? smooth = null)
+        /// <inheritdoc/>
+        public override void SetCorePos(Vector2 abs, Vector2? smooth = null)
         {
             ClearCorePos();
 
@@ -93,16 +171,22 @@ namespace DREditor.Cameras
             SetMice(abs, smooth);
         }
 
-        public void ClearCorePos() => SetMice(Vector2.zero, Vector2.zero);
+        public virtual void ClearCorePos() => SetMice(Vector2.zero, Vector2.zero);
 
         protected virtual void SetMice(Vector2 abs, Vector2? smooth = null)
         {
-            _mouseAbsolute = abs;
+            mouseAbsolute = abs;
 
-            _smoothMouse = (Vector2)smooth;
+            smoothMouse = (Vector2)smooth;
         }
 
-        public Quaternion GetRotation(bool regular = true)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="applyInput">Whether or not to apply the mouse input for the rotation of on this frame.</param>
+        /// <param name="resetPitch"></param>
+        /// <returns></returns>
+        protected virtual Quaternion GetRotation(bool applyInput = true, bool resetPitch = false)
         {
             LockCursor();
 
@@ -112,54 +196,8 @@ namespace DREditor.Cameras
 #elif ENABLE_LEGACY_INPUT_MANAGER
 			var mouseDelta = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
 #endif
-            if (XInvert)
-                mouseDelta.x = -mouseDelta.x;
-
-            if (LookInvert)
-                mouseDelta.y = -mouseDelta.y;
-
-            var newSensiv = sensitivity;
-
-            if (inDialogue.Value)
-            {
-                newSensiv /= 20;
-            }
-
-            if (!regular)
-            {
-                mouseDelta.x = 0;
-
-                mouseDelta.y = 0;
-            }
-
-            // Scale input against the sensitivity setting and multiply that against the smoothing value.
-            mouseDelta = Vector2.Scale(mouseDelta, new Vector2(newSensiv.x * smoothing.x, newSensiv.y * smoothing.y));
-
-            UpdateAbsolute(mouseDelta);
-
-            UpdateTransform();
-
-            var targetOrientation = Quaternion.Euler(targetDirection);
-
-            return Quaternion.AngleAxis(-_mouseAbsolute.y, targetOrientation * Vector3.right) * targetOrientation;
-        }
-        public Quaternion DRGetRotation(bool regular = true)
-        {
-            LockCursor();
-
-            // Get raw mouse input for a cleaner reading on more sensitive mice.
-#if ENABLE_INPUT_SYSTEM
-            var mouseDelta = look.action.ReadValue<Vector2>();
-#elif ENABLE_LEGACY_INPUT_MANAGER
-			var mouseDelta = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
-#endif
-
-            if (!regular)
-            {
-                mouseDelta.x = 0;
-
-                mouseDelta.y = 0;
-            }
+            if (!applyInput)
+                mouseDelta = Vector2.zero;
 
             if (XInvert)
                 mouseDelta.x = -mouseDelta.x;
@@ -170,9 +208,7 @@ namespace DREditor.Cameras
             var newSensiv = sensitivity;
 
             if (inDialogue.Value)
-            {
                 newSensiv /= 20;
-            }
 
             // Scale input against the sensitivity setting and multiply that against the smoothing value.
             mouseDelta = Vector2.Scale(mouseDelta, new Vector2(newSensiv.x * smoothing.x, newSensiv.y * smoothing.y));
@@ -181,129 +217,64 @@ namespace DREditor.Cameras
 
             UpdateTransform();
 
-            _mouseAbsolute.y = Mathf.Lerp(_mouseAbsolute.y, 0f, 0.2f);
+            if (resetPitch)
+                mouseAbsolute.y = Mathf.Lerp(mouseAbsolute.y, 0f, 0.2f);
 
             var targetOrientation = Quaternion.Euler(targetDirection);
 
-            return Quaternion.AngleAxis(-_mouseAbsolute.y, targetOrientation * Vector3.right) * targetOrientation;
+            return Quaternion.AngleAxis(-mouseAbsolute.y, targetOrientation * Vector3.right) * targetOrientation;
         }
 
         protected virtual void UpdateAbsolute(Vector2 mouseDelta)
         {
             // Interpolate mouse movement over time to apply smoothing delta.
-            _smoothMouse.x = Mathf.Lerp(_smoothMouse.x, mouseDelta.x, 1f / smoothing.x);
-            _smoothMouse.y = Mathf.Lerp(_smoothMouse.y, mouseDelta.y, 1f / smoothing.y);
+            smoothMouse.x = Mathf.Lerp(smoothMouse.x, mouseDelta.x, 1f / smoothing.x);
+            smoothMouse.y = Mathf.Lerp(smoothMouse.y, mouseDelta.y, 1f / smoothing.y);
 
             // Find the absolute mouse movement value from point zero.
-            _mouseAbsolute += _smoothMouse;
+            mouseAbsolute += smoothMouse;
 
             // Clamp and apply the local x value first, so as not to be affected by world transforms.
             if (clampInDegrees.x < 360)
-                _mouseAbsolute.x = Mathf.Clamp(_mouseAbsolute.x, -clampInDegrees.x * 0.5f, clampInDegrees.x * 0.5f);
+                mouseAbsolute.x = Mathf.Clamp(mouseAbsolute.x, -clampInDegrees.x * 0.5f, clampInDegrees.x * 0.5f);
 
             // Then clamp and apply the global y value.
             if (clampInDegrees.y < 360)
-                _mouseAbsolute.y = Mathf.Clamp(_mouseAbsolute.y, -clampInDegrees.y * 0.5f, clampInDegrees.y * 0.5f);
+                mouseAbsolute.y = Mathf.Clamp(mouseAbsolute.y, -clampInDegrees.y * 0.5f, clampInDegrees.y * 0.5f);
         }
 
-        protected virtual void UpdateTransform()
-        {
-            if (characterBody)
-            {
-                var yRotation = Quaternion.AngleAxis(_mouseAbsolute.x, Vector3.up);
-                characterBody.transform.localRotation = yRotation * Quaternion.Euler(targetCharacterDirection);
-            }
-            else
-            {
-                var yRotation = Quaternion.AngleAxis(_mouseAbsolute.x, transform.InverseTransformDirection(Vector3.up));
-                transform.localRotation *= yRotation;
-            }
-        }
-
-        protected virtual void LockCursor()
-        {
-            // Ensure the cursor is always locked when set
-            if (lockCursor)
-            {
-                Cursor.lockState = CursorLockMode.Locked;
-            }
-        }
-
-        [Tooltip("")]
-        [SerializeField] protected BoolWithEvent isLoadingFile = null;
-
-        [Tooltip("")]
-        [SerializeField] protected TransformWithEvent mouseAbs = null;
-
-        public bool IsMoving = false;
-
-
-        [SerializeField] ValueWithEvent<bool, BoolEvent> drCam = null;
-        public bool DR_Style => drCam != null ?
-            drCam.Value : DR_Cam;
-        [SerializeField] bool DR_Cam = false;
         /// <summary>
         /// 
         /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected InputActionReference move;
+        protected virtual void UpdateTransform()
+        {
+            Vector3 yAxis = characterBody ? Vector3.up : transform.InverseTransformDirection(Vector3.up);
+
+            Quaternion yRotation = Quaternion.AngleAxis(mouseAbsolute.x, yAxis);
+
+            if (characterBody)
+                characterBody.transform.localRotation = yRotation * Quaternion.Euler(targetCharacterDirection);
+            else
+                LocalRotation *= yRotation;
+        }
+
         /// <summary>
-        /// The player for this Game Object to follow.
+        /// Locks the mouse cursor.
         /// </summary>
-        [Tooltip("The player for this Game Object to follow.")]
-        [FormerlySerializedAs("Player")]
-        [SerializeField] protected Transform player;
+        protected virtual void LockCursor() => Cursor.lockState = CursorLockMode.Locked;
+
+        /// <inheritdoc/>
+        protected override void ApplyLocalRotation(bool applyInput) =>
+            LocalRotation = DR_Style ?
+            !isMoving ? GetRotation(true, false) : GetRotation(applyInput, true)
+            : GetRotation(applyInput, false);
+
 
         protected override void Update()
         {
-            IsMoving = move.action.ReadValue<Vector2>() != Vector2.zero;
+            isMoving = move.action.ReadValue<Vector2>() != Vector2.zero;
 
             base.Update();
-        }
-
-        public override void CameraBehaviourUpdate() => ApplyRotation(regular: true);
-
-
-        /// <summary>
-        /// Updates the camera rotation when a scene event for the players position being changed has invoked.
-        /// </summary>
-        /// <remarks>Called from Scene Event Listener OnSetPlayerState Scene Event at a priority of 1.</remarks>
-        public virtual void OnSetPlayerPosition()
-        {
-            if (playerSpawnPoint.Value.Pos != Vector3.zero)
-                OnPlayerPositionUpdated();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        protected virtual void OnPlayerPositionUpdated()
-        {
-            if (isLoadingFile.Value)
-                SetCorePos(mouseAbs.Value.Pos);
-            else
-                SetCore();
-
-            ApplyRotation(regular: false);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="regular"></param>
-        protected virtual void ApplyRotation(bool regular)
-        {
-            if (DR_Style)
-            {
-                if (!IsMoving)
-                    transform.localRotation = GetRotation();
-                else
-                    transform.localRotation = DRGetRotation(regular);
-            }
-            else
-                transform.localRotation = GetRotation(regular);
-
-            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, player.localEulerAngles.y, transform.localEulerAngles.z);
         }
     }
 }

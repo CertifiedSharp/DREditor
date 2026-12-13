@@ -33,7 +33,7 @@ namespace DREditor.Cameras
 
 
         /// <summary>
-        /// The target cameras position.
+        /// The target camera's position.
         /// </summary>
         protected Vector3 Position
         {
@@ -43,13 +43,43 @@ namespace DREditor.Cameras
         }
 
         /// <summary>
-        /// The target cameras local position.
+        /// The target camera's local position.
         /// </summary>
         protected Vector3 LocalPosition
         {
             get => cameraTransform.localPosition;
 
             set => cameraTransform.localPosition = value;
+        }
+
+        /// <summary>
+        /// The target camera's rotation.
+        /// </summary>
+        protected Quaternion Rotation
+        {
+            get => cameraTransform.rotation;
+
+            set => cameraTransform.rotation = value;
+        }
+
+        /// <summary>
+        /// The target camera's local rotation.
+        /// </summary>
+        protected Quaternion LocalRotation
+        {
+            get => cameraTransform.localRotation;
+
+            set => cameraTransform.localRotation = value;
+        }
+
+        /// <summary>
+        /// The target camera's local euler angles.
+        /// </summary>
+        protected Vector3 LocalEulerAngles
+        {
+            get => cameraTransform.localEulerAngles;
+
+            set => cameraTransform.localEulerAngles = value;
         }
 
 
