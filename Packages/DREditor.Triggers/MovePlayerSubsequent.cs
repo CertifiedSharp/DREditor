@@ -91,8 +91,6 @@ namespace DREditor.Triggers
             pncCamera.enabled = false;
 
             SmoothMouseLook smoothMouseLook = pncCamera.gameObject.GetComponent<SmoothMouseLook>();
-            
-            smoothMouseLook.ClearCorePos();
 
             smoothMouseLook.SetCorePos(new Vector2(data.rotation.eulerAngles.y, data.rotation.eulerAngles.x), Vector2.zero);
 

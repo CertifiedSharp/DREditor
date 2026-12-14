@@ -112,7 +112,7 @@ namespace DREditor.TwoPointFiveD
 
             var mainCamera = GameObject.FindGameObjectWithTag(mainCameraTag);
 
-            while (Vector3.Distance(mainCamera.transform.position, pnc.GetFinalPosition()) > cameraPositionThreshold)
+            while (Vector3.Distance(mainCamera.transform.position, pnc.FinalCamPosition) > cameraPositionThreshold)
                 yield return null;
         }
 

@@ -193,65 +193,12 @@ namespace DREditor.EventObjects
         
     }
 
-    /// <summary>
-    ///
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <typeparam name="TX"></typeparam>
-    /// <typeparam name="TY"></typeparam>
-    // TODO: Add option to use local value instead of BoolWithEvent
-    public class CachedVariable<T,TX,TY> where T : ValueWithEvent<TX, TY> where TY : UnityEvent<TX>, new() 
-    {        
-        public T SyncWith;
-
-        private TX _currentValue;
-        private bool _isSetup;
-
-        public TX Value
-        {
-            get => _currentValue;
-            set => SyncWith.Value = value;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public void Register()
-        {
-            if (_isSetup) return;
-            if (SyncWith == null)
-            {
-                UnityEngine.Debug.LogWarning("SyncWith field is not filled. This is not supported.");
-            }
-            
-            _currentValue = SyncWith.GetValueAndAddListener((x) => _currentValue = x);
-            _isSetup = true;
-        }
-        
-        /// <summary>
-        ///
-        /// </summary>
-        public void Unregister()
-        {
-            SyncWith.RemoveListener(Sync);
-            _isSetup = false;
-        }
-
-        void Sync(TX value)
-        {
-            _currentValue = value;
-        }
-        
-    }
-    
-    
     [Serializable] public class BoolEvent : UnityEvent<bool>{}
     [Serializable] public class IntEvent : UnityEvent<int>{}
     [Serializable] public class FloatEvent : UnityEvent<float>{}
     [Serializable] public class SpriteEvent : UnityEvent<Sprite>{}
     [Serializable] public class TextureEvent : UnityEvent<Texture2D>{}
     [Serializable] public class StringEvent : UnityEvent<string>{}
-    [Serializable] public class StringArrayEvent : UnityEvent<string[]>{}
     [Serializable] public class GameObjectEvent : UnityEvent<GameObject>{}
     
     [Serializable] public class TransformEvent : UnityEvent<PosRot>{}

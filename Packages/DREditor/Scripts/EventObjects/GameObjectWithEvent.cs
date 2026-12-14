@@ -4,14 +4,10 @@ using UnityEngine;
 
 namespace DREditor.EventObjects
 {
-
+    /// <summary>
+    /// ValueWithEvent to globally control a game object variable.
+    /// </summary>
     [Serializable]
     [CreateAssetMenu(menuName = "DREditor/Event Objects/GameObject", fileName = "New GameObject")]
-    public class GameObjectWithEvent : ValueWithEvent<GameObject, GameObjectEvent>
-    {
-        public bool Resolve()
-        {
-            return true;
-        }
-    }
+    public class GameObjectWithEvent : ValueWithEvent<GameObject, GameObjectEvent> { }
 }

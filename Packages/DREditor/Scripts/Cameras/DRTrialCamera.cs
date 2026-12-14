@@ -4,10 +4,14 @@ using UnityEngine;
 
 namespace DREditor.Cameras
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [AddComponentMenu("DREditor/Cameras/DR Trial Camera")]
     public class DRTrialCamera : MonoBehaviour
     {
         public GameObject CameraPivot;
+
         public Animator CameraAnimator;
 
         [SerializeField] float DefaultRadius = 8.11f;
@@ -24,48 +28,54 @@ namespace DREditor.Cameras
         public bool SmoothFocus { get => smoothFocus; set => smoothFocus = value; }
 
         public float SmoothTransitionTime = 10f;
+
         public int HeadmasterPosition = 0;
+
         public float HeamasterSeatHeightOffset = 12f;
+
         public float HeadmasterSeatDistance = 12f;
+
         public float[] CharHeightOffset = new float[16];
+
+
         private float AnchorAngle;
+
         private bool FocusOnHeadmaster = false;
 
         private bool Replace = false;
+
         private float HeightOverride;
 
 
-        void Start()
+        protected virtual void Start()
         {
             if (CameraPivot == null)
-            {
                 CameraPivot = gameObject.transform.GetChild(0).gameObject;
-            }
+
             if (CameraAnimator == null)
-            {
                 CameraAnimator = CameraPivot.GetComponent<Animator>();
-            }
 
             AnchorAngle = 360f / CharHeightOffset.Length;
         }
 
-        void Update()
+        protected virtual void Update()
         {
             RadiusLock = CameraPivot.GetComponent<RadiusLock>().Locked;
+
             if (FocusOnHeadmaster)
-            {
                 UpdatePositionAndRotation(new Vector3(0, HeamasterSeatHeightOffset, 0),
                     Quaternion.AngleAxis(HeadmasterPosition * AnchorAngle, Vector3.up));
-            }
             else if (Replace)
             {
-                //UnityEngine.Debug.LogWarning("USING REPLACE");
+                UnityEngine.Debug.Log("REPORT: USING DRTRIALCAMERA REPLACE.");
+
                 UpdatePositionAndRotation(new Vector3(0, HeightOverride, 0), Quaternion.AngleAxis(SeatFocus * AnchorAngle, Vector3.up));
             }
             else
             {
                 if (Mathf.RoundToInt(SeatFocus) >= CharHeightOffset.Length)
                     SeatFocus = 0;
+
                 try
                 {
                     UpdatePositionAndRotation(new Vector3(0, CharHeightOffset[Mathf.RoundToInt(SeatFocus)], 0), 
@@ -77,21 +87,7 @@ namespace DREditor.Cameras
                 }
             }
         }
-        void LateUpdate()
-        {
-            if (RadiusLock)
-            {
-                if(FocusOnHeadmaster)
-                {
-                    CameraPivot.transform.localPosition = new Vector3(0, 0, HeadmasterSeatDistance);
-                } else
-                {
-                    CameraPivot.transform.localPosition = new Vector3(0, 0, SeatRadius);
-                }
-            } 
-        }
-
-        void UpdatePositionAndRotation(Vector3 targetPosition, Quaternion targetRotation)
+        protected virtual void UpdatePositionAndRotation(Vector3 targetPosition, Quaternion targetRotation)
         {
             if (SmoothFocus)
                 transform.SetPositionAndRotation(
@@ -101,41 +97,25 @@ namespace DREditor.Cameras
                 transform.SetPositionAndRotation(targetPosition, targetRotation);
         }
 
-        public void SetHeadmasterFocus(bool value)
+        protected virtual void LateUpdate()
         {
-            FocusOnHeadmaster = value;
+            if (!RadiusLock)
+                return;
+
+            if (FocusOnHeadmaster)
+                CameraPivot.transform.localPosition = new Vector3(0, 0, HeadmasterSeatDistance);
+            else
+                CameraPivot.transform.localPosition = new Vector3(0, 0, SeatRadius);
         }
 
-        public bool IsFocusedOnHeadmaster()
-        {
-            return FocusOnHeadmaster;
-        }
 
-        public void ChangeFocus(float charnum)
-        {
-            SeatFocus = charnum;
-        }
-
-        public void TriggerAnim(int id)
-        {
-            CameraAnimator.SetTrigger(id);
-        }
-
-        public void TriggerAnim(string tag)
-        {
-            CameraAnimator.SetTrigger(tag);
-        }
-        public void ResetTrigger(string tag) => CameraAnimator.ResetTrigger(tag);
         public void TriggerAnim(float seat, string animname = "noCamAnim")
         {
             SeatFocus = seat;
+
             CameraAnimator.SetTrigger(animname);
         }
 
-        public void SetOverride(bool to)
-        {
-            Replace = to;
-        }
         public void SetDefaultValues()
         {
             SetOverride(false);
@@ -154,5 +134,17 @@ namespace DREditor.Cameras
 
             SetOverride(true);
         }
+
+        public void SetOverride(bool to) => Replace = to;
+
+        public void TriggerAnim(string tag) => CameraAnimator.SetTrigger(tag);
+
+        public void ResetTrigger(string tag) => CameraAnimator.ResetTrigger(tag);
+
+        public void TriggerAnim(int id) => CameraAnimator.SetTrigger(id);
+
+        public void ChangeFocus(float charnum) => SeatFocus = charnum;
+
+        public void SetHeadmasterFocus(bool value) => FocusOnHeadmaster = value;
     }
 }

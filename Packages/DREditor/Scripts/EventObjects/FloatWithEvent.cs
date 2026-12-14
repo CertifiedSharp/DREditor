@@ -24,21 +24,13 @@
 
 using System;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace DREditor.EventObjects
 {
-
+    /// <summary>
+    /// ValueWithEvent to globally control a float variable.
+    /// </summary>
     [Serializable]
     [CreateAssetMenu(menuName = "DREditor/Event Objects/Float", fileName = "New Float")]
-    public class FloatWithEvent : ValueWithEvent<float, FloatEvent>
-    {
-        public bool Resolve()
-        {
-            return true;
-        }
-    }
-    
-    [Serializable]
-    public class FloatVariable : CachedVariable<FloatWithEvent, float, FloatEvent> {}
+    public class FloatWithEvent : ValueWithEvent<float, FloatEvent> { }
 }

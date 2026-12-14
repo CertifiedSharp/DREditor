@@ -63,7 +63,7 @@ namespace DREditor.EndEvents
 
             var variable = currentDialogue.GetEndEvent<Variable>();
 
-            bool boolVariableEvaluation = variable.BoolVariable != null && variable.BoolVariable.Resolve();
+            bool boolVariableEvaluation = variable.BoolVariable != null && variable.BoolVariable.Value;
 
             bool flagShouldBeTriggered = ServiceLocator.GetService<FlagTriggerHandlerBase>().
                 EvaluateVariable(variable.Chapter, variable.Objective, variable.Flags, variable.FalseFlags);

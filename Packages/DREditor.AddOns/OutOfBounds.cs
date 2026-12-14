@@ -14,7 +14,7 @@ namespace DREditor.AddOns
         ///
         /// </summary>
         [Header("")]
-
+        [Space]
         [Tooltip("")]
         [SerializeField] protected Transform safeSpot = null;
 
@@ -23,6 +23,12 @@ namespace DREditor.AddOns
         /// </summary>
         [Tooltip("")]
         [SerializeField] protected float givePlayerControlBufferTime = 0.5f;
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected MonoBehaviour movePlayerScript = null;
 
 
         /// <summary>
@@ -43,13 +49,13 @@ namespace DREditor.AddOns
             if (MovePlayerComponentInvalid(other))
                 yield break;
 
-            other.GetComponent<MovePlayer>().enabled = false;
+            movePlayerScript.enabled = false;
 
-            other.gameObject.transform.position = safeSpot.position;
+            movePlayerScript.gameObject.transform.position = safeSpot.position;
 
             yield return new WaitForSeconds(givePlayerControlBufferTime);
 
-            other.GetComponent<MovePlayer>().enabled = true;
+            movePlayerScript.enabled = true;
 
             yield break;
         }
@@ -62,7 +68,9 @@ namespace DREditor.AddOns
         /// <remarks></remarks>
         private bool MovePlayerComponentInvalid(Collider other)
         {
-            bool isInvalid = other.GetComponent<MovePlayer>() == null;
+            bool isInvalid = !other.TryGetComponent(out MovePlayer movePlayer);
+
+            movePlayerScript = movePlayer;
 
             if (isInvalid)
                 UnityEngine.Debug.LogWarning($"{ToString()}: The fallen game object does not contain a {typeof(MovePlayer)} component.");

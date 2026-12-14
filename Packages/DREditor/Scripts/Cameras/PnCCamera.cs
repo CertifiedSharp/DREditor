@@ -32,7 +32,7 @@ namespace DREditor.Cameras
         public float CamHAngle, CamVAngle;
         protected Vector3 TargetFocus;
         protected Quaternion FinalAimRotation;
-        protected Vector3 FinalCamPosition;
+        public virtual Vector3 FinalCamPosition { get; set; } = Vector3.zero;
 
         protected int invertXInt;
 
@@ -188,7 +188,5 @@ namespace DREditor.Cameras
 
             this.MaxBAngle = MaxBAngle;
         }
-
-        public virtual Vector3 GetFinalPosition() => FinalCamPosition;
     }
 }

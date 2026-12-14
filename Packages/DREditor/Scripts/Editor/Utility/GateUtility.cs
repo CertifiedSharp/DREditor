@@ -40,7 +40,7 @@ namespace DREditor.Editor.Utility
             {
                 try
                 {
-                    var player = UnityEngine.Object.FindAnyObjectByType<MovePlayer>();
+                    var player = GameObject.FindWithTag("Player");
 
                     if (!CheckIf(player != null, failReason: "A Player could not be found to set a Gate From Location."))
                         return;

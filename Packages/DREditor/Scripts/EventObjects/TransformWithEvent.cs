@@ -6,7 +6,7 @@ using UnityEngine;
 namespace DREditor.EventObjects
 {
     /// <summary>
-    /// Value with event to globally control positions and rotations.
+    /// ValueWithEvent to globally control positions and rotations.
     /// </summary>
     [Serializable]
     [CreateAssetMenu(menuName = "DREditor/Event Objects/Transform", fileName = "New Transform")]

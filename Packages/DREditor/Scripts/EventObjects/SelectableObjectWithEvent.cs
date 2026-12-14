@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace DREditor.EventObjects
 {
+    /// <summary>
+    /// ValueWithEvent to globally control a selectable object variable.
+    /// </summary>
     [CreateAssetMenu(menuName = "DREditor/Event Objects/SelectableObject", fileName = "New SelectableObjectWithEvent")]
-    public class SelectableObjectWithEvent : ValueWithEvent<SelectableObject, SelectableObjectEvent>
-    {
-        public virtual bool Resolve() => Value;
-    }
+    public class SelectableObjectWithEvent : ValueWithEvent<SelectableObject, SelectableObjectEvent> { }
 }

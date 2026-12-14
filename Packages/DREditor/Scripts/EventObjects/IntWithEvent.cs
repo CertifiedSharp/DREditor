@@ -27,14 +27,10 @@ using UnityEngine;
 
 namespace DREditor.EventObjects
 {
-
+    /// <summary>
+    /// ValueWithEvent to globally control a int variable.
+    /// </summary>
     [Serializable]
     [CreateAssetMenu(menuName = "DREditor/Event Objects/Int", fileName = "New Int")]
-    public class IntWithEvent : ValueWithEvent<int, IntEvent>
-    {
-        public bool Resolve()
-        {
-            return true;
-        }
-    }
+    public class IntWithEvent : ValueWithEvent<int, IntEvent> { }
 }

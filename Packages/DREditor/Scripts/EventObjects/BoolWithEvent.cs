@@ -22,20 +22,13 @@
 // SOFTWARE.
 //
 
-using System;
 using UnityEngine;
 
 namespace DREditor.EventObjects
 {
+    /// <summary>
+    /// ValueWithEvent to globally control a bool variable.
+    /// </summary>
     [CreateAssetMenu(menuName = "DREditor/Event Objects/Bool", fileName = "New BoolWithEvent")]
-    public class BoolWithEvent : ValueWithEvent<bool, BoolEvent>
-    {
-        public bool Resolve()
-        {
-            return Value; 
-        }
-    }
-
-    [Serializable]
-    public class BoolVariable : CachedVariable<BoolWithEvent, bool, BoolEvent> {}
+    public class BoolWithEvent : ValueWithEvent<bool, BoolEvent> { }
 }

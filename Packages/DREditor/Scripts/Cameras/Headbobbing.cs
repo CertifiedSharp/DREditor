@@ -25,7 +25,7 @@ namespace DREditor.Cameras
         /// <summary>
         /// Global event for whether the player is currently running.
         /// </summary>
-        [Header("Events")]
+        [Header("Global Events")]
         [Divider]
         [Tooltip("Global event for whether the player is currently running.")]
         [FormerlySerializedAs("Running")]

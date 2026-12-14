@@ -70,9 +70,9 @@ namespace DREditor.DebugTesting
         [SerializeField] protected BoolWithEvent startedNewWithLoaded = null;
 
         /// <summary>
-        ///
+        /// Global event for assigning the players position when entering a room.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event for assigning the players position when entering a room.")]
         [SerializeField] protected TransformWithEvent playerSpawnPoint = null;
 
         /// <summary>
