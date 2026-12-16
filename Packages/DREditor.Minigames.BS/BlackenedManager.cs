@@ -217,7 +217,7 @@ namespace DREditor.Minigames.BS
             if (value.x > 0)
             {
                 // move right
-                if ((trialCamera.SeatFocus - cameraPositionOffset + 1) > trialCamera.CharHeightOffset.Length - 1)
+                if ((trialCamera.SeatFocus - cameraPositionOffset + 1) > trialCamera.CharacterHeightOffsets.Length - 1)
                     trialCamera.SeatFocus = 0 + cameraPositionOffset;
                 else
                     trialCamera.SeatFocus += 1;
@@ -226,7 +226,7 @@ namespace DREditor.Minigames.BS
             {
                 //move left
                 if ((trialCamera.SeatFocus - cameraPositionOffset - 1) < 0)
-                    trialCamera.SeatFocus = trialCamera.CharHeightOffset.Length - 1 + cameraPositionOffset;
+                    trialCamera.SeatFocus = trialCamera.CharacterHeightOffsets.Length - 1 + cameraPositionOffset;
                 else
                     trialCamera.SeatFocus -= 1;
             }
@@ -299,7 +299,7 @@ namespace DREditor.Minigames.BS
 
             yield return new WaitForSeconds(removeOffsetBufferDuration);
 
-            if (Mathf.RoundToInt(trialCamera.SeatFocus) >= trialCamera.CharHeightOffset.Length)
+            if (Mathf.RoundToInt(trialCamera.SeatFocus) >= trialCamera.CharacterHeightOffsets.Length)
                 trialCamera.SeatFocus = 0;
 
             trialCamera.SeatFocus = Mathf.RoundToInt(trialCamera.SeatFocus);

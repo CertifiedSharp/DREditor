@@ -142,7 +142,7 @@ namespace DREditor.Minigames.RS
             if (characterDatabase != null)
                 foreach (Character character in characterDatabase.Characters)
                     if (character.TrialPosition < numberOfCharacters)
-                        camera.CharHeightOffset[character.TrialPosition] = character.TrialHeight;
+                        camera.CharacterHeightOffsets[character.TrialPosition] = character.TrialHeight;
         }
 
         /// <summary>

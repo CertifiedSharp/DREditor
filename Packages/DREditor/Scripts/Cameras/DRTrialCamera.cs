@@ -52,7 +52,7 @@ namespace DREditor.Cameras
         /// </summary>
         [Tooltip("Array of each seat focus's height offset. Where each element is the seat focus.")]
         [FormerlySerializedAs("CharHeightOffset")]
-        [SerializeField] protected float[] characterHeightOffset = new float[16];
+        [SerializeField] protected float[] characterHeightOffsets = new float[16];
 
 
         /// <summary>
@@ -108,14 +108,14 @@ namespace DREditor.Cameras
         }
 
         /// <summary>
-        /// The calculated angle of 360f / <see cref="characterHeightOffset"/>.
+        /// The calculated angle of 360f / <see cref="characterHeightOffsets"/>.
         /// </summary>
-        protected virtual float AnchorAngle => 360f / CharHeightOffset.Length;
+        protected virtual float AnchorAngle => 360f / CharacterHeightOffsets.Length;
 
         /// <summary>
         /// The fully calculated height of where the trial camera should be.
         /// </summary>
-        protected virtual float CalculatedHeight => trialCameraOverride ? heightOverride : CharHeightOffset[Mathf.RoundToInt(SeatFocus)];
+        protected virtual float CalculatedHeight => trialCameraOverride ? heightOverride : CharacterHeightOffsets[Mathf.RoundToInt(SeatFocus)];
 
         /// <summary>
         /// The fully calculated position of where the trial camera should be.
@@ -133,17 +133,17 @@ namespace DREditor.Cameras
         public virtual Animator CameraAnimator => cameraAnimator;
 
         /// <summary>
-        /// 
+        /// Array of each seat focus's height offset. Where each element is the seat focus.
         /// </summary>
-        public float[] CharHeightOffset => characterHeightOffset;
+        public float[] CharacterHeightOffsets => characterHeightOffsets;
 
         /// <summary>
-        /// 
+        /// The current seat value the camera is focused on.
         /// </summary>
         public virtual float SeatFocus { get => seatFocus; set => seatFocus = value; }
 
         /// <summary>
-        /// 
+        /// Whether to smoothly animate to a seat focus or snap to it.
         /// </summary>
         public virtual bool SmoothFocus { get => smoothFocus; set => smoothFocus = value; }
 
@@ -165,7 +165,7 @@ namespace DREditor.Cameras
             {
                 CheckSeatOutOfBounds();
 
-                UpdatePositionAndRotation(CalculatedPosition, CalculatedRotation);
+                UpdatePositionAndRotation();
             }
             catch
             {
@@ -178,22 +178,20 @@ namespace DREditor.Cameras
         /// </summary>
         protected virtual void CheckSeatOutOfBounds()
         {
-            if (!trialCameraOverride && Mathf.RoundToInt(SeatFocus) >= CharHeightOffset.Length)
+            if (!trialCameraOverride && Mathf.RoundToInt(SeatFocus) >= CharacterHeightOffsets.Length)
                 SeatFocus = 0;
         }
 
         /// <summary>
         /// Updates the position and rotation of the trial camera.
         /// </summary>
-        /// <param name="targetPosition"></param>
-        /// <param name="targetRotation"></param>
-        protected virtual void UpdatePositionAndRotation(Vector3 targetPosition, Quaternion targetRotation)
+        protected virtual void UpdatePositionAndRotation()
         {
-            targetPosition = !SmoothFocus ? targetPosition : 
-                Vector3.Lerp(transform.position, targetPosition, smoothTransitionTime * Time.deltaTime);
+            Vector3 targetPosition = !SmoothFocus ? CalculatedPosition : 
+                Vector3.Lerp(transform.position, CalculatedPosition, smoothTransitionTime * Time.deltaTime);
 
-            targetRotation = !SmoothFocus ? targetRotation : 
-                Quaternion.Lerp(transform.rotation, targetRotation, smoothTransitionTime * Time.deltaTime);
+            Quaternion targetRotation = !SmoothFocus ? CalculatedRotation : 
+                Quaternion.Lerp(transform.rotation, CalculatedRotation, smoothTransitionTime * Time.deltaTime);
 
             transform.SetPositionAndRotation(targetPosition, targetRotation);
         }
@@ -212,22 +210,22 @@ namespace DREditor.Cameras
 
 
         /// <summary>
-        /// 
+        /// Restores the default seat radius and sets trial camera overriding as inactive.
         /// </summary>
         public virtual void SetDefaultValues()
         {
-            SetOverride(false);
+            trialCameraOverride = false;
 
             seatRadius = defaultRadius;
         }
 
         /// <summary>
-        /// 
+        /// Applies overrides to multiple aspects of the trial camera.
         /// </summary>
-        /// <param name="height"></param>
-        /// <param name="distance"></param>
-        /// <param name="seatFocus"></param>
-        /// <param name="dontPan"></param>
+        /// <param name="height">The updated height offset if the trial camera settings are currently being overriden.</param>
+        /// <param name="distance">The updated seat radius for calculating the angle that a seat focus looks at if the radius is locked.</param>
+        /// <param name="seatFocus">The updated seat value the camera is focused on.</param>
+        /// <param name="dontPan">Whether the seat focus should be updated.</param>
         public virtual void ApplyOverrides(float height, float distance, float seatFocus, bool dontPan)
         {
             heightOverride = height;
@@ -237,19 +235,13 @@ namespace DREditor.Cameras
             if (!dontPan)
                 SeatFocus = seatFocus;
 
-            SetOverride(true);
+            trialCameraOverride = true;
         }
 
         /// <summary>
-        /// 
+        /// Triggers an animation by name.
         /// </summary>
-        /// <param name="to"></param>
-        protected virtual void SetOverride(bool to) => trialCameraOverride = to;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="animationName"></param>
+        /// <param name="animationName">Name of the animation to trigger.</param>
         public virtual void TriggerAnimation(string animationName = "noCamAnim") => CameraAnimator.SetTrigger(animationName);
     }
 }
