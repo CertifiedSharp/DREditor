@@ -1,133 +1,238 @@
 ﻿// Main Trial Camera Script for DREditor Author: SeleniumSoul
 //Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace DREditor.Cameras
 {
     /// <summary>
-    /// 
+    /// Behaviour responsible for controlling the trial camera during trial gameplay.
     /// </summary>
     [AddComponentMenu("DREditor/Cameras/DR Trial Camera")]
+    [ClassHeader("Behaviour responsible for controlling the trial camera during trial gameplay.")]
     public class DRTrialCamera : MonoBehaviour
     {
-        public GameObject CameraPivot;
+        /// <summary>
+        /// The parent game object acting as a pivot for the trial camera for complex camera control.
+        /// </summary>
+        [Tooltip("The parent game object acting as a pivot for the trial camera for complex camera control.")]
+        [FormerlySerializedAs("CameraPivot")]
+        [SerializeField] protected GameObject cameraPivot;
 
-        public Animator CameraAnimator;
+        /// <summary>
+        /// The Animator controlling trial camera animations.
+        /// </summary>
+        [Tooltip("The Animator controlling trial camera animations.")]
+        [FormerlySerializedAs("CameraAnimator")]
+        [SerializeField] protected Animator cameraAnimator;
 
-        [SerializeField] float DefaultRadius = 8.11f;
 
-        [SerializeField] protected float seatFocus;
-        public virtual float SeatFocus { get => seatFocus; set => seatFocus = value; }
-        
-        public float SeatRadius;
+        /// <summary>
+        /// The default radius to use for calculating the angle that a seat focus looks at.
+        /// </summary>
+        [Header("Settings")]
+        [Divider]
+        [Tooltip("The default radius to use for calculating the angle that a seat focus looks at.")]
+        [SerializeField] protected float defaultRadius = 8.11f;
 
-        public bool RadiusLock = true;
-
+        /// <summary>
+        /// Whether to smoothly animate to a seat focus or snap to it.
+        /// </summary>
+        [Tooltip("Whether to smoothly animate to a seat focus or snap to it.")]
         [SerializeField] protected bool smoothFocus;
 
-        public bool SmoothFocus { get => smoothFocus; set => smoothFocus = value; }
+        /// <summary>
+        /// The value multiplied by delta time during lerp calculation during smooth focusing.
+        /// </summary>
+        [Tooltip("The value multiplied by delta time during lerp calculation during smooth focusing.")]
+        [SerializeField] protected float smoothTransitionTime = 10f;
 
-        public float SmoothTransitionTime = 10f;
-
-        public int HeadmasterPosition = 0;
-
-        public float HeamasterSeatHeightOffset = 12f;
-
-        public float HeadmasterSeatDistance = 12f;
-
-        public float[] CharHeightOffset = new float[16];
+        /// <summary>
+        /// Array of each seat focus's height offset. Where each element is the seat focus.
+        /// </summary>
+        [Tooltip("Array of each seat focus's height offset. Where each element is the seat focus.")]
+        [FormerlySerializedAs("CharHeightOffset")]
+        [SerializeField] protected float[] characterHeightOffset = new float[16];
 
 
-        private float AnchorAngle;
+        /// <summary>
+        /// Whether the seat radius is currently locked or not.
+        /// </summary>
+        [Header("Debug Viewing")]
+        [Divider]
+        [Tooltip("Whether the seat radius is currently locked or not.")]
+        [SerializeField] protected bool radiusLocked = false;
 
-        private bool FocusOnHeadmaster = false;
+        /// <summary>
+        /// The current seat radius for calculating the angle that a seat focus looks at if the radius is locked.
+        /// </summary>
+        [Tooltip("The current seat radius for calculating the angle that a seat focus looks at if the radius is locked.")]
+        [SerializeField] protected float seatRadius = 8.11f;
+        
+        /// <summary>
+        /// The current seat value the camera is focused on.
+        /// </summary>
+        [Tooltip("The current seat value the camera is focused on.")]
+        [SerializeField] protected float seatFocus;
 
-        private bool Replace = false;
+        /// <summary>
+        /// Whether the trial camera settings are currently being overriden.
+        /// </summary>
+        [Tooltip("Whether the trial camera settings are currently being overriden.")]
+        [SerializeField] protected bool trialCameraOverride = false;
 
-        private float HeightOverride;
+        /// <summary>
+        /// The updated height offset if the trial camera settings are currently being overriden.
+        /// </summary>
+        [Tooltip("The updated height offset if the trial camera settings are currently being overriden.")]
+        [SerializeField] protected float heightOverride;
+
+
+        /// <summary>
+        /// Script that is updated from animation clips to tell whether the seat radius is currently locked or not.
+        /// </summary>
+        protected RadiusLock radiusLock;
+
+
+        /// <summary>
+        /// Whether the seat radius is currently locked or not.
+        /// </summary>
+        protected virtual bool RadiusLocked
+        {
+            get
+            {
+                radiusLocked = radiusLock.Locked;
+
+                return radiusLocked;
+            }
+        }
+
+        /// <summary>
+        /// The calculated angle of 360f / <see cref="characterHeightOffset"/>.
+        /// </summary>
+        protected virtual float AnchorAngle => 360f / CharHeightOffset.Length;
+
+        /// <summary>
+        /// The fully calculated height of where the trial camera should be.
+        /// </summary>
+        protected virtual float CalculatedHeight => trialCameraOverride ? heightOverride : CharHeightOffset[Mathf.RoundToInt(SeatFocus)];
+
+        /// <summary>
+        /// The fully calculated position of where the trial camera should be.
+        /// </summary>
+        protected virtual Vector3 CalculatedPosition => new(0, CalculatedHeight, 0);
+
+        /// <summary>
+        /// The fully calculated rotation of where the trial camera should be looking/orientated towards.
+        /// </summary>
+        protected virtual Quaternion CalculatedRotation => Quaternion.AngleAxis(SeatFocus * AnchorAngle, Vector3.up);
+
+        /// <summary>
+        /// The Animator controlling trial camera animations.
+        /// </summary>
+        public virtual Animator CameraAnimator => cameraAnimator;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public float[] CharHeightOffset => characterHeightOffset;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual float SeatFocus { get => seatFocus; set => seatFocus = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool SmoothFocus { get => smoothFocus; set => smoothFocus = value; }
 
 
         protected virtual void Start()
         {
-            if (CameraPivot == null)
-                CameraPivot = gameObject.transform.GetChild(0).gameObject;
+            if (cameraPivot == null)
+                cameraPivot = gameObject.transform.GetChild(0).gameObject;
 
-            if (CameraAnimator == null)
-                CameraAnimator = CameraPivot.GetComponent<Animator>();
+            if (cameraAnimator == null)
+                cameraAnimator = cameraPivot.GetComponent<Animator>();
 
-            AnchorAngle = 360f / CharHeightOffset.Length;
+            radiusLock = cameraPivot.GetComponent<RadiusLock>();
         }
 
         protected virtual void Update()
         {
-            RadiusLock = CameraPivot.GetComponent<RadiusLock>().Locked;
-
-            if (FocusOnHeadmaster)
-                UpdatePositionAndRotation(new Vector3(0, HeamasterSeatHeightOffset, 0),
-                    Quaternion.AngleAxis(HeadmasterPosition * AnchorAngle, Vector3.up));
-            else if (Replace)
+            try
             {
-                UnityEngine.Debug.Log("REPORT: USING DRTRIALCAMERA REPLACE.");
+                CheckSeatOutOfBounds();
 
-                UpdatePositionAndRotation(new Vector3(0, HeightOverride, 0), Quaternion.AngleAxis(SeatFocus * AnchorAngle, Vector3.up));
+                UpdatePositionAndRotation(CalculatedPosition, CalculatedRotation);
             }
-            else
+            catch
             {
-                if (Mathf.RoundToInt(SeatFocus) >= CharHeightOffset.Length)
-                    SeatFocus = 0;
-
-                try
-                {
-                    UpdatePositionAndRotation(new Vector3(0, CharHeightOffset[Mathf.RoundToInt(SeatFocus)], 0), 
-                        Quaternion.AngleAxis(SeatFocus * AnchorAngle, Vector3.up));
-                }
-                catch
-                {
-                    UnityEngine.Debug.LogWarning("Camera Seat focus issue with: " + Mathf.RoundToInt(SeatFocus));
-                }
+                UnityEngine.Debug.LogWarning("Camera Seat focus issue with: " + Mathf.RoundToInt(SeatFocus));
             }
         }
+
+        /// <summary>
+        /// Resets the seat focus to zero if it is out of bounds and not being overriden.
+        /// </summary>
+        protected virtual void CheckSeatOutOfBounds()
+        {
+            if (!trialCameraOverride && Mathf.RoundToInt(SeatFocus) >= CharHeightOffset.Length)
+                SeatFocus = 0;
+        }
+
+        /// <summary>
+        /// Updates the position and rotation of the trial camera.
+        /// </summary>
+        /// <param name="targetPosition"></param>
+        /// <param name="targetRotation"></param>
         protected virtual void UpdatePositionAndRotation(Vector3 targetPosition, Quaternion targetRotation)
         {
-            if (SmoothFocus)
-                transform.SetPositionAndRotation(
-                    Vector3.Lerp(transform.position, targetPosition, SmoothTransitionTime * Time.deltaTime),
-                    Quaternion.Lerp(transform.rotation, targetRotation, SmoothTransitionTime * Time.deltaTime));
-            else
-                transform.SetPositionAndRotation(targetPosition, targetRotation);
+            targetPosition = !SmoothFocus ? targetPosition : 
+                Vector3.Lerp(transform.position, targetPosition, smoothTransitionTime * Time.deltaTime);
+
+            targetRotation = !SmoothFocus ? targetRotation : 
+                Quaternion.Lerp(transform.rotation, targetRotation, smoothTransitionTime * Time.deltaTime);
+
+            transform.SetPositionAndRotation(targetPosition, targetRotation);
         }
 
-        protected virtual void LateUpdate()
+
+        protected virtual void LateUpdate() => CheckSeatRadius();
+
+        /// <summary>
+        /// Updates the camera pivot local position based on whether the seat radius is currently locked or not.
+        /// </summary>
+        protected virtual void CheckSeatRadius()
         {
-            if (!RadiusLock)
-                return;
-
-            if (FocusOnHeadmaster)
-                CameraPivot.transform.localPosition = new Vector3(0, 0, HeadmasterSeatDistance);
-            else
-                CameraPivot.transform.localPosition = new Vector3(0, 0, SeatRadius);
+            if (RadiusLocked)
+                cameraPivot.transform.localPosition = new Vector3(0, 0, seatRadius);
         }
 
 
-        public void TriggerAnim(float seat, string animname = "noCamAnim")
-        {
-            SeatFocus = seat;
-
-            CameraAnimator.SetTrigger(animname);
-        }
-
-        public void SetDefaultValues()
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual void SetDefaultValues()
         {
             SetOverride(false);
 
-            SeatRadius = DefaultRadius;
+            seatRadius = defaultRadius;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="height"></param>
+        /// <param name="distance"></param>
+        /// <param name="seatFocus"></param>
+        /// <param name="dontPan"></param>
         public virtual void ApplyOverrides(float height, float distance, float seatFocus, bool dontPan)
         {
-            HeightOverride = height;
+            heightOverride = height;
 
-            SeatRadius = distance;
+            seatRadius = distance;
 
             if (!dontPan)
                 SeatFocus = seatFocus;
@@ -135,16 +240,16 @@ namespace DREditor.Cameras
             SetOverride(true);
         }
 
-        public void SetOverride(bool to) => Replace = to;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="to"></param>
+        protected virtual void SetOverride(bool to) => trialCameraOverride = to;
 
-        public void TriggerAnim(string tag) => CameraAnimator.SetTrigger(tag);
-
-        public void ResetTrigger(string tag) => CameraAnimator.ResetTrigger(tag);
-
-        public void TriggerAnim(int id) => CameraAnimator.SetTrigger(id);
-
-        public void ChangeFocus(float charnum) => SeatFocus = charnum;
-
-        public void SetHeadmasterFocus(bool value) => FocusOnHeadmaster = value;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="animationName"></param>
+        public virtual void TriggerAnimation(string animationName = "noCamAnim") => CameraAnimator.SetTrigger(animationName);
     }
 }

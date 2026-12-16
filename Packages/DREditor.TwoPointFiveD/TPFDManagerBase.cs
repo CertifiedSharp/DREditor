@@ -96,7 +96,7 @@ namespace DREditor.TwoPointFiveD
         /// <summary>
         ///
         /// </summary>
-        protected PnCCamera pncCamera;
+        protected ITPFDCamera pncCamera;
 
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace DREditor.TwoPointFiveD
         /// </summary>
         protected virtual void PopulatePNCCamera()
         {
-            pncCamera.ClearPosition();
+            pncCamera.ResetView();
 
             SetPnCCamera();
         }

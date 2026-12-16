@@ -67,7 +67,7 @@ namespace DREditor.TwoPointFiveD
         {
             mainCamera = GameObject.FindWithTag(mainCameraTag);
 
-            pncCamera = mainCamera.GetComponent<PnCCamera>();
+            pncCamera = mainCamera.GetComponent<ITPFDCamera>();
 
             player = GameObject.FindWithTag(playerTag);
 
@@ -88,13 +88,13 @@ namespace DREditor.TwoPointFiveD
         /// <inheritdoc/>
         protected override void CheckAllBoundaries()
         {
-            CheckBoundary(pncCamera.CamVAngle == TAngle, 0);
+            CheckBoundary(pncCamera.CurrentVerticalAngle == TAngle, 0);
 
-            CheckBoundary(pncCamera.CamVAngle == -BAngle, 1);
+            CheckBoundary(pncCamera.CurrentVerticalAngle == -BAngle, 1);
 
-            CheckBoundary(pncCamera.CamHAngle == -LAngle, 2);
+            CheckBoundary(pncCamera.CurrentHorizontalAngle == -LAngle, 2);
 
-            CheckBoundary(pncCamera.CamHAngle == RAngle, 3);
+            CheckBoundary(pncCamera.CurrentHorizontalAngle == RAngle, 3);
         }
 
         /// <summary>

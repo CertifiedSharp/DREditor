@@ -135,7 +135,7 @@ namespace DREditor.Editor.Dialogues
 
                 List<string> names = cameraAnimDatabase.GetNames();
 
-                cam.TriggerAnim(names[line.CamAnimIdx]);
+                cam.TriggerAnimation(names[line.CamAnimIdx]);
             }
         }
 

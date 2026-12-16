@@ -108,9 +108,9 @@ namespace DREditor.TwoPointFiveD
         /// </summary>
         protected virtual IEnumerator WaitForCameraToSettle()
         {
-            var pnc = FindAnyObjectByType<PnCCamera>();
-
             var mainCamera = GameObject.FindGameObjectWithTag(mainCameraTag);
+
+            var pnc = mainCamera.GetComponent<ITPFDCamera>();
 
             while (Vector3.Distance(mainCamera.transform.position, pnc.FinalCamPosition) > cameraPositionThreshold)
                 yield return null;

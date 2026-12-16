@@ -250,24 +250,18 @@ namespace DREditor.Cameras
         /// </summary>
         protected virtual void MoveCharacterController()
         {
-            CalculateDownForce();
-
             CalculateTargetMovement();
 
             MoveToTargetPosition();
         }
 
         /// <summary>
-        /// Calculates the down force to apply the player for the current frame.
-        /// </summary>
-        protected virtual void CalculateDownForce() =>
-            downForce = !characterController.isGrounded ? downForce - (gravity * Time.deltaTime) : 0;
-
-        /// <summary>
         /// Calculates the amount the character should move on the current frame.
         /// </summary>
         protected virtual void CalculateTargetMovement()
         {
+            downForce = !characterController.isGrounded ? downForce - (gravity * Time.deltaTime) : 0;
+
             calculatedMovement = new(move.action.ReadValue<Vector2>().x, 0, move.action.ReadValue<Vector2>().y);
 
             calculatedMovement = transform.TransformDirection(calculatedMovement);

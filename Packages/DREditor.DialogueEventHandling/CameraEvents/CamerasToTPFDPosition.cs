@@ -25,17 +25,24 @@ namespace DREditor.DialogueEventHandling.CameraEvents
         [Tooltip("")]
         [SerializeField] protected int delayedFrames = 2;
 
+        /// <summary>
+        /// The Unity GameObject Tag for the main camera. Only the main camera should have this tag.
+        /// </summary>
+        [Tooltip("The Unity GameObject Tag for the main camera. Only the main camera should have this tag.")]
+        [SerializeField] protected string mainCameraTag = "MainCamera";
+
+
 
         /// <summary>
         ///
         /// </summary>
-        protected PnCCamera pnc;
+        protected ITPFDCamera pnc;
 
 
         /// <summary>
         ///
         /// </summary>
-        protected virtual void Start() => pnc = FindAnyObjectByType<PnCCamera>();
+        protected virtual void Start() => pnc = GameObject.FindWithTag(mainCameraTag).GetComponent<ITPFDCamera>();
 
         /// <summary>
         ///

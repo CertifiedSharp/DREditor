@@ -176,7 +176,7 @@ namespace DREditor.Minigames.NSD.Managers
             if (trialCameraDR == null)
                 trialCameraDR = FindAnyObjectByType<DRTrialCamera>();
 
-            trialCameraDR.TriggerAnim(transitionCameraAnimationName);
+            trialCameraDR.TriggerAnimation(transitionCameraAnimationName);
         }
 
         /// <summary>
@@ -239,7 +239,7 @@ namespace DREditor.Minigames.NSD.Managers
         /// <summary>
         ///
         /// </summary>
-        protected virtual void DisplayIntro() => trialCameraDR.TriggerAnim(openingCameraAnimationName);
+        protected virtual void DisplayIntro() => trialCameraDR.TriggerAnimation(openingCameraAnimationName);
 
         /// <summary>
         ///

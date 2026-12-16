@@ -257,7 +257,7 @@ namespace DREditor.Editor.Dialogues
                     cam.ApplyOverrides(line.Co.height, line.Co.distance, line.Co.seatFocus, false);
                 }
                 List<string> names = cameraAnimDatabase.GetNames();
-                cam.TriggerAnim(names[line.camAnimIdx]);
+                cam.TriggerAnimation(names[line.camAnimIdx]);
             }
 
 

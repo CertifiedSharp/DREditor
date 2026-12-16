@@ -88,6 +88,7 @@ namespace DREditor.Cameras
         /// <summary>
         /// The designated script in the collection responsible for controlling the camera in TPFD mode.
         /// </summary>
+        /// <remarks>The PnC Camera.</remarks>
         [Tooltip("The designated script in the collection responsible for controlling the camera in TPFD mode.")]
         [FormerlySerializedAs("TPFDScript")]
         [SerializeField] protected MonoBehaviour tpfdScript = null;

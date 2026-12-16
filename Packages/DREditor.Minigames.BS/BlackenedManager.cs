@@ -137,6 +137,10 @@ namespace DREditor.Minigames.BS
 
                 trialCamera.SmoothFocus = true;
             }
+
+            trialCamera.SeatFocus += cameraPositionOffset;
+
+            trialCamera.TriggerAnimation();
         }
 
         /// <summary>
@@ -161,7 +165,6 @@ namespace DREditor.Minigames.BS
         /// <summary>
         ///
         /// </summary>
-        /// <returns></returns>
         protected virtual IEnumerator BlackenedSelectStartRoutine()
         {
             if (debug)
@@ -170,8 +173,6 @@ namespace DREditor.Minigames.BS
             OnMinigameStarted?.Invoke();
 
             InitializeTrialCamera();
-
-            trialCamera.TriggerAnim(trialCamera.SeatFocus + cameraPositionOffset);
 
             if (minigameUI != null)
                 yield return minigameUI.ShowTillComplete();
@@ -238,7 +239,6 @@ namespace DREditor.Minigames.BS
         /// <summary>
         ///
         /// </summary>
-        /// <returns></returns>
         protected virtual IEnumerator MoveStall()
         {
             yield return new WaitForSeconds(moveStallDuration);
@@ -385,9 +385,11 @@ namespace DREditor.Minigames.BS
             if (minigameUI != null)
                 minigameUI.Show();
 
-            trialCamera.TriggerAnim(trialCamera.SeatFocus + cameraPositionOffset);
+            trialCamera.SeatFocus += cameraPositionOffset;
 
             trialCamera.SmoothFocus = true;
+
+            trialCamera.TriggerAnimation();
 
             OnShowVisuals?.Invoke();
         }

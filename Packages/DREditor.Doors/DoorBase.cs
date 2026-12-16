@@ -261,7 +261,9 @@ namespace DREditor.Doors
         {
             ServiceLocator.GetService<IChoiceManager>().UnsubscribeAllChoices();
 
-            var endDialogueEvents = FindObjectsByType<MonoBehaviour>().OfType<IEndDialogueEvent>();
+            var behaviours = FindObjectsByType<MonoBehaviour>();
+
+            var endDialogueEvents = behaviours.OfType<IEndDialogueEvent>();
 
             foreach (var endEvent in endDialogueEvents)
                 endEvent.OnDialogueEnd -= ChangeRoom;
@@ -281,9 +283,9 @@ namespace DREditor.Doors
 
             DialogueEventSystem.TriggerEvent(disableAbilityEvent);
 
-            FindAnyObjectByType<PnCCamera>().Controllable = false;
+            behaviours.OfType<ITPFDCamera>().First().Controllable = false;
 
-            FindAnyObjectByType<SmoothMouseLook>().enabled = false;
+            behaviours.OfType<SmoothMouseLook>().First().enabled = false;
 
             ServiceLocator.GetService<RoomChangerBase>().ChangeRoom(setGateway, data.roomLoadOptions);
         }

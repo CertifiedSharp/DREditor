@@ -314,7 +314,7 @@ namespace DREditor.SubAreas
 
             playerSystem.EnableTPFD(true);
 
-            FindAnyObjectByType<PnCCamera>().Controllable = true;
+            mainCamera.GetComponent<ITPFDCamera>().Controllable = true;
 
             playerSystem.EnableRaycast(true);
 
@@ -338,9 +338,9 @@ namespace DREditor.SubAreas
         /// </summary>
         protected virtual IEnumerator MoveToSubAreaPosition()
         {
-            PnCCamera pnc = FindAnyObjectByType<PnCCamera>();
+            ITPFDCamera pnc = mainCamera.GetComponent<ITPFDCamera>();
 
-            pnc.ClearPosition();
+            pnc.ResetView();
 
             if (AlreadyInTPFD())
             {

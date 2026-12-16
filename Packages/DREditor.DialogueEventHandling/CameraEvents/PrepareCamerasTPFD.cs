@@ -22,13 +22,13 @@ namespace DREditor.DialogueEventHandling.CameraEvents
         ///
         /// </summary>
         [Tooltip("")]
-        [SerializeField] protected PnCCamera pnc = null;
+        [SerializeField] protected int delayedFrames = 2;
+
 
         /// <summary>
-        ///
+        /// 
         /// </summary>
-        [Tooltip("")]
-        [SerializeField] protected int delayedFrames = 2;
+        protected ITPFDCamera pnc = null;
 
 
         /// <summary>
@@ -37,6 +37,8 @@ namespace DREditor.DialogueEventHandling.CameraEvents
         /// <param name="o"></param>
         protected override void OnDialogueEventTriggered(object o = null)
         {
+            pnc = mainCamera.GetComponent<ITPFDCamera>();
+
             pnc.Controllable = true;
 
             StartCoroutine(DelayCam(o));

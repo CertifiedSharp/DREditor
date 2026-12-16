@@ -86,21 +86,16 @@ namespace DREditor.Triggers
         {
             UnityEngine.Debug.Log($"REPORT: Camera and Player moved to position: {data.position}");
 
-            PnCCamera pncCamera = FindAnyObjectByType<PnCCamera>();
-
-            pncCamera.enabled = false;
-
-            SmoothMouseLook smoothMouseLook = pncCamera.gameObject.GetComponent<SmoothMouseLook>();
+            SmoothMouseLook smoothMouseLook = FindAnyObjectByType<SmoothMouseLook>();
 
             smoothMouseLook.SetCorePos(new Vector2(data.rotation.eulerAngles.y, data.rotation.eulerAngles.x), Vector2.zero);
 
-            //FindAnyObjectByType<LookAtObjectOnSelection>().EnableSkipOGCameraLookIfInDialogue();
+            smoothMouseLook.transform.root.GetComponentInChildren<IPlayerBehaviourController>()?.EnableTPFD(false);
 
             player.transform.SetPositionAndRotation(data.position, data.rotation);
 
-            FollowPlayer followPlayer = pncCamera.gameObject.GetComponent<FollowPlayer>();
-
-            followPlayer.OnSetPlayerPosition();
+            if (smoothMouseLook.TryGetComponent(out FollowPlayer followPlayer))
+                followPlayer.OnSetPlayerPosition();
 
             mainCamera.transform.SetPositionAndRotation(mainCamera.transform.position, data.rotation);//0.4008825
 

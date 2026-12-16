@@ -33,6 +33,11 @@ namespace DREditor.Cameras
 
 
         /// <summary>
+        /// The target camera's Transform.
+        /// </summary>
+        protected Transform CameraTransform => cameraTransform;
+
+        /// <summary>
         /// The target camera's position.
         /// </summary>
         protected Vector3 Position
