@@ -20,10 +20,21 @@ namespace DREditor.FreeTime
         [TextArea]
         [SerializeField] protected List<string> entries = new();
 
+
+        /// <summary>
+        /// Retrieves the entry at the specified index.
+        /// </summary>
+        /// <param name="i">The int index of the entry.</param>
+        /// <returns>The string entry at the specified index.</returns>
+        public string this[int i] => entries[i];
+
+
+        /// <summary>
+        /// The total amount of entries in the collection.
+        /// </summary>
         public virtual int Count => entries.Count;
 
+        /// <inheritdoc/>
         public virtual bool IsValid => Count != 0;
-
-        public string this[int i] => entries[i];
     }
 }

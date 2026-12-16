@@ -1,5 +1,5 @@
 ﻿//Original Author: Happy30
-//Reworked Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+//Reworked Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using UnityEngine;
 
 namespace DREditor.Characters

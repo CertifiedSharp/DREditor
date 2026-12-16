@@ -1,5 +1,5 @@
 ﻿//Original Author: Happy30
-//Reworked Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+//Reworked Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -9,8 +9,6 @@ namespace DREditor.Characters
     [System.Serializable]
     public class Character : ScriptableObject, IDynamicCollection<ICharacterData>
     {
-        public string translationKey;
-
         [FormerlySerializedAs("LastName")]
         public string lastName = "";
         public string LastName { get => lastName; set => lastName = value; }
@@ -95,9 +93,10 @@ namespace DREditor.Characters
         [SerializeReference]
         public List<ICharacterData> datas = new();
 
-
+        /// <inheritdoc/>
         public virtual List<ICharacterData> DynamicDatas => datas;
 
+        /// <inheritdoc/>
         IEnumerable<object> IDynamicCollection.DynamicDatas => DynamicDatas;
 
         public virtual void SetCharacterDatas(List<ICharacterData> datas) => this.datas = datas;

@@ -132,7 +132,7 @@ namespace DREditor.Editor.Characters
                 stu.StudentCard.DateOfBirth = HandyFields.StringField("D.O.B.: ", stu.StudentCard.DateOfBirth);
                 stu.StudentCard.Likes = HandyFields.StringField("Likes: ", stu.StudentCard.Likes);
                 stu.StudentCard.Dislikes = HandyFields.StringField("Dislikes: ", stu.StudentCard.Dislikes);
-                stu.StudentCard.Notes = HandyFields.StringArea("Description: ", stu.StudentCard.Notes);
+                stu.StudentCard.Description = HandyFields.StringArea("Description: ", stu.StudentCard.Description);
                 stu.StudentCard.Signature = TextureFieldLabeledHorizontal("Signature: ", stu.StudentCard.Signature);
 
 

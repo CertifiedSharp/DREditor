@@ -1,5 +1,5 @@
 ﻿//Original Author: SeleniumSoul
-//Edited by: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
+//Reworked Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using System.Collections.Generic;
 using UnityEngine;
 
