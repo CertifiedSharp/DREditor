@@ -18,7 +18,6 @@ namespace DREditor.EventObjects
 
 
         /// <summary>
-        ///  <br/>
         /// Intended to be called from a scene event listeners response/unity event call.
         /// </summary>
         public virtual void ToggleEvent() => boolWithEvent.SetValue(!boolWithEvent.Value);

@@ -4,10 +4,10 @@ using UnityEngine.EventSystems;
 namespace DREditor.EventObjects
 {
     /// <summary>
-    ///
+    /// Scene Event Listener that once the event is invoked, sets the currently selected object to this one.
     /// </summary>
     [ClassHeader(nameof(SceneEventListener) +
-        "\n\n")]
+        "\n\nScene Event Listener that once the event is invoked, sets the currently selected object to this one.")]
     public class SelectOnSceneEvent : SceneEventListener
     {
         protected override void OnResponseInvoked()

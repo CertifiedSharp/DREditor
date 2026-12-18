@@ -33,11 +33,11 @@ namespace DREditor.Characters
         
         public Expression() { }
 
-        public Expression(string Name, Material Sprite)
+        public Expression(string name, Material sprite)
         {
-            this.Name = Name;
+            this.name = name;
 
-            this.Sprite = Sprite;
+            this.sprite = sprite;
         }
     }
 }
