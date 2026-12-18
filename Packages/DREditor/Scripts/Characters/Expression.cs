@@ -1,15 +1,36 @@
 ﻿//Original Author: Happy30
 //Reworked Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace DREditor.Characters
 {
+    /// <summary>
+    /// Data for a visual Material that can be expressed by a character.
+    /// </summary>
     [System.Serializable]
-    public class Expression
+    public class Expression : ICharacterExpression<Material>
     {
-        public Material Sprite;
-        public string Name;
+        /// <summary>
+        /// The name of the characters expression.
+        /// </summary>
+        [FormerlySerializedAs("Name")]
+        [SerializeField] protected string name;
 
+        /// <summary>
+        /// The visual material asset of the expression for a character.
+        /// </summary>
+        [FormerlySerializedAs("Sprite")]
+        [SerializeField] protected Material sprite;
+
+
+        /// <inheritdoc/>
+        public virtual string Name { get => name; set => name = value; }
+
+        /// <inheritdoc/>
+        public virtual Material Sprite { get => sprite; set => sprite = value; }
+
+        
         public Expression() { }
 
         public Expression(string Name, Material Sprite)
@@ -18,21 +39,5 @@ namespace DREditor.Characters
 
             this.Sprite = Sprite;
         }
-
-        public void SetSprite(Material Sprite) => this.Sprite = Sprite;
-        public void SetName(string Name) => this.Name = Name;
-    }
-
-    [System.Serializable] //*
-    public class Unlit
-    {
-        public Unlit() { }
-
-        public Unlit(string Name) => this.Name = Name;
-
-        public Sprite Sprite;
-        public string Name;
-        public void SetSprite(Sprite Sprite) => this.Sprite = Sprite;
-        public void SetName(string Name) => this.Name = Name;
     }
 }

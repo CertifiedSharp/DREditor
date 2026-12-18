@@ -285,7 +285,7 @@ namespace DREditor.Minigames
             if (availableBullets.Count > 0)
             {
                 int newIndex = EditorGUILayout.IntPopup(choiceIndex, availableNames.ToArray(),
-                    Enumerable.Range(0, availableBullets.Count).ToArray());
+                    availableBullets.GetInts());
 
                 if (newIndex != choiceIndex)
                 {

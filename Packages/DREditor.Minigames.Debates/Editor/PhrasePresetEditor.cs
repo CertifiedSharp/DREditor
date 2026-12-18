@@ -1,6 +1,7 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
-using DREditor.Utility;
 using DREditor.Editor.Utility;
+using DREditor.Utility;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -107,8 +108,11 @@ namespace DREditor.Minigames.Debates.Editor
         /// </summary>
         protected virtual void DisplayPresetDropdown()
         {
-            presetNum = EditorGUILayout.IntPopup(presetNum, presetDatabase.GetNames(), presetDatabase.GetInts(),
-                    HandyFields.CalculateWidthOption(presetDatabase.GetNames()[presetNum]));
+            presetNum = EditorGUILayout.IntPopup(
+                presetNum,
+                presetDatabase.Presets.Select(preset => preset.presetName).ToArray(),
+                presetDatabase.Presets.GetInts(),
+                HandyFields.CalculateWidthOption(presetDatabase.Presets.Select(preset => preset.presetName).ToArray()[presetNum]));
         }
 
         /// <summary>

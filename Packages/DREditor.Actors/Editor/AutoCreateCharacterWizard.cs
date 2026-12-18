@@ -461,7 +461,7 @@ namespace DREditor.Actors.Editor
                 {
                     if (character.Expressions[i].Sprite.name == selectedSprites[x].name)
                     {
-                        character.Sprites[i].SetSprite(selectedSprites[x]);
+                        character.Sprites[i].Sprite = selectedSprites[x];
 
                         UnityEngine.Debug.Log("REPORT: Successfully Loaded " + selectedSprites[x].name);
 

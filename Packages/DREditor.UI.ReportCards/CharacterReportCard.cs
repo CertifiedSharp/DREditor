@@ -183,7 +183,7 @@ namespace DREditor.UI.ReportCards
             else
                 dir = 1;
 
-            if (cardIndex + dir >= 0 && cardIndex + dir <= characterDatabase.GetFTECharacterCount())
+            if (cardIndex + dir >= 0 && cardIndex + dir <= characterDatabase.GetFTECharacterList().Count)
             {
                 ChangeCard(cardIndex + dir);
 

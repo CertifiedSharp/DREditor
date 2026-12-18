@@ -1,5 +1,6 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DREditor
@@ -97,5 +98,14 @@ namespace DREditor
             else
                 Debug.LogWarning("ALERT: Do not call the Enable() function if it is not a MonoBehaviour!");
         }
+
+        /// <summary>
+        /// Gets an int array that counts from 0 to the count value of <paramref name="values"/>.
+        /// </summary>
+        /// <typeparam name="T">The type objects contained in the collection.</typeparam>
+        /// <param name="values">The list of objects containing the total amount to count up to.</param>
+        /// <param name="plus">Int added on to the count of <paramref name="values"/>.</param>
+        /// <returns>The int array that counts from 0 to the count value of <paramref name="values"/>.</returns>
+        public static int[] GetInts<T>(this IList<T> values, int plus = 0) => Enumerable.Range(0, values.Count + plus).ToArray();
     }
 }

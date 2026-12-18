@@ -55,7 +55,7 @@ namespace DREditor.FreeTime
         /// </summary>
         protected virtual void InitializeFTEData()
         {
-            if (characterDatabase != null && fTEDatas.Count != characterDatabase.GetFTECharacterCount())
+            if (characterDatabase != null && fTEDatas.Count != characterDatabase.GetFTECharacterList().Count)
             {
                 ClearData();
 

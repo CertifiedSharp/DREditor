@@ -146,7 +146,7 @@ namespace DREditor.Editor.Characters
         
         protected virtual void DisplayDynamicCharacterData()
         {
-            characterDataEditor.Initialize(this, stu.datas, CharacterDataFoldout, characterDataIndex);
+            characterDataEditor.Initialize(this, stu.DynamicDatas, CharacterDataFoldout, characterDataIndex);
 
             var property = serializedObject.FindProperty("datas");
 
@@ -219,12 +219,12 @@ namespace DREditor.Editor.Characters
                 {
                     using (new EditorGUILayout.HorizontalScope())
                     {
-                        expr.SetSprite(MaterialField(expr.Sprite));
+                        expr.Sprite = MaterialField(expr.Sprite);
 
                         DisplayExpressionButtons(expr, i);
                     }
 
-                    expr.SetName(EditorGUILayout.TextField(expr.Name, GUILayout.Width(120)));
+                    expr.Name = EditorGUILayout.TextField(expr.Name, GUILayout.Width(120));
                 }
 
                 count++;
@@ -325,7 +325,7 @@ namespace DREditor.Editor.Characters
                     {
                         using (new EditorGUILayout.HorizontalScope())
                         {
-                            unlit.SetSprite(HandyFields.UnityField(unlit.Sprite, height: 140));
+                            unlit.Sprite = HandyFields.UnityField(unlit.Sprite, height: 140);
 
                             /*if (GUILayout.Button("X", GUILayout.Width(18)))
                             {
@@ -333,8 +333,10 @@ namespace DREditor.Editor.Characters
                                 stu.Sprites.Remove(stu.Sprites[i]);//*
                             }*/
                         }
+
                         GUILayout.Label(expr.Name, GUILayout.Width(120));
-                        unlit.SetName(expr.Name);
+
+                        unlit.Name = expr.Name;
                     }
 
                     count++;

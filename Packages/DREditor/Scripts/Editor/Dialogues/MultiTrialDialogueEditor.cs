@@ -142,7 +142,7 @@ namespace DREditor.Editor.Dialogues
         }
         protected Character EditPanelCharacter(ref int SpeakerNumber, ref CharacterDatabase d)
         {
-            var prependedArray = ContainerUtil.PrependedList(d.GetNames().ToArray(), "<No Character>");
+            var prependedArray = ContainerUtil.PrependedList(d.GetNames(), "<No Character>");
             SpeakerNumber = EditorGUILayout.IntPopup(SpeakerNumber, prependedArray, ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130));
             return SpeakerNumber == -1 ? null : d.Characters[SpeakerNumber];
         }

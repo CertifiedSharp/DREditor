@@ -40,8 +40,8 @@ namespace DREditor.Dialogues.Events
             using (new EditorGUILayout.HorizontalScope())
             {
                 EditorGUILayout.LabelField("Character to Change: ", GUILayout.Width(135));
-                charNum = EditorGUILayout.IntPopup(charNum, database.GetNames().ToArray(),
-                    database.GetInts().ToArray(), GUILayout.Width(130));
+                charNum = EditorGUILayout.IntPopup(charNum, database.GetNames(),
+                    database.Characters.GetInts(), GUILayout.Width(130));
 
             }
             using (new EditorGUILayout.HorizontalScope())
@@ -56,7 +56,7 @@ namespace DREditor.Dialogues.Events
                     expressionNames[j] = c.Expressions[j - 1].Name;
                 }
                 spriteNum = EditorGUILayout.IntPopup(spriteNum, expressionNames,
-                    c.GetExpressionIntValues(), GUILayout.Width(130));
+                    c.Expressions.GetInts(1), GUILayout.Width(130));
 
             }
         }

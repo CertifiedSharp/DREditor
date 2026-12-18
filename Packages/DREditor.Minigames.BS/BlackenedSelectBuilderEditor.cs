@@ -74,7 +74,7 @@ namespace DREditor.Minigames.BS
             if (!DatabaseUtility.InitializeDatabase(characterDatabase, out characterDatabase))
                 return false;
 
-            characterIndexes ??= characterDatabase.GetInts().ToArray();
+            characterIndexes ??= characterDatabase.Characters.GetInts();
 
             return true;
         }
@@ -207,7 +207,7 @@ namespace DREditor.Minigames.BS
             if (characterDatabase.GetCharacter(data.characterName) is var character && character != null)
                 index = characterDatabase.Characters.IndexOf(character);
 
-            index = EditorGUILayout.IntPopup(index, characterDatabase.GetNames().ToArray(),
+            index = EditorGUILayout.IntPopup(index, characterDatabase.GetNames(),
                 characterIndexes, GUILayout.Width(110));
 
             data.SetCharacterName(characterDatabase.Characters[index].FirstName);

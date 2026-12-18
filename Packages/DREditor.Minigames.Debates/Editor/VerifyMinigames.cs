@@ -1,8 +1,9 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
 using DREditor.Characters;
 using DREditor.Dialogues;
-using DREditor.Minigames.Debates;
 using DREditor.Editor.Toolbox;
+using DREditor.Minigames.Debates;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -108,7 +109,7 @@ namespace DREditor.Minigames.Debates.Editor
             where T : ScriptableObject
             where T2 : Line
         {
-            Expression expression = currentLine.Speaker.GetExpressionMatching(currentLine.Expression.Name);
+            Expression expression = currentLine.Speaker.Expressions.FirstOrDefault(expression => expression.Name == currentLine.Expression.Name);
 
             currentLine.SetExpressionNum(currentLine.Speaker.Expressions.IndexOf(expression) + 1);
 

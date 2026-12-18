@@ -45,8 +45,8 @@ namespace DREditor.Dialogues.Events
             using (new EditorGUILayout.HorizontalScope())
             {
                 EditorGUILayout.LabelField("Character to move: ", GUILayout.Width(135));
-                charNum = EditorGUILayout.IntPopup(charNum, database.GetNames().ToArray(),
-                    database.GetInts().ToArray(), GUILayout.Width(130));
+                charNum = EditorGUILayout.IntPopup(charNum, database.GetNames(),
+                    database.Characters.GetInts(), GUILayout.Width(130));
                 
                 if(GUILayout.Button("Record Character Postion", GUILayout.Width(200)))
                 {

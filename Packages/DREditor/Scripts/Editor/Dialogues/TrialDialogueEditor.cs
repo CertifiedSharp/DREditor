@@ -214,7 +214,7 @@ namespace DREditor.Editor.Dialogues
                 if (!DatabaseUtility.InitializeDatabase(speakers, out speakers))
                     return;
 
-                var prependedArray = ContainerUtil.PrependedList(speakers.GetNames().ToArray(), "<No Character>");
+                var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
                 SpeakerNumber = EditorGUILayout.IntPopup(
                     SpeakerNumber, prependedArray, ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130));
                 debugSpeaker = SpeakerNumber == -1 ? null : speakers.Characters[SpeakerNumber];

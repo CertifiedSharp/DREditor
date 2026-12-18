@@ -5,146 +5,225 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace DREditor.Characters
-{    
+{
+    /// <summary>
+    /// The scriptable object holding all data pertaining to a character in DREditor.
+    /// </summary>
     [System.Serializable]
     public class Character : ScriptableObject, IDynamicCollection<ICharacterData>
     {
+        /// <summary>
+        /// The last name of the character.
+        /// </summary>
         [FormerlySerializedAs("LastName")]
-        public string lastName = "";
-        public string LastName { get => lastName; set => lastName = value; }
+        [SerializeField] protected string lastName = "";
 
+        /// <summary>
+        /// The first name of the character.
+        /// </summary>
         [FormerlySerializedAs("FirstName")]
-        public string firstName = "";
-        public string FirstName { get => firstName; set => firstName = value; }
+        [SerializeField] protected string firstName = "";
 
-        [FormerlySerializedAs("DefaultSprite")] 
-        public Texture2D defaultSprite; 
-        public Texture2D DefaultSprite { get => defaultSprite; set => defaultSprite = value; }
+        /// <summary>
+        /// This characters designated default sprite.
+        /// </summary>
+        [FormerlySerializedAs("DefaultSprite")]
+        [SerializeField] protected Texture2D defaultSprite;
 
-        [FormerlySerializedAs("TrialPortrait")] 
-        public Texture2D trialPortrait; 
-        public Texture2D TrialPortrait { get => trialPortrait; set => trialPortrait = value; }
+        /// <summary>
+        /// The specific portrait used for this character when they are speaking during trial gameplay.
+        /// </summary>
+        [FormerlySerializedAs("TrialPortrait")]
+        [SerializeField] protected Texture2D trialPortrait;
 
-        [FormerlySerializedAs("NSDPortrait")] 
-        public Texture2D nSDPortrait; 
-        public Texture2D NSDPortrait { get => nSDPortrait; set => nSDPortrait = value; }//*
+        /// <summary>
+        /// The specific portrait used for this character when they are speaking during NSD gameplay.
+        /// </summary>
+        [FormerlySerializedAs("NSDPortrait")]
+        [SerializeField] protected Texture2D nSDPortrait;
 
-        [FormerlySerializedAs("ActorPrefab")] 
-        public GameObject actorPrefab; 
-        public GameObject ActorPrefab { get => actorPrefab; set => actorPrefab = value; }//*
+        /// <summary>
+        /// The Game Object of this character so that it can be spawned during gameplay.
+        /// </summary>
+        [FormerlySerializedAs("ActorPrefab")]
+        [SerializeField] protected GameObject actorPrefab;
 
+        /// <summary>
+        /// The material specifically for rendering the black cut out behind the character in the Three D mode.
+        /// </summary>
+        [FormerlySerializedAs("BlackExpression")]
+        [SerializeField] protected Material blackExpression;
+
+        /// <summary>
+        /// The texture containing the characters name to be displayed to the UI during dialogue gameplay.
+        /// </summary>
+        [FormerlySerializedAs("Nameplate")]
+        [SerializeField] protected Texture2D nameplate;
+
+        /// <summary>
+        /// The texture containing the characters name to be displayed to the UI during trial gameplay.
+        /// </summary>
+        [FormerlySerializedAs("TrialNameplate")]
+        [SerializeField] protected Texture2D trialNameplate;
+
+        /// <summary>
+        /// The height offset applied to the trial camera when looking at this character during trial gameplay.
+        /// </summary>
+        [FormerlySerializedAs("TrialHeight")]
+        [SerializeField] protected float trialHeight = 7.88f;
+
+        /// <summary>
+        /// The trial index seat focus for the character during trial gameplay.
+        /// </summary>
+        [FormerlySerializedAs("TrialPosition")]
+        [SerializeField] protected int trialPosition = 0;
+
+        /// <summary>
+        /// Data that when false this character is considered possible to interact with during free time.
+        /// </summary>
+        [FormerlySerializedAs("NotFTECharacter")]
+        [SerializeField] protected bool notFTECharacter = false;
 #if UNITY_EDITOR
+        /// <summary>
+        /// Editor only material that's used to fill in unfilled expression slots.
+        /// </summary>
+        [FormerlySerializedAs("MissingMat")]
+        [SerializeField] protected Material missingMat;
+
+        /// <summary>
+        /// Editor only sprite that's used to fill in unfilled sprites slots.
+        /// </summary>
+        [FormerlySerializedAs("MissingTex")]
+        [SerializeField] protected Sprite missingTex;
+
+        /// <summary>
+        /// Editor only bool for whether to display the list of sprites instead of expressions.
+        /// </summary>
         [FormerlySerializedAs("ShowSprites")]
-        public bool showSprites = false; // For editor window's use
-        public bool ShowSprites { get => showSprites; set => showSprites = value; }
+        [SerializeField] protected bool showSprites = false;
 #endif
-        [FormerlySerializedAs("BlackExpression")] 
-        public Material blackExpression; 
-        public Material BlackExpression { get => blackExpression; set => blackExpression = value; }//*
 
-        [FormerlySerializedAs("TrialMaterial")] 
-        public Material trialMaterial; 
-        public Material TrialMaterial { get => trialMaterial; set => trialMaterial = value; }
+        /// <summary>
+        /// List of different materials to be expressed by the character when using a quad or mesh.
+        /// </summary>
+        public List<Expression> Expressions = new();
 
-        [FormerlySerializedAs("MissingMat")] 
-        public Material missingMat; 
-        public Material MissingMat { get => missingMat; set => missingMat = value; }//*
+        /// <summary>
+        /// List of different sprites to be expressed by the character when using sprite renderers.
+        /// </summary>
+        public List<Unlit> Sprites = new();
 
-        [FormerlySerializedAs("MissingTex")] 
-        public Sprite missingTex; 
-        public Sprite MissingTex { get => missingTex; set => missingTex = value; }//*
+        /// <summary>
+        /// List of different Aliases the character can go by. (Alternate Names)
+        /// </summary>
+        public List<Alias> Aliases = new();
 
-        public List<Expression> Expressions = new(); 
-
-        public List<Unlit> Sprites = new();// for using sprite renderers
-
-
-        public List<Alias> Aliases = new(); 
-
-
-        [FormerlySerializedAs("Nameplate")] 
-        public Texture2D nameplate; 
-        public Texture2D Nameplate { get => nameplate; set => nameplate = value; }
-
-        [FormerlySerializedAs("Headshot")] 
-        public Texture2D headshot; 
-        public Texture2D Headshot { get => headshot; set => headshot = value; }
-
-        [FormerlySerializedAs("TrialNameplate")] 
-        public Texture2D trialNameplate; 
-        public Texture2D TrialNameplate { get => trialNameplate; set => trialNameplate = value; }
-
-        [FormerlySerializedAs("TrialHeight")] 
-        public float trialHeight = 7.88f; 
-        public float TrialHeight { get => trialHeight; set => trialHeight = value; }
-
-        [FormerlySerializedAs("TrialPosition")] 
-        public int trialPosition = 0; 
-        public int TrialPosition { get => trialPosition; set => trialPosition = value; }
-
-
-        [FormerlySerializedAs("NotFTECharacter")] 
-        public bool notFTECharacter = false; 
-        public bool NotFTECharacter { get => notFTECharacter; set => notFTECharacter = value; } // if false then FTE character
-
-        
-
+        /// <summary>
+        /// The collection of different types of objects that inherit <see cref="ICharacterData"/>.
+        /// </summary>
         [SelectType]
         [SerializeReference]
         public List<ICharacterData> datas = new();
 
+
+        /// <summary>
+        /// The last name of the character.
+        /// </summary>
+        public virtual string LastName { get => lastName; set => lastName = value; }
+
+        /// <summary>
+        /// The first name of the character.
+        /// </summary>
+        public virtual string FirstName { get => firstName; set => firstName = value; }
+
+        /// <summary>
+        /// This characters designated default sprite.
+        /// </summary>
+        public virtual Texture2D DefaultSprite { get => defaultSprite; set => defaultSprite = value; }
+
+        /// <summary>
+        /// The specific portrait used for this character when they are speaking during trial gameplay.
+        /// </summary>
+        public virtual Texture2D TrialPortrait { get => trialPortrait; set => trialPortrait = value; }
+
+        /// <summary>
+        /// The specific portrait used for this character when they are speaking during NSD gameplay.
+        /// </summary>
+        public virtual Texture2D NSDPortrait { get => nSDPortrait; set => nSDPortrait = value; }
+
+        /// <summary>
+        /// The Game Object of this character so that it can be spawned during gameplay.
+        /// </summary>
+        public virtual GameObject ActorPrefab { get => actorPrefab; set => actorPrefab = value; }
+
+        /// <summary>
+        /// The material specifically for rendering the black cut out behind the character in the Three D mode.
+        /// </summary>
+        public virtual Material BlackExpression { get => blackExpression; set => blackExpression = value; }
+
+        /// <summary>
+        /// The texture containing the characters name to be displayed to the UI during dialogue gameplay.
+        /// </summary>
+        public virtual Texture2D Nameplate { get => nameplate; set => nameplate = value; }
+
+        /// <summary>
+        /// The texture containing the characters name to be displayed to the UI during trial gameplay.
+        /// </summary>
+        public virtual Texture2D TrialNameplate { get => trialNameplate; set => trialNameplate = value; }
+
+        /// <summary>
+        /// The height offset applied to the trial camera when looking at this character during trial gameplay.
+        /// </summary>
+        public virtual float TrialHeight { get => trialHeight; set => trialHeight = value; }
+
+        /// <summary>
+        /// The trial index seat focus for the character during trial gameplay.
+        /// </summary>
+        public virtual int TrialPosition { get => trialPosition; set => trialPosition = value; }
+
+        /// <summary>
+        /// Data that when false this character is considered possible to interact with during free time.
+        /// </summary>
+        public virtual bool NotFTECharacter { get => notFTECharacter; set => notFTECharacter = value; }
+#if UNITY_EDITOR
+        /// <summary>
+        /// Editor only material that's used to fill in unfilled expression slots.
+        /// </summary>
+        public virtual Material MissingMat { get => missingMat; set => missingMat = value; }
+
+        /// <summary>
+        /// Editor only sprite that's used to fill in unfilled sprites slots.
+        /// </summary>
+        public virtual Sprite MissingTex { get => missingTex; set => missingTex = value; }
+
+        /// <summary>
+        /// Editor only bool for whether to display the list of sprites instead of expressions.
+        /// </summary>
+        public virtual bool ShowSprites { get => showSprites; set => showSprites = value; }
+#endif
         /// <inheritdoc/>
         public virtual List<ICharacterData> DynamicDatas => datas;
 
         /// <inheritdoc/>
         IEnumerable<object> IDynamicCollection.DynamicDatas => DynamicDatas;
 
+
+        /// <summary>
+        /// Updates the collection of different types of objects that inherit <see cref="ICharacterData"/>.
+        /// </summary>
+        /// <param name="datas">The new collection of different types of objects that inherit <see cref="ICharacterData"/>.</param>
         public virtual void SetCharacterDatas(List<ICharacterData> datas) => this.datas = datas;
 
-        public void SetExpressions(List<Expression> Expressions) => this.Expressions = Expressions;
+        /// <summary>
+        /// Updates the list of different materials to be expressed by the character when using a quad or mesh.
+        /// </summary>
+        /// <param name="Expressions">The new list of materials to be expressed by the character when using a quad or mesh.</param>
+        public virtual void SetExpressions(List<Expression> Expressions) => this.Expressions = Expressions;
 
-        public void SetSprites(List<Unlit> Sprites) => this.Sprites = Sprites;
-
-        public int[] GetExpressionIntValues()
-        {
-
-            int[] values = new int[Expressions.Count + 1];
-            for (int i = 0; i < values.Length; i++)
-            {
-                values[i] = i;
-            }
-            return values;
-        }
-
-        public Texture GetSpriteByName(string name)
-        {
-            foreach(Unlit u in Sprites)
-            {
-                if (u.Name == name)
-                    return u.Sprite.texture;
-            }
-            UnityEngine.Debug.LogWarning("COULDN'T GET SPRITE BY NAME: " + name);
-            return null;
-        }
-
-        public string GetSpriteLabelByTexName(string name)
-        {
-            foreach (Unlit u in Sprites)
-            {
-                if (u.Sprite.texture.name == name)
-                    return u.Name;
-            }
-            UnityEngine.Debug.LogWarning("COULDN'T GET SPRITE LABEL BY TEX NAME: " + name);
-            return null;
-        }
-
-        public Expression GetExpressionMatching(string expressionName)
-        {
-            foreach (Expression expression in Expressions)
-                if (expression.Name == expressionName)
-                    return expression;
-
-            return null;
-        }
+        /// <summary>
+        /// Updates the list of different sprites to be expressed by the character when using sprite renderers.
+        /// </summary>
+        /// <param name="Sprites">The new list of sprites to be expressed by the character when using sprite renderers.</param>
+        public virtual void SetSprites(List<Unlit> Sprites) => this.Sprites = Sprites;
     }
 }

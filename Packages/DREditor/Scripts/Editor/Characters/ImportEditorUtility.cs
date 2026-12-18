@@ -61,7 +61,7 @@ namespace DREditor.Editor.Characters
                     {
                         if (stu.Sprites[i].Name == spri[x].name)
                         {
-                            stu.Sprites[i].SetSprite(spri[x]);
+                            stu.Sprites[i].Sprite = spri[x];
 
                             Debug.Log("Succsessfully Loaded " + spri[x].name);
 
@@ -97,8 +97,9 @@ namespace DREditor.Editor.Characters
                             var expr = stu.Expressions[i];
                             if (expr.Sprite == null)
                             {
-                                expr.SetSprite(stu.MissingMat);
-                                stu.Sprites[i].SetSprite(stu.MissingTex);
+                                expr.Sprite = stu.MissingMat;
+
+                                stu.Sprites[i].Sprite = stu.MissingTex;
                             }
                         }
                     }
@@ -110,8 +111,9 @@ namespace DREditor.Editor.Characters
                         var expr = stu.Expressions[i];
                         if (expr.Sprite == stu.MissingMat)
                         {
-                            expr.SetSprite(null);
-                            stu.Sprites[i].SetSprite(null);
+                            expr.Sprite = null;
+
+                            stu.Sprites[i].Sprite = null;
                         }
                     }
                 }

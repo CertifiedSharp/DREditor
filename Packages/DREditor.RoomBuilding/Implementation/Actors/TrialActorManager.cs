@@ -4,6 +4,7 @@ using DREditor.Characters;
 using DREditor.EventObjects;
 using DREditor.Saving;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DREditor.RoomBuilding.Implementation.Actors
@@ -105,7 +106,7 @@ namespace DREditor.RoomBuilding.Implementation.Actors
                     actorGO.name,
                     actorGO,
                     actors[i].GetIdentified(),
-                    character.GetSpriteLabelByTexName(mesh.material.mainTexture.name),
+                    character.Sprites.FirstOrDefault(unlit => unlit.Sprite.texture.name == mesh.material.mainTexture.name)?.Name,
                     mesh.sharedMaterial
                 );
 
@@ -146,7 +147,7 @@ namespace DREditor.RoomBuilding.Implementation.Actors
 
             Character character = characterDatabase.GetCharacter(data.aReference);
 
-            Texture texture = character.GetSpriteByName(data.matName);
+            Texture texture = character.Sprites.FirstOrDefault(expression => expression.Name == data.matName)?.Sprite.texture;
 
             if (meshes.Length > 0)
                 meshes[0].material.mainTexture = texture;

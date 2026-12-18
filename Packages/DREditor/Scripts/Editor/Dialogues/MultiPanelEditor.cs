@@ -219,7 +219,7 @@ namespace DREditor.Editor.Dialogues
 
                         EditorGUILayout.LabelField(": ", GUILayout.MaxWidth(intFieldWidth));
 
-                        var prependedArray = ContainerUtil.PrependedList(dialogue.Speakers.GetNames().ToArray(), "<No Character>");
+                        var prependedArray = ContainerUtil.PrependedList(dialogue.Speakers.GetNames(), "<No Character>");
 
                         characterNumbers[i] = EditorGUILayout.IntPopup(characterNumbers[i], prependedArray,
                             ContainerUtil.Iota(prependedArray.Length, -1),

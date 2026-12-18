@@ -45,7 +45,7 @@ namespace DREditor.Dialogues
         {
             LoadSpeakers();
 
-            return Speakers.GetNames().ToArray();
+            return Speakers.GetNames();
         }
 
         public int[] GetIntValues(int count)
