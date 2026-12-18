@@ -72,7 +72,6 @@ namespace DREditor.Editor.Characters
             stu.FirstName = HandyFields.StringField("First Name: ", stu.FirstName);
             stu.StudentCard.Color = HandyFields.ColorField("Color: ", stu.StudentCard.Color);
             stu.Nameplate = TextureFieldLabeledHorizontal("Default Nameplate: ", stu.Nameplate);
-            stu.Headshot = TextureFieldLabeledHorizontal("Default Headshot: ", stu.Headshot);
             stu.TrialNameplate = TextureFieldLabeledHorizontal("Trial Nameplate: ", stu.TrialNameplate);
             stu.TrialPortrait = TextureFieldLabeledHorizontal("Trial Portrait: ", stu.TrialPortrait);
             stu.NSDPortrait = TextureFieldLabeledHorizontal("NSD Nameplate: ", stu.NSDPortrait);
