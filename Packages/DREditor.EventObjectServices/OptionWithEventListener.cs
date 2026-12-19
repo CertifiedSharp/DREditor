@@ -28,6 +28,7 @@ namespace DREditor.EventObjectServices
         [SerializeField] protected TMP_Text displayNameText;
 
 
+        /// <inheritdoc/>
         public virtual void Initialize(IOptionEvent option)
         {
             if (displayNameText != null && displayNameText.gameObject.activeSelf)
@@ -52,6 +53,7 @@ namespace DREditor.EventObjectServices
                 newGameSelected.UnregisterListener(this);
         }
 
+        /// <inheritdoc/>
         public virtual void OnEventRaised() => valueWithEvent.SetValue(valueWithEvent.InitialValue);
     }
 }
