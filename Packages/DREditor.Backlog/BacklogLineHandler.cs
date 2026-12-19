@@ -22,8 +22,8 @@ namespace DREditor.Backlogging
         /// <param name="currentLine"></param>
         protected virtual void AddLineToBacklog(Line currentLine)
         {
-            if (currentLine.Speaker != null)
-                ServiceLocator.GetService<BacklogHandlerBase>().AddLine(CreateBacklogLine(currentLine));
+            if (currentLine.Speaker != null && ServiceLocator.HasService(out BacklogHandlerBase handler))
+                handler.AddLine(CreateBacklogLine(currentLine));
         }
 
         /// <summary>
@@ -34,7 +34,7 @@ namespace DREditor.Backlogging
         protected virtual BacklogLines CreateBacklogLine(Line currentLine) =>
             new(
                 currentLine.Speaker,
-                ServiceLocator.GetService<ITextDisplayerHandler>().GetTextBox().text,
+                ServiceLocator.GetService<ITextDisplayerHandler>()?.GetTextBox().text,
                 currentLine.AliasNumber - 1,
 #if FMOD_UNITY
                 currentLine.VoiceSFX,

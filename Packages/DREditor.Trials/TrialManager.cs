@@ -116,7 +116,7 @@ namespace DREditor.Trials
                 inTrialMode.SetValue(true);
 
             if (LoadTrialIndex != null)
-                LoadTrialIndex.Response.AddListener(LoadTrialAtDialogueIndex);
+                LoadTrialIndex.AddListener(LoadTrialAtDialogueIndex);
         }
 
         protected virtual void OnDisable()
@@ -125,16 +125,16 @@ namespace DREditor.Trials
                 inTrialMode.SetValue(false);
 
             if (LoadTrialIndex != null)
-                LoadTrialIndex.Response.RemoveListener(LoadTrialAtDialogueIndex);
+                LoadTrialIndex.RemoveListener(LoadTrialAtDialogueIndex);
 
-            onFinishedLoadingRoomNoDialogue.Response.RemoveListener(InitializeTrial);
+            onFinishedLoadingRoomNoDialogue.RemoveListener(InitializeTrial);
         }
 
         protected virtual void Start()
         {
             if (playOnStart)
                 if (isLoadingToRoom.Value)
-                    onFinishedLoadingRoomNoDialogue.Response.AddListener(InitializeTrial);
+                    onFinishedLoadingRoomNoDialogue.AddListener(InitializeTrial);
                 else
                     InitializeTrial();
         }
@@ -144,7 +144,7 @@ namespace DREditor.Trials
         /// </summary>
         protected virtual void InitializeTrial()
         {
-            onFinishedLoadingRoomNoDialogue.Response.RemoveListener(InitializeTrial);
+            onFinishedLoadingRoomNoDialogue.RemoveListener(InitializeTrial);
 
             if (isLoadingFile.Value)
                 return;

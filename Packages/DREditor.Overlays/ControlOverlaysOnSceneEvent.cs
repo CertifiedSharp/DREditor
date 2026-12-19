@@ -31,7 +31,7 @@ namespace DREditor.Overlays
         {
             base.OnEnable();
 
-            Response.AddListener(OnEventInvoked);
+            AddListener(OnEventInvoked);
         }
 
         /// <summary>
@@ -41,7 +41,7 @@ namespace DREditor.Overlays
         {
             base.OnDisable();
 
-            Response.RemoveListener(OnEventInvoked);
+            RemoveListener(OnEventInvoked);
         }
 
         /// <summary>

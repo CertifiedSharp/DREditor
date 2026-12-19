@@ -61,9 +61,9 @@ namespace DREditor.Progressing.Handling
         /// </summary>
         protected ProgressionManagerBase manager = null;
 
-        protected virtual void OnEnable() => loadProgressionData.Response.AddListener(Load);
+        protected virtual void OnEnable() => loadProgressionData.AddListener(Load);
 
-        protected virtual void OnDisable() => loadProgressionData.Response.RemoveListener(Load);
+        protected virtual void OnDisable() => loadProgressionData.RemoveListener(Load);
 
         /// <summary>
         ///

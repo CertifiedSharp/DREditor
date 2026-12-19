@@ -29,7 +29,7 @@ namespace DREditor.Maps
         {
             base.OnEnable();
 
-            onFinishedRoomTransitions.Response.AddListener(SetFastTravelability);
+            onFinishedRoomTransitions.AddListener(SetFastTravelability);
         }
 
         /// <inheritdoc/>
@@ -37,7 +37,7 @@ namespace DREditor.Maps
         {
             base.OnDisable();
 
-            onFinishedRoomTransitions.Response.RemoveListener(SetFastTravelability);
+            onFinishedRoomTransitions.RemoveListener(SetFastTravelability);
         }
 
         /// <inheritdoc/>

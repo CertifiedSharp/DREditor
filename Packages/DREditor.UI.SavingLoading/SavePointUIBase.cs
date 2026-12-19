@@ -56,9 +56,9 @@ namespace DREditor.UI.SavingLoading
             base.OnEnable();
 
             if (isLoadingFile.Value)
-                Response.AddListener(StartSavePointTransition);
+                AddListener(StartSavePointTransition);
             else if (savePointGroup != null)
-                Response.AddListener(ShowSavePointUI);
+                AddListener(ShowSavePointUI);
 
             if (!roomIsSavePoint && saveLoadMenu != null)
                 saveLoadMenu.AddOnSaveListener(MoveToSavePointOnBack);
@@ -69,9 +69,9 @@ namespace DREditor.UI.SavingLoading
         {
             base.OnDisable();
 
-            Response.RemoveListener(ShowSavePointUI);
+            RemoveListener(ShowSavePointUI);
 
-            Response.RemoveListener(StartSavePointTransition);
+            RemoveListener(StartSavePointTransition);
 
             if (!roomIsSavePoint && saveLoadMenu != null)
                 saveLoadMenu.RemoveOnSaveListener(MoveToSavePointOnBack);

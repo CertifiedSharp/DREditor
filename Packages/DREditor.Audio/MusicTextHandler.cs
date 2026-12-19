@@ -60,9 +60,9 @@ namespace DREditor.Audio
         {
             setMusicText.AddListener(SetText);
 
-            ClearMusicText.Response.AddListener(ClearText);
+            ClearMusicText.AddListener(ClearText);
 
-            ResetMusicText.Response.AddListener(ResetText);
+            ResetMusicText.AddListener(ResetText);
         }
 
         /// <summary>
@@ -72,9 +72,9 @@ namespace DREditor.Audio
         {
             setMusicText.RemoveListener(SetText);
 
-            ClearMusicText.Response.RemoveListener(ClearText);
+            ClearMusicText.RemoveListener(ClearText);
 
-            ResetMusicText.Response.RemoveListener(ResetText);
+            ResetMusicText.RemoveListener(ResetText);
         }
 
         /// <summary>

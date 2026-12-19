@@ -72,12 +72,12 @@ namespace DREditor.Progressing.Handling
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnEnable() => onGeneratePastData.Response.AddListener(GeneratePast);
+        protected virtual void OnEnable() => onGeneratePastData.AddListener(GeneratePast);
 
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnDisable() => onGeneratePastData.Response.RemoveListener(GeneratePast);
+        protected virtual void OnDisable() => onGeneratePastData.RemoveListener(GeneratePast);
 
         /// <summary>
         ///

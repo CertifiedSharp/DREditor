@@ -81,9 +81,9 @@ namespace DREditor.SubAreas
         /// </summary>
         protected virtual void OnEnable()
         {
-            onFinishedRoomTransitions.Response.AddListener(CheckLoad);
+            onFinishedRoomTransitions.AddListener(CheckLoad);
 
-            onLoadingThreeDRoom.Response.AddListener(SetControlsFromLoadedData);
+            onLoadingThreeDRoom.AddListener(SetControlsFromLoadedData);
         }
 
         /// <summary>
@@ -91,9 +91,9 @@ namespace DREditor.SubAreas
         /// </summary>
         protected virtual void OnDisable()
         {
-            onFinishedRoomTransitions.Response.RemoveListener(CheckLoad);
+            onFinishedRoomTransitions.RemoveListener(CheckLoad);
 
-            onLoadingThreeDRoom.Response.RemoveListener(SetControlsFromLoadedData);
+            onLoadingThreeDRoom.RemoveListener(SetControlsFromLoadedData);
         }
 
         /// <summary>

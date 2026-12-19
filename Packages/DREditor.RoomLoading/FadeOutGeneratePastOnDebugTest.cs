@@ -60,14 +60,14 @@ namespace DREditor.RoomLoading
         ///
         /// </summary>
         public virtual void DebugFadeOutGeneratePast(object o = null) 
-            => onFinishedLoadingRoom.Response.AddListener(FadeOutGeneratePast);
+            => onFinishedLoadingRoom.AddListener(FadeOutGeneratePast);
 
         /// <summary>
         ///
         /// </summary>
         protected virtual void FadeOutGeneratePast()
         {
-            onFinishedLoadingRoom.Response.RemoveListener(FadeOutGeneratePast);
+            onFinishedLoadingRoom.RemoveListener(FadeOutGeneratePast);
 
             UnityEngine.Debug.Log("REPORT: Fading Out of black then Generating Past.");
 

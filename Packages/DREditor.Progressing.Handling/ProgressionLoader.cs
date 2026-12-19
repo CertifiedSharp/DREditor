@@ -65,9 +65,9 @@ namespace DREditor.Progressing.Handling
         public virtual void Load(Dictionary<string, object> saveDatas) => this.saveDatas = saveDatas;
 
         /// <inheritdoc/>
-        protected override void OnResponseInvoked()
+        protected override void InvokeResponse()
         {
-            base.OnResponseInvoked();
+            base.InvokeResponse();
 
             LoadOnSceneEvent();
         }

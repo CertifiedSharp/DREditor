@@ -73,7 +73,7 @@ namespace DREditor.ChapterSelection
 
             chapSelectButton.onClick.AddListener(EvaluateAvailableChapterSelection);
 
-            Response?.AddListener(StartChapterSelectGame);
+            AddListener(StartChapterSelectGame);
         }
 
         /// <summary>
@@ -87,7 +87,7 @@ namespace DREditor.ChapterSelection
 
             chapSelectButton.onClick.RemoveListener(EvaluateAvailableChapterSelection);
 
-            Response?.RemoveListener(StartChapterSelectGame);
+            RemoveListener(StartChapterSelectGame);
         }
 
         /// <summary>

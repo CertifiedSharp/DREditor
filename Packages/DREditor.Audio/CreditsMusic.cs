@@ -27,12 +27,12 @@ namespace DREditor.Audio
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnEnable() => onLeavingCredits.Response.AddListener(FadeMusicOnLeaving);
+        protected virtual void OnEnable() => onLeavingCredits.AddListener(FadeMusicOnLeaving);
 
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnDisable() => onLeavingCredits.Response.RemoveListener(FadeMusicOnLeaving);
+        protected virtual void OnDisable() => onLeavingCredits.RemoveListener(FadeMusicOnLeaving);
 
         /// <summary>
         ///

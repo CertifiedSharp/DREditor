@@ -117,7 +117,7 @@ namespace DREditor.FreeTimeSurfacing
         protected virtual void SubscribeStartUp()
         {
             if (endOfRoomLoad)
-                onFinishedLoadingRoomNoDialogue.Response.AddListener(StartUp);
+                onFinishedLoadingRoomNoDialogue.AddListener(StartUp);
             else if (ServiceLocator.HasService(out IDialogueManager manager) &&
                 manager.GetFinisher() is IInstantDialogueFinisherSubscriber subscriber)
                 subscriber.SubscribeToOnFinishOfInstantDialogue(StartUp);
@@ -170,7 +170,7 @@ namespace DREditor.FreeTimeSurfacing
         protected virtual void UnsubscribeStartUp()
         {
             if (endOfRoomLoad)
-                onFinishedLoadingRoomNoDialogue.Response.RemoveListener(StartUp);
+                onFinishedLoadingRoomNoDialogue.RemoveListener(StartUp);
             else if (ServiceLocator.HasService<IDialogueManager>(out var manager) &&
                 manager.GetFinisher() is IInstantDialogueFinisherSubscriber subscriber)
                 subscriber.UnsubscribeToOnFinishOfInstantDialogue(StartUp);

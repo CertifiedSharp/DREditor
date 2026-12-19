@@ -33,7 +33,7 @@ namespace DREditor.UI.UIControls
         {
             base.OnEnable();
 
-            Response.AddListener(OnSetControlsByMode);
+            AddListener(OnSetControlsByMode);
         }
 
         /// <inheritdoc/>
@@ -41,7 +41,7 @@ namespace DREditor.UI.UIControls
         {
             base.OnDisable();
 
-            Response.RemoveListener(OnSetControlsByMode);
+            RemoveListener(OnSetControlsByMode);
         }
 
         /// <summary>

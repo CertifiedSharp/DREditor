@@ -1,4 +1,5 @@
 //Author: Happy30
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor.
 using DREditor.Processables;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,9 @@ namespace DREditor.EventObjects
     [CreateAssetMenu(menuName = "DREditor/Events/Scene Event", fileName = "New Scene Event")]
     public class SceneEvent : ScriptableObject
     {
+        /// <summary>
+        /// 
+        /// </summary>
         [Tooltip("")]
         [SerializeField] protected bool debug = false;
 
@@ -60,7 +64,10 @@ namespace DREditor.EventObjects
             return ordered;
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ordered"></param>
         protected virtual void RaiseAllListenersIn(List<ISceneEventListener> ordered)
         {
             for (var i = 0; i < ordered.Count; i++)
@@ -68,6 +75,10 @@ namespace DREditor.EventObjects
         }
 
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="listener"></param>
         public virtual void RegisterListener(ISceneEventListener listener)
         {
             ReportRegistry(listener, true);
@@ -75,6 +86,10 @@ namespace DREditor.EventObjects
             _listeners.Add(listener);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="listener"></param>
         public virtual void UnregisterListener(ISceneEventListener listener)
         {
             ReportRegistry(listener, false);
@@ -82,7 +97,11 @@ namespace DREditor.EventObjects
             _listeners.Remove(listener);
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="listener"></param>
+        /// <param name="registering"></param>
         protected virtual void ReportRegistry(ISceneEventListener listener, bool registering)
         {
             string registrationState = registering ? "Registers" : "Unregisters";

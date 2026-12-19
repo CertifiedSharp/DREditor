@@ -3,7 +3,7 @@
 namespace DREditor.EventObjects
 {
     /// <summary>
-    ///
+    /// 
     /// </summary>
     public class BoolWithEventListener : BoolWithEventListenerBase<BoolWithEvent>
     {

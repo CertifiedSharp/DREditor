@@ -92,11 +92,11 @@ namespace DREditor.Progressing.Handling
         /// </summary>
         protected virtual void SubscribeToEvents()
         {
-            moveToNextNaturalObjective.Response.AddListener(MoveToNextNaturalObjective);
+            moveToNextNaturalObjective.AddListener(MoveToNextNaturalObjective);
 
-            newGameSelected.Response.AddListener(ResetProgression);
+            newGameSelected.AddListener(ResetProgression);
 
-            startedNewGame.Response.AddListener(ResetProgression);
+            startedNewGame.AddListener(ResetProgression);
 
             moveToObjective.AddListener(MoveToObjective);
 
@@ -108,11 +108,11 @@ namespace DREditor.Progressing.Handling
         /// </summary>
         protected virtual void UnsubscribeToEvents()
         {
-            moveToNextNaturalObjective.Response.RemoveListener(MoveToNextNaturalObjective);
+            moveToNextNaturalObjective.RemoveListener(MoveToNextNaturalObjective);
 
-            newGameSelected.Response.RemoveListener(ResetProgression);
+            newGameSelected.RemoveListener(ResetProgression);
 
-            startedNewGame.Response.RemoveListener(ResetProgression);
+            startedNewGame.RemoveListener(ResetProgression);
 
             moveToObjective.RemoveListener(MoveToObjective);
 

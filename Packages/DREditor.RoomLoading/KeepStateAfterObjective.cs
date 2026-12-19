@@ -29,7 +29,7 @@ namespace DREditor.RoomLoading
         {
             base.OnEnable();
 
-            Response.AddListener(ApplyReleventState);
+            AddListener(ApplyReleventState);
         }
 
         /// <summary>
@@ -39,7 +39,7 @@ namespace DREditor.RoomLoading
         {
             base.OnDisable();
 
-            Response.RemoveListener(ApplyReleventState);
+            RemoveListener(ApplyReleventState);
         }
 
         /// <summary>

@@ -28,6 +28,15 @@ namespace DREditor.EventObjects
         protected Collider selectableCollider = null;
 
 
+        /// <inheritdoc/>
+        public virtual string DisplayName
+        {
+            get => displayName;
+
+            set => displayName = value;
+        }
+
+
         /// <summary>
         ///
         /// </summary>
@@ -64,16 +73,10 @@ namespace DREditor.EventObjects
                 selectableCollider.enabled = enable;
         }
 
-
+        /// <inheritdoc/>
         public abstract void SelectObject();
 
-        /// <inheritdoc/>
-        public virtual string DisplayName
-        {
-            get => displayName;
-
-            set => displayName = value;
-        }
+        
 
         /// <summary>
         /// 

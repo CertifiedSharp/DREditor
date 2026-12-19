@@ -17,7 +17,7 @@ namespace DREditor.Maps
         {
             base.OnEnable();
 
-            Response.AddListener(ClearManagerInstanceData);
+            AddListener(ClearManagerInstanceData);
         }
 
         /// <inheritdoc/>
@@ -25,7 +25,7 @@ namespace DREditor.Maps
         {
             base.OnDisable();
 
-            Response.RemoveListener(ClearManagerInstanceData);
+            RemoveListener(ClearManagerInstanceData);
         }
 
         /// <summary>

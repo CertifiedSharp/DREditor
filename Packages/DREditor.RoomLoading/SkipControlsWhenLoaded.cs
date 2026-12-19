@@ -44,7 +44,7 @@ namespace DREditor.RoomLoading
             {
                 skipActivateControls.SetValue(true);
 
-                onFinishedLoadingRoom.Response.AddListener(OnFinishedLoadingRoom);
+                onFinishedLoadingRoom.AddListener(OnFinishedLoadingRoom);
             }
         }
 
@@ -53,7 +53,7 @@ namespace DREditor.RoomLoading
         /// </summary>
         protected virtual void OnFinishedLoadingRoom()
         {
-            onFinishedLoadingRoom.Response.RemoveListener(OnFinishedLoadingRoom);
+            onFinishedLoadingRoom.RemoveListener(OnFinishedLoadingRoom);
 
             skipActivateControls.SetValue(false);
         }

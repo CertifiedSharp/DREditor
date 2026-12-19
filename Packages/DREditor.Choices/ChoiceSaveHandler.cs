@@ -42,12 +42,12 @@ namespace DREditor.Choices
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnEnable() => OnPlayerDidntGivePresentChoice.Response.AddListener(OnPlayerNoGivePresent);
+        protected virtual void OnEnable() => OnPlayerDidntGivePresentChoice.AddListener(OnPlayerNoGivePresent);
 
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnDisable() => OnPlayerDidntGivePresentChoice.Response.RemoveListener(OnPlayerNoGivePresent);
+        protected virtual void OnDisable() => OnPlayerDidntGivePresentChoice.RemoveListener(OnPlayerNoGivePresent);
 
         /// <summary>
         ///

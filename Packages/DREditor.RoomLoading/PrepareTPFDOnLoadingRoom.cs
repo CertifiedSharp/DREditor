@@ -41,12 +41,12 @@ namespace DREditor.RoomLoading
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnEnable() => onLoadingRoom.Response.AddListener(EvaluateTPFDPreparation);
+        protected virtual void OnEnable() => onLoadingRoom.AddListener(EvaluateTPFDPreparation);
 
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnDisable() => onLoadingRoom.Response.RemoveListener(EvaluateTPFDPreparation);
+        protected virtual void OnDisable() => onLoadingRoom.RemoveListener(EvaluateTPFDPreparation);
 
         /// <summary>
         ///

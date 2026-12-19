@@ -14,20 +14,29 @@ namespace DREditor.EventObjects
     public class ActiveBySceneEvent : ScriptableObject, IInitializable, IResolvable
     {
         /// <summary>
-        ///
+        /// 
         /// </summary>
-        public bool IsActive => active;
-
-        [Header("")]
+        [Header(nameof(ScriptableObject) + ", " + nameof(IInitializable) + ", " + nameof(IResolvable) +
+            "\n\n")]
+        [Space]
         [Tooltip("")]
         [SerializeField] protected bool active = true;
 
+        /// <summary>
+        /// 
+        /// </summary>
         [Tooltip("")]
         [SerializeField] protected List<SceneEvent> enableEvents = new();
 
+        /// <summary>
+        /// 
+        /// </summary>
         [Tooltip("")]
         [SerializeField] protected List<SceneEvent> disableEvents = new();
 
+        /// <summary>
+        /// 
+        /// </summary>
         [Tooltip("")]
         [SerializeField] protected BoolWithEvent sceneEventTrigger = null;
 
@@ -51,6 +60,12 @@ namespace DREditor.EventObjects
         ///
         /// </summary>
         protected bool initialized = false;
+
+
+        /// <summary>
+        ///
+        /// </summary>
+        public virtual bool IsActive => active;
 
 
         /// <summary>

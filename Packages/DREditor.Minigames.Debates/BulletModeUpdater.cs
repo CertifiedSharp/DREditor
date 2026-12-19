@@ -38,9 +38,9 @@ namespace DREditor.Minigames.Debates
 
 
         /// <inheritdoc/>
-        protected override void OnResponseInvoked()
+        protected override void InvokeResponse()
         {
-            base.OnResponseInvoked();
+            base.InvokeResponse();
 
             StartCoroutine(BulletMode());
         }

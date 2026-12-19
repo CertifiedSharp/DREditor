@@ -28,9 +28,9 @@ namespace DREditor.FreeTimeSurfacing
 
 
         /// <inheritdoc/>
-        protected override void OnResponseInvoked()
+        protected override void InvokeResponse()
         {
-            base.OnResponseInvoked();
+            base.InvokeResponse();
 
             OnPurchased();
         }

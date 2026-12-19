@@ -93,7 +93,7 @@ namespace DREditor.DialogueEventHandling
         {
             base.OnEnable();
 
-            Response.AddListener(ResetControllers);
+            AddListener(ResetControllers);
 
             DialogueEventSystem.StartListening("DisablePlayer", DisablePlayer);
 
@@ -111,7 +111,7 @@ namespace DREditor.DialogueEventHandling
         {
             base.OnDisable();
 
-            Response.RemoveListener(ResetControllers);
+            RemoveListener(ResetControllers);
 
             DialogueEventSystem.StopListening("DisablePlayer", DisablePlayer);
 

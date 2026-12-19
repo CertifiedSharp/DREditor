@@ -33,12 +33,12 @@ namespace DREditor.TwoPointFiveD
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnEnable() => prepareTPFD.Response.AddListener(PrepareForTPFD);
+        protected virtual void OnEnable() => prepareTPFD.AddListener(PrepareForTPFD);
 
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnDisable() => prepareTPFD.Response.RemoveListener(PrepareForTPFD);
+        protected virtual void OnDisable() => prepareTPFD.RemoveListener(PrepareForTPFD);
 
         /// <summary>
         ///

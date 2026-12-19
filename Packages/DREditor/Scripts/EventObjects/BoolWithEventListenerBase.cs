@@ -5,23 +5,32 @@ using UnityEngine.Events;
 namespace DREditor.EventObjects
 {
     /// <summary>
-    ///
+    /// Listens to a 
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public abstract class BoolWithEventListenerBase<T> : MonoBehaviour
     {
+        /// <summary>
+        /// 
+        /// </summary>
         [Header("")]
-
+        [Space]
         [Tooltip("")]
         [SerializeField] protected T boolWithEvent;
 
 
-        [Header("")]
-
-        [Header("")]
+        /// <summary>
+        /// Unity Event invoked when the event has been updated to true.
+        /// </summary>
+        [Header("Events")]
+        [Space]
+        [Header("Unity Event invoked when the event has been updated to true.")]
         [SerializeField] protected UnityEvent onTrueEvent = null;
 
-        [Header("")]
+        /// <summary>
+        /// Unity Event invoked when the event has been updated to false.
+        /// </summary>
+        [Header("Unity Event invoked when the event has been updated to false.")]
         [SerializeField] protected UnityEvent onFalseEvent = null;
 
 

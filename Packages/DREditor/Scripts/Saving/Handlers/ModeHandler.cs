@@ -41,7 +41,7 @@ namespace DREditor.Saving.Handlers
         {
             base.OnEnable();
 
-            Response.AddListener(StartNewGameFile);
+            AddListener(StartNewGameFile);
 
             foreach (BoolWithEvent mode in modes)
                 mode.AddListener((modeValue) => EvaluateMode(mode, modeValue));
@@ -53,7 +53,7 @@ namespace DREditor.Saving.Handlers
         {
             base.OnDisable();
 
-            Response.RemoveListener(StartNewGameFile);
+            RemoveListener(StartNewGameFile);
 
             foreach (BoolWithEvent mode in modes)
                 mode.RemoveListener((modeValue) => EvaluateMode(mode, modeValue));

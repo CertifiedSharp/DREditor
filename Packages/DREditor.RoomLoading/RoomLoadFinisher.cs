@@ -46,12 +46,12 @@ namespace DREditor.RoomLoading
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnEnable() => onFinishedLoadingRoom.Response.AddListener(Finish);
+        protected virtual void OnEnable() => onFinishedLoadingRoom.AddListener(Finish);
 
         /// <summary>
         ///
         /// </summary>
-        protected virtual void OnDisable() => onFinishedLoadingRoom.Response.RemoveListener(Finish);
+        protected virtual void OnDisable() => onFinishedLoadingRoom.RemoveListener(Finish);
 
 
         /// <summary>

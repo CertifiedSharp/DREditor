@@ -123,7 +123,7 @@ namespace DREditor.SubAreas
             if (deactivator != null)
                 deactivator.OnHandlerFinished += DestroyCameraArrows;
             
-            onFinishedRoomTransitions.Response.AddListener(CheckLoad);
+            onFinishedRoomTransitions.AddListener(CheckLoad);
 
             cachedLoadingSave = isLoadingFile.Value;
 
@@ -138,7 +138,7 @@ namespace DREditor.SubAreas
             if (deactivator != null)
                 deactivator.OnHandlerFinished -= DestroyCameraArrows;
 
-            onFinishedRoomTransitions.Response.RemoveListener(CheckLoad);
+            onFinishedRoomTransitions.RemoveListener(CheckLoad);
 
             if (Data != null && Data.isWaiting)
                 UnsubscribeEndDialogueEvent(ActivateSubAreaOnDialogueEnd);

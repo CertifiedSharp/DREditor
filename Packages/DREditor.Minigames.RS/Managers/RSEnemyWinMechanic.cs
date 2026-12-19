@@ -80,16 +80,16 @@ namespace DREditor.Minigames.RS.Managers
 
         protected virtual void OnEnable()
         {
-            advanceListener.Response.AddListener(OnAdvance);
+            advanceListener.AddListener(OnAdvance);
 
-            retreatListener.Response.AddListener(OnRetreat);
+            retreatListener.AddListener(OnRetreat);
         }
 
         protected virtual void OnDisable()
         {
-            advanceListener.Response.RemoveListener(OnAdvance);
+            advanceListener.RemoveListener(OnAdvance);
 
-            retreatListener.Response.RemoveListener(OnRetreat);
+            retreatListener.RemoveListener(OnRetreat);
         }
 
         protected virtual void Start()

@@ -84,7 +84,7 @@ namespace DREditor.Trials
             if (inDialogue.Value)
                 inDialogue.AddListener(OnDialogueStateChanged);
 
-            Response?.AddListener(OnResumeFinished);
+            AddListener(OnResumeFinished);
 
             controlsMenuForceDisable.SetValue(true);
 
@@ -112,7 +112,7 @@ namespace DREditor.Trials
             {
                 skipActivateControls.SetValue(true);
 
-                onFinishedLoadingRoom.Response.AddListener(UnsubscribeSkipControls);
+                onFinishedLoadingRoom.AddListener(UnsubscribeSkipControls);
             }
         }
 
@@ -121,7 +121,7 @@ namespace DREditor.Trials
         /// </summary>
         protected virtual void UnsubscribeSkipControls()
         {
-            onFinishedLoadingRoom.Response.RemoveListener(UnsubscribeSkipControls);
+            onFinishedLoadingRoom.RemoveListener(UnsubscribeSkipControls);
 
             skipActivateControls.SetValue(false);
         }
@@ -134,7 +134,7 @@ namespace DREditor.Trials
 
             inDialogue.RemoveListener(OnDialogueStateChanged);
 
-            Response?.RemoveListener(OnResumeFinished);
+            RemoveListener(OnResumeFinished);
 
             controlsMenuForceDisable.SetValue(false);
 

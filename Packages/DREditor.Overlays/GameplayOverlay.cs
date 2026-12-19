@@ -61,7 +61,7 @@ namespace DREditor.Overlays
         /// </summary>
         protected virtual void OnEnable()
         {
-            checkOverlay.Response.AddListener(ClearOverlayOnActive);
+            checkOverlay.AddListener(ClearOverlayOnActive);
 
             foreach (var preparer in dialoguePrepareEvents)
                 if (preparer != null)
@@ -75,7 +75,7 @@ namespace DREditor.Overlays
         /// </summary>
         protected virtual void OnDisable()
         {
-            checkOverlay.Response.RemoveListener(ClearOverlayOnActive);
+            checkOverlay.RemoveListener(ClearOverlayOnActive);
 
             foreach (var preparer in dialoguePrepareEvents)
                 if (preparer != null)

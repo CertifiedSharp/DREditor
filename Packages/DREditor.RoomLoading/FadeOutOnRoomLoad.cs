@@ -59,14 +59,14 @@ namespace DREditor.RoomLoading
         /// </summary>
         /// <param name="o"></param>
         protected virtual void SubscribeFadeToOnLoad(object o = null) 
-            => onFinishedRoomTransitions.Response.AddListener(FadeOnLoad);
+            => onFinishedRoomTransitions.AddListener(FadeOnLoad);
 
         /// <summary>
         ///
         /// </summary>
         protected virtual void FadeOnLoad()
         {
-            onFinishedRoomTransitions.Response.RemoveListener(FadeOnLoad);
+            onFinishedRoomTransitions.RemoveListener(FadeOnLoad);
 
             if (ServiceLocator.GetService<GlobalFade>().IsDark)
                 ServiceLocator.GetService<GlobalFade>().FadeOut(fadeOutDuration);

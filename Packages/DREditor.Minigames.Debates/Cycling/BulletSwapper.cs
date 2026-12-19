@@ -82,12 +82,12 @@ namespace DREditor.Minigames.Debates.Cycling
         [SerializeField] protected bool setBoolsOnControlActivate = false;
 
 
-        [Header("")]
-        [Divider]
 #if FMOD_UNITY
         /// <summary>
         ///
         /// </summary>
+        [Header("")]
+        [Divider]
         [Tooltip("")]
         [EventRef]
         [SerializeField] protected string bulletSelectInSFX;
@@ -102,6 +102,8 @@ namespace DREditor.Minigames.Debates.Cycling
         /// <summary>
         ///
         /// </summary>
+        [Header("")]
+        [Divider]
         [Tooltip("")]
         [SerializeField] protected AudioClip bulletSelectInSFX;
 

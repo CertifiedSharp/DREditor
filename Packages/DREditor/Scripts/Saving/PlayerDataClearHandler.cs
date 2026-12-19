@@ -18,7 +18,7 @@ namespace DREditor.Saving
         {
             base.OnEnable();
 
-            Response.AddListener(Clear);
+            AddListener(Clear);
         }
 
         /// <summary>
@@ -28,7 +28,7 @@ namespace DREditor.Saving
         {
             base.OnDisable();
 
-            Response.RemoveListener(Clear);
+            RemoveListener(Clear);
         }
 
         /// <summary>

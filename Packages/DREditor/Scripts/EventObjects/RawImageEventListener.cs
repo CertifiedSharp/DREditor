@@ -5,16 +5,22 @@ using UnityEngine.UI;
 namespace DREditor.EventObjects
 {
     /// <summary>
-    ///
+    /// When a global value event containing a texture is invoked, updates a raw image with that texture.
     /// </summary>
     public class RawImageEventListener : TextureWithEventListener
     {
-        [Header("")]
+        /// <summary>
+        /// Whether to immediately set the texture on awake.
+        /// </summary>
+        [Header("When a global value event containing a texture is invoked, updates a raw image with that texture.")]
         [Space]
-        [Tooltip("")]
+        [Tooltip("Whether to immediately set the texture on awake.")]
         [SerializeField] protected bool setOnAwake = true;
 
-        [Tooltip("")]
+        /// <summary>
+        /// The raw image to have it's texture updated.
+        /// </summary>
+        [Tooltip("The raw image to have it's texture updated.")]
         [SerializeField] protected RawImage rawImage = null;
 
 
@@ -24,7 +30,7 @@ namespace DREditor.EventObjects
                 OnEventChanged(textureWithEvent.Value);
         }
 
-
+        /// <inheritdoc/>
         protected override void OnEventChanged(Texture2D changedValue)
         {
             base.OnEventChanged(changedValue);

@@ -25,9 +25,9 @@ namespace DREditor.DialogueEventHandling.CameraEvents
 
 
         /// <inheritdoc/>
-        protected override void OnResponseInvoked()
+        protected override void InvokeResponse()
         {
-            base.OnResponseInvoked();
+            base.InvokeResponse();
 
             UpdateCameras();
         }

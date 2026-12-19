@@ -28,13 +28,13 @@ namespace DREditor.Triggers
         /// </summary>
         /// <param name="action"></param>
         public virtual void SubscribeToRoomTransitionsFinished(UnityAction action)
-            => onFinishedRoomTransitionsListener.Response.AddListener(action);
+            => onFinishedRoomTransitionsListener.AddListener(action);
 
         /// <summary>
         ///
         /// </summary>
         /// <param name="action"></param>
         public virtual void UnsubscribeToRoomTransitionsFinished(UnityAction action)
-            => onFinishedRoomTransitionsListener.Response.RemoveListener(action);
+            => onFinishedRoomTransitionsListener.RemoveListener(action);
     }
 }

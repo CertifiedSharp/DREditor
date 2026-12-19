@@ -85,7 +85,7 @@ namespace DREditor.RoomLoading
             {
                 onFadeOutComplete.RegisterListener(this);
 
-                onFinishedRoomTransitions.Response.AddListener(FadeOutOnTransitionsFinished);
+                onFinishedRoomTransitions.AddListener(FadeOutOnTransitionsFinished);
 
                 subscribed = true;
             }
@@ -100,7 +100,7 @@ namespace DREditor.RoomLoading
             {
                 onFadeOutComplete.UnregisterListener(this);
 
-                onFinishedRoomTransitions.Response.RemoveListener(FadeOutOnTransitionsFinished);
+                onFinishedRoomTransitions.RemoveListener(FadeOutOnTransitionsFinished);
 
                 StopAllCoroutines();
 

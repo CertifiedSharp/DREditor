@@ -65,11 +65,11 @@ namespace DREditor.Cameras
         protected bool onCooldown;
 
 
-        protected override void OnResponseInvoked()
+        protected override void InvokeResponse()
         {
             Step();
 
-            base.OnResponseInvoked();
+            base.InvokeResponse();
         }
 
         /// <summary>

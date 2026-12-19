@@ -193,13 +193,51 @@ namespace DREditor.EventObjects
         
     }
 
-    [Serializable] public class BoolEvent : UnityEvent<bool>{}
-    [Serializable] public class IntEvent : UnityEvent<int>{}
-    [Serializable] public class FloatEvent : UnityEvent<float>{}
-    [Serializable] public class SpriteEvent : UnityEvent<Sprite>{}
-    [Serializable] public class TextureEvent : UnityEvent<Texture2D>{}
-    [Serializable] public class StringEvent : UnityEvent<string>{}
-    [Serializable] public class GameObjectEvent : UnityEvent<GameObject>{}
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class BoolEvent : UnityEvent<bool>{}
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class IntEvent : UnityEvent<int>{}
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class FloatEvent : UnityEvent<float>{}
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class SpriteEvent : UnityEvent<Sprite>{}
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class TextureEvent : UnityEvent<Texture2D>{}
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class StringEvent : UnityEvent<string>{}
+
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class GameObjectEvent : UnityEvent<GameObject>{}
     
-    [Serializable] public class TransformEvent : UnityEvent<PosRot>{}
+    /// <summary>
+    /// 
+    /// </summary>
+    [Serializable] 
+    public class TransformEvent : UnityEvent<PosRot>{}
 }

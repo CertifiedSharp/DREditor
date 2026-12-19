@@ -117,7 +117,7 @@ namespace DREditor.RoomLoading
         ///
         /// </summary>
         protected virtual void SubscribeToSceneEvent()
-            => onFinishedLoadingRoomNoDialogue.Response.AddListener(StartGameSceneDialogue);
+            => onFinishedLoadingRoomNoDialogue.AddListener(StartGameSceneDialogue);
 
         /// <summary>
         ///
@@ -165,7 +165,7 @@ namespace DREditor.RoomLoading
         ///
         /// </summary>
         protected virtual void UnsubscribeToSceneEvent() 
-            => onFinishedLoadingRoomNoDialogue.Response.RemoveListener(StartGameSceneDialogue);
+            => onFinishedLoadingRoomNoDialogue.RemoveListener(StartGameSceneDialogue);
 
         
         /// <inheritdoc/>

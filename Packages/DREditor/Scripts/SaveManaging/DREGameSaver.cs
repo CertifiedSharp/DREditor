@@ -63,7 +63,7 @@ namespace DREditor.SaveManaging
         /// </summary>
         protected virtual void OnEnable()
         {
-            onLoadingRoom.Response.AddListener(LoadSaveData);
+            onLoadingRoom.AddListener(LoadSaveData);
 
             DialogueEventSystem.StartListening(applyDataEventString, ApplyCurrentData);
 
@@ -84,7 +84,7 @@ namespace DREditor.SaveManaging
         /// </summary>
         protected virtual void OnDisable()
         {
-            onLoadingRoom.Response.RemoveListener(LoadSaveData);
+            onLoadingRoom.RemoveListener(LoadSaveData);
 
             DialogueEventSystem.StopListening(applyDataEventString, ApplyCurrentData);
 

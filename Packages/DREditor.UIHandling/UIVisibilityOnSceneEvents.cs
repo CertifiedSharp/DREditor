@@ -32,10 +32,10 @@ namespace DREditor.UIHandling
         protected virtual void OnEnable()
         {
             foreach (SceneEventListener listener in showListeners)
-                listener.Response.AddListener(visibleUI.Show);
+                listener.AddListener(visibleUI.Show);
 
             foreach (SceneEventListener listener in hideListeners)
-                listener.Response.AddListener(visibleUI.Hide);
+                listener.AddListener(visibleUI.Hide);
         }
 
         /// <summary>
@@ -44,10 +44,10 @@ namespace DREditor.UIHandling
         protected virtual void OnDisable()
         {
             foreach (SceneEventListener listener in showListeners)
-                listener.Response.RemoveListener(visibleUI.Show);
+                listener.RemoveListener(visibleUI.Show);
 
             foreach (SceneEventListener listener in hideListeners)
-                listener.Response.RemoveListener(visibleUI.Hide);
+                listener.RemoveListener(visibleUI.Hide);
         }
     }
 }
