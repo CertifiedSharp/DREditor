@@ -19,7 +19,8 @@ namespace DREditor.UI.RegulationRules
         [Header("")]
         [Space]
         [Tooltip("")]
-        [SerializeField] protected ActiveBySceneEvent stateData;
+        [FormerlySerializedAs("stateData")]
+        [SerializeField] protected ActiveBySceneEvent state;
 
         /// <summary>
         ///
@@ -44,25 +45,25 @@ namespace DREditor.UI.RegulationRules
         /// <inheritdoc/>
         public virtual void Initialize()
         {
-            if (stateData != null)
-                stateData.Initialize();
+            if (state != null)
+                state.Initialize();
         }
 
         /// <inheritdoc/>
         public virtual void Resolve()
         {
-            if (stateData != null)
-                stateData.Resolve();
+            if (state != null)
+                state.Resolve();
         }
 
         /// <inheritdoc/>
-        public virtual bool IsActiveRegulation() => stateData == null || stateData.IsActive;
+        public virtual bool IsActiveRegulation() => state == null || state.Value;
 
         /// <inheritdoc/>
         public virtual void SetRegulationState(bool active)
         {
-            if (stateData != null)
-                stateData.Load(active);
+            if (state != null)
+                state.Load(active);
         }
         
 

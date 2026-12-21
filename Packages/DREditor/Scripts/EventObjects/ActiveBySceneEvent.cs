@@ -7,74 +7,53 @@ using UnityEngine;
 namespace DREditor.EventObjects
 {
     /// <summary>
-    /// Scriptable Object that represents something that can be active, that's controlled by different scene events that invoke.
+    /// BoolWithEvent that's active state is controlled by different scene events invocation.
     /// </summary>
     /// <remarks>
-    /// While unused, definitely has it's use.
+    /// While unused in PJEG, definitely has it's use, <br/>
+    /// an example being having different regulations active or change over the course of a game.
     /// </remarks>
     [Serializable]
     [CreateAssetMenu(menuName = "DREditor/Events/Active By Scene Event", fileName = "ActiveBySceneEvents")]
-    public class ActiveBySceneEvent : ScriptableObject, IInitializable, IResolvable
+    public class ActiveBySceneEvent : BoolWithEvent, IInitializable, IResolvable
     {
         /// <summary>
-        /// 
+        /// Scene Events that when invokes should set this event's state active.
         /// </summary>
-        [Header(nameof(ScriptableObject) + ", " + nameof(IInitializable) + ", " + nameof(IResolvable) +
-            "\n\n")]
+        [Header(nameof(BoolWithEvent) + ", " + nameof(IInitializable) + ", " + nameof(IResolvable) +
+            "\n\nBoolWithEvent that's active state is controlled by different scene events invocation.")]
         [Space]
-        [Tooltip("")]
-        [SerializeField] protected bool active = true;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        [Tooltip("")]
+        [Tooltip("Scene Events that when invokes should set this event's state active.")]
         [SerializeField] protected List<SceneEvent> enableEvents = new();
 
         /// <summary>
-        /// 
+        /// Scene Events that when invokes should set this event's state inactive.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Scene Events that when invokes should set this event's state inactive.")]
         [SerializeField] protected List<SceneEvent> disableEvents = new();
 
         /// <summary>
-        /// 
+        /// Global event that when true unlocks dialogue to signal that a scene event is finished.
         /// </summary>
-        [Tooltip("")]
+        [Tooltip("Global event that when true unlocks dialogue to signal that a scene event is finished.")]
         [SerializeField] protected BoolWithEvent sceneEventTrigger = null;
 
 
         /// <summary>
-        ///
+        /// Scene Event listener to set this event's state active when specific scene events invoke.
         /// </summary>
         protected SceneEventListenerWrapper enableListener;
 
         /// <summary>
-        ///
+        /// Scene Event listener to set this event's state inactive when specific scene events invoke.
         /// </summary>
         protected SceneEventListenerWrapper disableListener;
-
-        /// <summary>
-        ///
-        /// </summary>
-        protected bool initialActiveState = true;
-
-        /// <summary>
-        ///
-        /// </summary>
-        protected bool initialized = false;
-
-
-        /// <summary>
-        ///
-        /// </summary>
-        public virtual bool IsActive => active;
 
 
         /// <inheritdoc/>
         public virtual void Initialize()
         {
-            if (initialized || !Application.isPlaying)
+            if (IsInitialized || !Application.isPlaying)
                 return;
 
             enableListener = new(Enable);
@@ -85,15 +64,13 @@ namespace DREditor.EventObjects
 
             RegisterEvents(disableEvents, disableListener, true);
 
-            initialized = true;
-
-            initialActiveState = active;
+            SetValue(initialValue);
         }
 
         /// <inheritdoc/>
         public virtual void Resolve()
         {
-            if (!initialized)
+            if (!IsInitialized)
                 return;
 
             RegisterEvents(enableEvents, enableListener, false);
@@ -104,43 +81,37 @@ namespace DREditor.EventObjects
 
             disableListener = null;
 
-            initialized = false;
+            IsInitialized = false;
 
-            SetActive(initialActiveState);
+            SetValue(initialValue);
         }
 
         /// <summary>
-        ///
+        /// Sets that a scene event has been triggered and sets this event's active state to true.
         /// </summary>
         protected virtual void Enable()
         {
             sceneEventTrigger.SetValue(true);
 
-            SetActive(true);
+            SetValue(true);
         }
 
         /// <summary>
-        ///
+        /// Sets that a scene event has been triggered and sets this event's active state to false.
         /// </summary>
         protected virtual void Disable()
         {
             sceneEventTrigger.SetValue(true);
 
-            SetActive(false);
+            SetValue(false);
         }
 
         /// <summary>
-        ///
+        /// Registers or unregisters a listener to a collection of scene events.
         /// </summary>
-        /// <param name="active"></param>
-        protected virtual void SetActive(bool active) => this.active = active;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="events"></param>
-        /// <param name="listener"></param>
-        /// <param name="register"></param>
+        /// <param name="events">Collection of scene events being registered to.</param>
+        /// <param name="listener">The listener being registered to the scene events.</param>
+        /// <param name="register">Whether to register or unregister the listener.</param>
         protected virtual void RegisterEvents(List<SceneEvent> events, ISceneEventListener listener, bool register)
         {
             foreach (var sceneEvent in events)
@@ -152,9 +123,9 @@ namespace DREditor.EventObjects
 
 
         /// <summary>
-        ///
+        /// Restores the active state of this event.
         /// </summary>
-        /// <param name="obj"></param>
-        public virtual void Load(object obj) => active = (bool)obj;
+        /// <param name="active">Whether this event's state was considered active.</param>
+        public virtual void Load(bool active) => SetValue(active);
     }
 }

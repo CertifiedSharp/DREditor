@@ -19,7 +19,8 @@ namespace DREditor.UI.RegulationRules
         [Header("")]
         [Space]
         [Tooltip("")]
-        [SerializeField] protected List<Regulation> allRegulations = new();
+        [FilteredScriptableObjectsBy(typeof(IRegulation))]
+        [SerializeField] protected List<ScriptableObject> allRegulations = new();
 
 
         /// <summary>

@@ -84,7 +84,7 @@ namespace DREditor.Editor.Utility
         ///
         /// </summary>
         protected virtual void DrawCountLabel()
-            => EditorGUILayout.LabelField($"{GetAssetCountString()} implementing {typeof(T).Name}",
+            => EditorGUILayout.LabelField($"{GetAssetCountString()} implementing {TargetType?.Name}",
                 EditorStyles.centeredGreyMiniLabel);
 
         /// <summary>

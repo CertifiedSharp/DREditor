@@ -18,7 +18,16 @@ namespace DREditor.Editor.Utility
         /// <typeparam name="T"></typeparam>
         /// <param name="dropRect"></param>
         /// <param name="prop"></param>
-        public static void HandleDragDrop<T>(Rect dropRect, SerializedProperty prop)
+        public static void HandleDragDrop<T>(Rect dropRect, SerializedProperty prop) =>
+            HandleDragDrop(typeof(T), dropRect, prop);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="dropRect"></param>
+        /// <param name="prop"></param>
+        public static void HandleDragDrop(Type type, Rect dropRect, SerializedProperty prop)
         {
             Event evt = Event.current;
 
@@ -29,7 +38,7 @@ namespace DREditor.Editor.Utility
             {
                 case EventType.DragUpdated:
 
-                    DragAndDrop.visualMode = FirstValidDrag<T>() != null
+                    DragAndDrop.visualMode = FirstValidDrag(type) != null
                         ? DragAndDropVisualMode.Link
                         : DragAndDropVisualMode.Rejected;
 
@@ -39,7 +48,7 @@ namespace DREditor.Editor.Utility
 
                 case EventType.DragPerform:
 
-                    var valid = FirstValidDrag<T>();
+                    var valid = FirstValidDrag(type);
 
                     if (valid != null)
                     {
@@ -57,14 +66,14 @@ namespace DREditor.Editor.Utility
         }
 
         /// <summary>
-        ///
+        /// 
         /// </summary>
-        /// <typeparam name="T"></typeparam>
+        /// <param name="type"></param>
         /// <returns></returns>
-        public static ScriptableObject FirstValidDrag<T>()
+        public static ScriptableObject FirstValidDrag(Type type)
         {
             foreach (var obj in DragAndDrop.objectReferences)
-                if (obj is ScriptableObject so && so is T)
+                if (obj is ScriptableObject so && type.IsInstanceOfType(so))
                     return so;
 
             return null;
@@ -191,7 +200,7 @@ namespace DREditor.Editor.Utility
         {
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.PrefixLabel(new GUIContent("Option Asset",
+                EditorGUILayout.PrefixLabel(new GUIContent(typeof(T2).Name,
                     $"ScriptableObject implementing {typeof(T2).Name}"));
 
                 DrawSOAssetPill<T2>(prop);
@@ -210,34 +219,51 @@ namespace DREditor.Editor.Utility
         /// <param name="prop"></param>
         /// <param name="instanceSpacing"></param>
         /// <param name="iconCenter"></param>
-        public static void DrawSOAssetPill<T>(SerializedProperty prop, float instanceSpacing = 2, float iconCenter = 1)
-        {
-            ScriptableObject asset = prop.objectReferenceValue as ScriptableObject;
+        public static void DrawSOAssetPill<T>(SerializedProperty prop, float instanceSpacing = 2, float iconCenter = 1) =>
+            DrawSOAssetPill(typeof(T), prop, instanceSpacing, iconCenter);
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="prop"></param>
+        /// <param name="instanceSpacing"></param>
+        /// <param name="iconCenter"></param>
+        public static void DrawSOAssetPill(Type type, SerializedProperty prop, float instanceSpacing = 2, float iconCenter = 1)
+        {
             Rect rect = GUILayoutUtility.GetRect(0, EditorGUIUtility.singleLineHeight, GUILayout.ExpandWidth(true));
 
-            EditorGUI.DrawRect(rect, Color.black);
+            DrawSOAssetPill(rect, type, prop, instanceSpacing, iconCenter);
+        }
 
-            Handles.DrawSolidRectangleWithOutline(rect, Color.clear, Color.gray);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="rect"></param>
+        /// <param name="type"></param>
+        /// <param name="prop"></param>
+        /// <param name="instanceSpacing"></param>
+        /// <param name="iconCenter"></param>
+        public static void DrawSOAssetPill(Rect rect, Type type, SerializedProperty prop, float instanceSpacing = 2, float iconCenter = 1)
+        {
+            if (Event.current.type == EventType.Repaint)
+                Handles.DrawSolidRectangleWithOutline(rect, Color.black, Color.gray);
 
-            if (asset == null)
+            if (prop.objectReferenceValue is ScriptableObject asset)
             {
-                GUI.Label(Indent(rect), $"None ({typeof(T).Name})", EditorStyles.label);
+                Rect iconRect = new(rect.x + instanceSpacing, rect.y + iconCenter, rect.height - instanceSpacing, rect.height - instanceSpacing);
 
-                return;
+                if (EditorGUIUtility.ObjectContent(asset, asset.GetType()).image is Texture icon)
+                    GUI.DrawTexture(iconRect, icon, ScaleMode.ScaleToFit);
+
+                GUI.Label(Indent(rect, rect.height), $"{asset.name}   ({asset.GetType().Name})", EditorStyles.label);
+
+                PingOnClick(asset, rect);
             }
+            else
+                GUI.Label(Indent(rect), $"None ({type.Name})", EditorStyles.label);
 
-            if (EditorGUIUtility.ObjectContent(asset, asset.GetType()).image is Texture icon)
-                GUI.DrawTexture(
-                    new Rect(rect.x + instanceSpacing, rect.y + iconCenter, rect.height - instanceSpacing, rect.height - instanceSpacing),
-                    icon, ScaleMode.ScaleToFit);
-
-            GUI.Label(Indent(rect, rect.height),
-                $"{asset.name}   ({asset.GetType().Name})", EditorStyles.label);
-
-            PingOnClick(asset, rect);
-
-            HandleDragDrop<T>(rect, prop);
+            HandleDragDrop(type, rect, prop);
         }
     }
 }

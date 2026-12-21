@@ -17,12 +17,7 @@ namespace DREditor.Editor.Utility
         /// <summary>
         ///
         /// </summary>
-        protected readonly List<ScriptableObject> allAssets = new();
-
-        /// <summary>
-        ///
-        /// </summary>
-        protected List<ScriptableObject> filteredObjects = new();
+        [SerializeField] protected List<Type> types;
 
         /// <summary>
         ///
@@ -37,12 +32,24 @@ namespace DREditor.Editor.Utility
         /// <summary>
         ///
         /// </summary>
-        protected List<Type> types;
+        protected List<ScriptableObject> filteredObjects = new();
 
 
-        protected virtual void OnEnable() => GenericTypeList<T>.UpdateTypeList(out types, out _);
+        /// <summary>
+        ///
+        /// </summary>
+        protected readonly List<ScriptableObject> allAssets = new();
 
 
+        /// <summary>
+        /// 
+        /// </summary>
+        protected virtual Type TargetType => typeof(T);
+
+
+        protected virtual void OnEnable() => types = TypeListBase<T>.GetInheritedClasses(TargetType);
+
+        /// <inheritdoc/>
         protected override void Initialize() => RefreshAssets();
 
         /// <summary>
@@ -90,6 +97,13 @@ namespace DREditor.Editor.Utility
         protected virtual bool SearchInString(string input)
             => input.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
 
+        /// <inheritdoc/>
+        public override void Show(SerializedObject targetObject, string propertyPath, ScriptableObject currentValue)
+        {
+            titleContent = new GUIContent($"Select {TargetType?.Name} Asset");
+
+            base.Show(targetObject, propertyPath, currentValue);
+        }
 
         /// <summary>
         ///
@@ -100,7 +114,7 @@ namespace DREditor.Editor.Utility
 
             if (filteredObjects.Count == 0)
                 EditorGUILayout.HelpBox(
-                    $"No ScriptableObjects implementing {typeof(T).Name} found in the project.",
+                    $"No ScriptableObjects implementing {TargetType?.Name} found in the project.",
                     MessageType.Info);
             else
                 foreach (var asset in filteredObjects)
@@ -149,7 +163,7 @@ namespace DREditor.Editor.Utility
                 targetObject.ApplyModifiedProperties();
             }
             else
-                UnityEngine.Debug.LogWarning($"ALERT: {nameof(SimpleFilteredSOWindow<T>)} " +
+                UnityEngine.Debug.LogWarning($"ALERT: {nameof(FilteredSOPickerWindow<T>)} " +
                     $"Property path '{propertyPath}' not found.");
         }
     }

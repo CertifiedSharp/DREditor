@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 
 namespace DREditor
 {
@@ -11,6 +12,10 @@ namespace DREditor
     /// Tracks a list of classes that inherit <typeparamref name="T"/> in the unity project.
     /// </summary>
     /// <typeparam name="T">The base type to track the family of.</typeparam>
+    /// <remarks>
+    /// Please note that I only learned about TypeCache until the core rework. 
+    /// After learning this, this class/system might not be needed.
+    /// </remarks>
     public abstract class TypeListBase<T>
     {
         /// <summary>
@@ -29,9 +34,16 @@ namespace DREditor
         /// Scans all the assemblies for classes that inherit <typeparamref name="T"/>.
         /// </summary>
         /// <returns>A list of types that are classes that inherit <typeparamref name="T"/>.</returns>
-        public static List<Type> GetInheritedClasses() => AppDomain.CurrentDomain.GetAssemblies()
-            .SelectMany(assembly => assembly.GetTypes())
+        public static List<Type> GetInheritedClasses() => TypeCache.GetTypesDerivedFrom<T>()
             .Where(type => typeof(T).IsAssignableFrom(type) && !type.IsInterface && !type.IsAbstract)
+            .ToList();
+
+        /// <summary>
+        /// Scans all the assemblies for classes that inherit the <paramref name="targetType"/>.
+        /// </summary>
+        /// <returns>A list of types that are classes that inherit the <paramref name="targetType"/>.</returns>
+        public static List<Type> GetInheritedClasses(Type targetType) => TypeCache.GetTypesDerivedFrom(targetType)
+            .Where(type => targetType.IsAssignableFrom(type) && !type.IsInterface && !type.IsAbstract)
             .ToList();
 
         /// <summary>
