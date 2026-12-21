@@ -7,7 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace DREditor.Editor
+namespace DREditor.Editor.Utility
 {
     /// <summary>
     ///

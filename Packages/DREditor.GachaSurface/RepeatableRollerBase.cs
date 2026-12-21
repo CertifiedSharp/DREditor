@@ -1,8 +1,9 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+using DREditor.ItemRolling;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace DREditor.ItemRolling
+namespace DREditor.GachaSurface
 {
     /// <summary>
     ///

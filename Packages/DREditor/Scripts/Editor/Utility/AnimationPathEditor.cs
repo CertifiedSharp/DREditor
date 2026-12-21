@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace DREditor.Editor
+namespace DREditor.Editor.Utility
 {
     /// <summary>
     ///
