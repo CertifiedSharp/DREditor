@@ -12,31 +12,6 @@ namespace DREditor.EventObjects
     [CreateAssetMenu(menuName = "DREditor/Event Objects/Transform", fileName = "New Transform")]
     public class TransformWithEvent : ValueWithEvent<PosRot, TransformEvent>
     {
-        /// <inheritdoc/>
-        public override void Init()
-        {
-            if (debug)
-                UnityEngine.Debug.Log("REPORT: " + name + "'s value Initialized to: " + InitialValue.Pos);
-
-            base.Init();
-        }
-
-        /// <inheritdoc/>
-        public override void SetValue(PosRot x)
-        {
-            base.SetValue(x);
-
-            if (debug)
-                UnityEngine.Debug.Log("REPORT: " + name + "'s value Initialized to: " + x.Pos);
-        }
-
-
-        /// <summary>
-        /// Updates the events active position.
-        /// </summary>
-        /// <param name="position">The updated position to broadcast to the event.</param>
-        public virtual void SetValuePosition(Vector3 position) => SetValue(new(position, Value.Rot));
-
         /// <summary>
         /// Clears the transform values to zero.
         /// </summary>

@@ -5,25 +5,47 @@ using UnityEngine;
 namespace DREditor.EventObjects
 {
     /// <summary>
-    ///
+    /// Abstract Behaviour for an object that can be selected by the player.
     /// </summary>
     public abstract class SelectableObject : MonoBehaviour, INameDisplayable, ISelectableObject
     {
-        [Tooltip("")]
+        /// <summary>
+        /// The string name to be displayed to UI for the identification of an object.
+        /// </summary>
+        [Tooltip("The string name to be displayed to UI for the identification of an object.")]
         [SerializeField] protected string displayName = "";
 
-        [Tooltip("")]
-        public Transform head;
+        /// <summary>
+        /// The head of the object, or where the player should look at when this object is selected.
+        /// </summary>
+        [Tooltip("The head of the object, or where the player should look at when this object is selected.")]
+        [SerializeField] protected Transform head;
 
-        [Tooltip("")]
-        public Transform body;
+        /// <summary>
+        /// The body of the object, or where the dialogue camera should look at when this object is focused on during dialogue.
+        /// </summary>
+        [Tooltip("The body of the object, or where the dialogue camera should look at when this object is focused on during dialogue.")]
+        [SerializeField] protected Transform body;
 
-        [Tooltip("")]
-        public bool selectable = true;
+        /// <summary>
+        /// Whether this object can currently be selected by the player.
+        /// </summary>
+        /// <remarks>
+        /// Remember: <br/>
+        /// Dialogue Object should be layer 6 <br/>
+        /// Item Object is 11 <br/>
+        /// ObserveAddOn is 16 <br/>
+        /// </remarks>
+        [Tooltip("Whether this object can currently be selected by the player." +
+            "\nRemember:" +
+            "\nDialogue Object should be layer 6 " +
+            "\nItem Object is 11 " +
+            "\nObserveAddOn is 16")]
+        [SerializeField] protected bool selectable = true;
 
 
         /// <summary>
-        ///
+        /// The collider that must be hovered over to select this object.
         /// </summary>
         protected Collider selectableCollider = null;
 
@@ -38,34 +60,50 @@ namespace DREditor.EventObjects
 
 
         /// <summary>
-        ///
+        /// The head of the object, or where the player should look at when this object is selected.
         /// </summary>
-        /// <param name="selectable"></param>
-        /// <remarks>
-        ///
-        /// </remarks>
-        public virtual void SetSelectability(bool selectable) => this.selectable = selectable;
-
-        
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="newHead"></param>
-        /// <param name="newBody"></param>
-        public virtual void SetHeadAndBody(Transform newHead, Transform newBody)
+        public virtual Transform Head
         {
-            head = newHead;
+            get => head;
 
-            body = newBody;
+            set => head = value;
         }
 
         /// <summary>
-        ///
+        /// The body of the object, or where the dialogue camera should look at when this object is focused on during dialogue.
         /// </summary>
-        /// <param name="enable"></param>
-        public virtual void EnableCollision(bool enable)
+        public virtual Transform Body
         {
+            get => body;
+
+            set => body = value;
+        }
+
+        /// <summary>
+        /// Whether this object can currently be selected by the player.
+        /// </summary>
+        /// <remarks>
+        /// Remember: <br/>
+        /// Dialogue Object should be layer 6 <br/>
+        /// Item Object is 11 <br/>
+        /// ObserveAddOn is 16 <br/>
+        /// </remarks>
+        public virtual bool Selectable
+        {
+            get => selectable;
+
+            set => selectable = value;
+        }
+
+
+        /// <summary>
+        /// Sets whether the object is selectable and updates collisions appropriately.
+        /// </summary>
+        /// <param name="enable">Whether the object is selectable and it's collision is enabled.</param>
+        public virtual void EnableSelectableCollision(bool enable)
+        {
+            Selectable = enable;
+
             if (selectableCollider == null && TryGetComponent(out selectableCollider))
                 selectableCollider = GetComponentInChildren<Collider>();
 
@@ -75,13 +113,5 @@ namespace DREditor.EventObjects
 
         /// <inheritdoc/>
         public abstract void SelectObject();
-
-        
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public virtual string GetSaveDisplayName() => displayName;
     }
 }

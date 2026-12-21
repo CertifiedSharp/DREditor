@@ -207,11 +207,11 @@ namespace DREditor.Talkables
             if (talkable == null)
                 return;
 
-            if (!talkable.head)
+            if (!talkable.Head)
                 UnityEngine.Debug.LogWarning("ALERT: " + talkable.gameObject.name + " doesn't have a head initialized.");
             else
 #if DOTWEEN
-                GameObject.FindWithTag(mainCameraTag).transform.DOLookAt(talkable.head.position, lookAtPlayerTime);
+                GameObject.FindWithTag(mainCameraTag).transform.DOLookAt(talkable.Head.position, lookAtPlayerTime);
 #else
                 GameObject.FindWithTag(mainCameraTag).transform.LookAt(talkable.head.position);
 #endif

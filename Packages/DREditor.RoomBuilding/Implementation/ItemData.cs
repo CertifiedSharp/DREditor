@@ -37,7 +37,7 @@ namespace DREditor.RoomBuilding.Implementation
         {
             iReference = item.name;
 
-            iSelectable = itemActor.selectable;
+            iSelectable = itemActor.Selectable;
 
             itemDialogues = itemActor.conversations;
         }

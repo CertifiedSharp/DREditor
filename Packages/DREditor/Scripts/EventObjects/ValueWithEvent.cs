@@ -22,101 +22,109 @@
 // SOFTWARE.
 //
 
-//Edited by: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
-using System;
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace DREditor.EventObjects
 {
-    public abstract class BaseValueWithEvent : ScriptableObject
-    {
-        public bool debug = false;
-
-        public abstract void Invoke();
-        public abstract bool IsInitialized { get; protected set; }
-        public abstract void Reset();
-        public abstract void Init();
-
-        public UnityEvent OnUpdated = new();
-
-
-        public virtual void AddListener(UnityAction action)
-        {
-            if (debug)
-                UnityEngine.Debug.Log(name + ": OnUpdated has been subscribed to.");
-
-            OnUpdated.AddListener(action);
-        }
-
-        public virtual void RemoveListener(UnityAction action)
-        {
-            if (debug)
-                UnityEngine.Debug.Log(name + ": OnUpdated has been unsubscribed to.");
-
-            OnUpdated.RemoveListener(action);
-        }
-
-        protected virtual void InvokeUpdated() => OnUpdated?.Invoke();
-    }
-    
+    /// <summary>
+    /// Holds/tracks a <typeparamref name="T"/> value combined with a <typeparamref name="TY"/> to notify systems that the active value has changed.
+    /// </summary>
+    /// <typeparam name="T">The type of value that will be held and tracked by this event.</typeparam>
+    /// <typeparam name="TY">A unity event that passes <typeparamref name="T"/>.</typeparam>
     public abstract class ValueWithEvent<T,TY> : BaseValueWithEvent where TY : UnityEvent<T>, new()
     {
-        public bool alwaysInvokeOnSetValue = false;
+        /// <summary>
+        /// When checked, always invokes the events even if the updated value is the current one.
+        /// </summary>
+        [Tooltip("When checked, always invokes the events even if the updated value is the current one.")]
+        [SerializeField] protected bool alwaysInvokeOnSetValue = false;
 
-        public TY OnChange = new();
+        /// <summary>
+        /// Unity Event invoked when the value is updated and passes the updated value.
+        /// </summary>
+        [Header("Unity Event invoked when the value is updated and passes the updated value.")]
+        [SerializeField] protected TY OnChange = new();
 
-        public T InitialValue;
 
-        public override bool IsInitialized { get; protected set; }
+        /// <summary>
+        /// The initial/first <typeparamref name="T"/> tracked by this event.
+        /// </summary>
+        [Header("Debug Viewing")]
+        [Space]
+        [Tooltip("The initial/first value tracked by this event.")]
+        [FormerlySerializedAs("InitialValue")]
+        [SerializeField] protected T initialValue;
 
+        /// <summary>
+        /// The <typeparamref name="T"/> tracked by this event.
+        /// </summary>
+        [Tooltip("The value tracked by this event.")]
         [SerializeField] private T _value;
-        public T Value
+
+
+        /// <summary>
+        /// The initial/first <typeparamref name="T"/> tracked by this event.
+        /// </summary>
+        public virtual T InitialValue => initialValue;
+
+        /// <summary>
+        /// The <typeparamref name="T"/> tracked by this event.
+        /// </summary>
+        public virtual T Value
         {
             get
             {
-                if (!IsInitialized) Init();
+                if (!IsInitialized) 
+                    Init();
+
                 return _value;
             }
-            set
-            {
-                SetValue(value);
-                
-                if (debug)
-                    UnityEngine.Debug.Log(name + " " + value);
-            }
+
+            set => SetValue(value);
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        public virtual void SetValue(T x)
+        /// <inheritdoc/>
+        public override bool IsInitialized { get; protected set; }
+
+
+        protected virtual void OnEnable()
         {
-            if (!IsInitialized) IsInitialized = true;
-
-            if (x != null)
-            {
-                if (alwaysInvokeOnSetValue || !x.Equals(_value))
-                {
-                    _value = x;
-
-                    OnChange.Invoke(x);
-
-                    InvokeUpdated();
-                }
-            }
-            else
-            {
-                _value = default(T); 
-            }
-            
-            if (debug)
-                UnityEngine.Debug.Log(name + "'s value set to: " + _value);
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.playModeStateChanged += PlayModeStateChange;
+#endif
         }
 
+        protected virtual void OnDisable()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.playModeStateChanged -= PlayModeStateChange;
+#endif
+        }
+#if UNITY_EDITOR
         /// <summary>
-        ///
+        /// In the editor, reset IsInitialized value when changing playmode.
         /// </summary>
+        /// <param name="state">The state the unity editor is in.</param>
+        private void PlayModeStateChange(UnityEditor.PlayModeStateChange state)
+        {
+            if (state == UnityEditor.PlayModeStateChange.ExitingPlayMode ||
+                state == UnityEditor.PlayModeStateChange.ExitingEditMode)
+                Reset();
+        }
+#endif
+
+        /// <inheritdoc/>
+        public override void Reset()
+        {
+            _value = default;
+
+            IsInitialized = false;
+        }
+
+        /// <inheritdoc/>
         public override void Invoke()
         {
             OnChange.Invoke(Value);
@@ -124,29 +132,60 @@ namespace DREditor.EventObjects
             InvokeUpdated();
         }
 
-        /// <summary>
-        ///
-        /// </summary>
+        /// <inheritdoc/>
         public override void Init()
         {
+            if (debug)
+                UnityEngine.Debug.Log("REPORT: " + name + "'s value Initialized to: " + InitialValue);
+
             _value = InitialValue;
+
             IsInitialized = true;
         }
 
         /// <summary>
-        ///
+        /// Attempts to update the value to the one sent and notify all systems listening to when this value is changed.
         /// </summary>
-        /// <param name="action"></param>
-        public virtual T GetValueAndAddListener(UnityAction<T> action)
+        /// <param name="newValue">The new value to be tracked and sent to listeners.</param>
+        public virtual void SetValue(T newValue)
         {
-            if (!IsInitialized) 
-                Init();
+            if (!IsInitialized)
+                IsInitialized = true;
 
-            AddListener(action);
+            if (CanBeUpdatedWith(newValue))
+                UpdateValueTo(newValue);
 
-            return Value;
+            if (newValue == null)
+                _value = default;
+
+            if (debug)
+                UnityEngine.Debug.Log(name + "'s value set to: " + _value);
         }
 
+        /// <summary>
+        /// Evaluates whether the sent value can be used the replace the current one.
+        /// </summary>
+        /// <param name="newValue">The new value to be tracked and sent to listeners.</param>
+        /// <returns>Whether the sent value can be used the replace the current one.</returns>
+        protected virtual bool CanBeUpdatedWith(T newValue) => newValue != null && (alwaysInvokeOnSetValue || !newValue.Equals(_value));
+
+        /// <summary>
+        /// Updates the current value held by this event to the new one sent.
+        /// </summary>
+        /// <param name="newValue">The new value to be tracked and sent to listeners.</param>
+        protected virtual void UpdateValueTo(T newValue)
+        {
+            _value = newValue;
+
+            OnChange.Invoke(newValue);
+
+            InvokeUpdated();
+        }
+
+        /// <summary>
+        /// Starts listening to when the value is updated and passing the updated value.
+        /// </summary>
+        /// <param name="action">Callback response that's invoked whe the value is updated.</param>
         public virtual void AddListener(UnityAction<T> action)
         {
             if (debug)
@@ -155,6 +194,10 @@ namespace DREditor.EventObjects
             OnChange.AddListener(action);
         }
 
+        /// <summary>
+        /// Stops listening to when the value is updated and passing the updated value.
+        /// </summary>
+        /// <param name="action">Callback response to unsubscribe.</param>
         public virtual void RemoveListener(UnityAction<T> action)
         {
             if (debug)
@@ -162,82 +205,5 @@ namespace DREditor.EventObjects
 
             OnChange.RemoveListener(action);
         }
-
-        /// <summary>
-        ///
-        /// </summary>
-        public override void Reset()
-        {
-            _value = default(T);
-            IsInitialized = false;
-        }
-
-        // In the editor, reset IsInitialized value when changing playmode.
-#if UNITY_EDITOR
-        void OnEnable()
-        {
-            UnityEditor.EditorApplication.playModeStateChanged += PlayModeStateChange;
-        }
-
-        void OnDisable()
-        {
-            UnityEditor.EditorApplication.playModeStateChanged -= PlayModeStateChange;
-
-        }
-
-        private void PlayModeStateChange(UnityEditor.PlayModeStateChange state)
-        {
-            if (state == UnityEditor.PlayModeStateChange.ExitingPlayMode || state == UnityEditor.PlayModeStateChange.ExitingEditMode) Reset();
-        }
-#endif
-        
     }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class BoolEvent : UnityEvent<bool>{}
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class IntEvent : UnityEvent<int>{}
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class FloatEvent : UnityEvent<float>{}
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class SpriteEvent : UnityEvent<Sprite>{}
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class TextureEvent : UnityEvent<Texture2D>{}
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class StringEvent : UnityEvent<string>{}
-
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class GameObjectEvent : UnityEvent<GameObject>{}
-    
-    /// <summary>
-    /// 
-    /// </summary>
-    [Serializable] 
-    public class TransformEvent : UnityEvent<PosRot>{}
 }

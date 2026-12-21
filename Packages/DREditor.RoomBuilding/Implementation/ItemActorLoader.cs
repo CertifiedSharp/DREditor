@@ -91,7 +91,7 @@ namespace DREditor.RoomBuilding.Implementation
             foreach (var conversation in itemData.itemDialogues)
                 item.conversations.Add(conversation);
 
-            item.SetSelectability(itemData.iSelectable);
+            item.Selectable = itemData.iSelectable;
 
             if (instanceData != null)
                 for (int i = 0; i < item.conversations.Count && i < instanceData.itemDialogues.Count; i++)

@@ -31,7 +31,7 @@ namespace DREditor.Flairs
             if (actor == null)
                 UnityEngine.Debug.LogWarning("ALERT: The Flair failed to spawn because the head of the current speaker could not be found!");
 
-            return actor != null ? actor.head : null;
+            return actor != null ? actor.Head : null;
         }
     }
 }

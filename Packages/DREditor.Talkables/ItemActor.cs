@@ -55,6 +55,38 @@ namespace DREditor.Talkables
 
 
         /// <inheritdoc/>
+        public override bool Selectable
+        {
+            get => base.Selectable;
+
+            set
+            {
+                // Added 1/1/2025 as a way to disable items if they have no usable dialogue. 
+                // however, below code might have an adverse reaction and functionality to disable
+                // items if there's no usuable dialogue should be added during the next Rework.
+                //if (RoomConvo.Count == 0)
+                //{
+                //    to = false;
+                //}
+                // Revisited this during the 2025 Rework 10/16/2025 and I'm going to leave this for another rework.
+
+                if (selectable == base.Selectable && gameObject.layer == (selectable ? itemLayerIndex : defaultLayerIndex))
+                    return;
+
+                gameObject.layer = selectable ? itemLayerIndex : defaultLayerIndex;
+
+                foreach (Transform child in gameObject.transform)
+                    child.gameObject.layer = selectable ? itemLayerIndex : defaultLayerIndex;
+
+                foreach (GameObject observeAddOnObject in observeAddOnObjects)
+                    observeAddOnObject.layer = selectable ? addOnLayerIndex : defaultLayerIndex;
+
+                base.Selectable = value;
+            }
+        }
+
+
+        /// <inheritdoc/>
         protected override void Start()
         {
             base.Start();
@@ -80,7 +112,7 @@ namespace DREditor.Talkables
             {
                 conversations.Clear();
 
-                selectable = true;
+                Selectable = true;
             }
         }
 
@@ -132,33 +164,7 @@ namespace DREditor.Talkables
 
             return evaluation ? localDialogue.dialogue : localDialogue.dialogueIfFlagNotMet;
         }
-
-
-        /// <inheritdoc/>
-        public override void SetSelectability(bool selectable)
-        {
-            // Added 1/1/2025 as a way to disable items if they have no usable dialogue. 
-            // however, below code might have an adverse reaction and functionality to disable
-            // items if there's no usuable dialogue should be added during the next Rework.
-            //if (RoomConvo.Count == 0)
-            //{
-            //    to = false;
-            //}
-            // Revisited this during the 2025 Rework 10/16/2025 and I'm going to leave this for another rework.
-
-            if (selectable == base.selectable && gameObject.layer == (selectable ? itemLayerIndex : defaultLayerIndex))
-                return;
-
-            gameObject.layer = selectable ? itemLayerIndex : defaultLayerIndex;
-
-            foreach (Transform child in gameObject.transform)
-                child.gameObject.layer = selectable ? itemLayerIndex : defaultLayerIndex;
-
-            foreach (GameObject observeAddOnObject in observeAddOnObjects)
-                observeAddOnObject.layer = selectable ? addOnLayerIndex : defaultLayerIndex;
-
-            base.SetSelectability(selectable);
-        }
+        
 
         /// <summary>
         ///
@@ -176,7 +182,9 @@ namespace DREditor.Talkables
 
             GameObject body = CreateChild("_Body");
 
-            SetHeadAndBody(head.transform, body.transform);
+            Head = head.transform;
+
+            Body = body.transform;
 
             body.transform.position = new Vector3(0, 0, -2);
         }

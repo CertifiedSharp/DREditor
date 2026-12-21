@@ -31,11 +31,7 @@ namespace DREditor.EventObjects
         public virtual void EnableItems(bool to)
         {
             foreach (SelectableObject selectableObject in items)
-            {
-                selectableObject.EnableCollision(to);
-
-                selectableObject.SetSelectability(to);
-            }
+                selectableObject.EnableSelectableCollision(to);
 
             foreach (Collider collider in inverseColliders)
                 collider.enabled = !to;

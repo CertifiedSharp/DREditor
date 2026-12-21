@@ -40,7 +40,7 @@ namespace DREditor.Talkables
                 DialogueEventSystem.TriggerEvent(toggleBlurEventString, true);
 
             if (talkable != null)
-                DialogueEventSystem.TriggerEvent(dialogueEventStringMoveCamera, talkable.body);
+                DialogueEventSystem.TriggerEvent(dialogueEventStringMoveCamera, talkable.Body);
         }
 
 

@@ -76,7 +76,7 @@ namespace DREditor.RoomBuilding.Implementation.Actors
 
             identified = actor.GetIdentified();
 
-            displayName = actor.GetSaveDisplayName();
+            displayName = actor.DisplayName;
         }
 
 

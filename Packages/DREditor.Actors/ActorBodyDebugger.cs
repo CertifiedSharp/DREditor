@@ -110,9 +110,9 @@ namespace DREditor.Actors
         protected virtual void MoveDialogueCameraToBodyPosition()
         {
             if (currentActor.Value != null)
-                DialogueEventSystem.TriggerEvent(setCameraPositionEventString, ((Actor)currentActor.Value).body.position, false);
+                DialogueEventSystem.TriggerEvent(setCameraPositionEventString, ((Actor)currentActor.Value).Body.position, false);
             else if (lastActor.Value != null)
-                DialogueEventSystem.TriggerEvent(setCameraPositionEventString, ((Actor)lastActor.Value).body.position, false);
+                DialogueEventSystem.TriggerEvent(setCameraPositionEventString, ((Actor)lastActor.Value).Body.position, false);
         }
     }
 }

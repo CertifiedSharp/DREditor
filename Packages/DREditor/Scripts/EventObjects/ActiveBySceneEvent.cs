@@ -7,8 +7,11 @@ using UnityEngine;
 namespace DREditor.EventObjects
 {
     /// <summary>
-    ///
+    /// Scriptable Object that represents something that can be active, that's controlled by different scene events that invoke.
     /// </summary>
+    /// <remarks>
+    /// While unused, definitely has it's use.
+    /// </remarks>
     [Serializable]
     [CreateAssetMenu(menuName = "DREditor/Events/Active By Scene Event", fileName = "ActiveBySceneEvents")]
     public class ActiveBySceneEvent : ScriptableObject, IInitializable, IResolvable
@@ -68,6 +71,44 @@ namespace DREditor.EventObjects
         public virtual bool IsActive => active;
 
 
+        /// <inheritdoc/>
+        public virtual void Initialize()
+        {
+            if (initialized || !Application.isPlaying)
+                return;
+
+            enableListener = new(Enable);
+
+            disableListener = new(Disable);
+
+            RegisterEvents(enableEvents, enableListener, true);
+
+            RegisterEvents(disableEvents, disableListener, true);
+
+            initialized = true;
+
+            initialActiveState = active;
+        }
+
+        /// <inheritdoc/>
+        public virtual void Resolve()
+        {
+            if (!initialized)
+                return;
+
+            RegisterEvents(enableEvents, enableListener, false);
+
+            RegisterEvents(disableEvents, disableListener, false);
+
+            enableListener = null;
+
+            disableListener = null;
+
+            initialized = false;
+
+            SetActive(initialActiveState);
+        }
+
         /// <summary>
         ///
         /// </summary>
@@ -94,63 +135,21 @@ namespace DREditor.EventObjects
         /// <param name="active"></param>
         protected virtual void SetActive(bool active) => this.active = active;
 
-        public virtual void Initialize()
-        {
-            if (initialized || !Application.isPlaying)
-                return;
-
-            enableListener = new(Enable);
-
-            disableListener = new(Disable);
-
-            RegisterEvents(enableEvents, enableListener);
-
-            RegisterEvents(disableEvents, disableListener);
-
-            initialized = true;
-
-            initialActiveState = active;
-        }
-
         /// <summary>
-        ///
+        /// 
         /// </summary>
         /// <param name="events"></param>
         /// <param name="listener"></param>
-        protected virtual void RegisterEvents(List<SceneEvent> events, ISceneEventListener listener)
+        /// <param name="register"></param>
+        protected virtual void RegisterEvents(List<SceneEvent> events, ISceneEventListener listener, bool register)
         {
             foreach (var sceneEvent in events)
-                sceneEvent.RegisterListener(listener);
+                if (register)
+                    sceneEvent.RegisterListener(listener);
+                else
+                    sceneEvent.UnregisterListener(listener);
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="events"></param>
-        /// <param name="listener"></param>
-        protected virtual void UnregisterEvents(List<SceneEvent> events, ISceneEventListener listener)
-        {
-            foreach (var sceneEvent in events)
-                sceneEvent.UnregisterListener(listener);
-        }
-
-        public virtual void Resolve()
-        {
-            if (!initialized)
-                return;
-
-            UnregisterEvents(enableEvents, enableListener);
-
-            UnregisterEvents(disableEvents, disableListener);
-
-            enableListener = null;
-
-            disableListener = null;
-
-            initialized = false;
-
-            SetActive(initialActiveState);
-        }
 
         /// <summary>
         ///

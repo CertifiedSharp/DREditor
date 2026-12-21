@@ -33,7 +33,7 @@ namespace DREditor.DialogueEventHandling
             var selectable = FindObjectsByType<SelectableObject>().Where(n => n.gameObject.name == data.objectName).FirstOrDefault();
 
             if (selectable != null)
-                selectable.SetSelectability(data.isSelectable);
+                selectable.Selectable = data.isSelectable;
             else
                 UnityEngine.Debug.LogError($"{ToString()}: Could not find item object in the scene!");
         }

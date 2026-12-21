@@ -93,7 +93,7 @@ namespace DREditor.Overlays
             List<SelectableObject> selectableObjects = pooler.GetRegisteredObjects();
 
             foreach (var selectableObject in selectableObjects)
-                if (selectableObject.selectable)
+                if (selectableObject.Selectable)
                     ApplyParticleToObject(selectableObject);
         }
 
