@@ -33,20 +33,17 @@ namespace DREditor.Dialogues.Events
 		private bool _showHelp = false;
 		public void EditorUI(object value = null)
 		{
-			if(Flashbacks == null)
-            {
-				Flashbacks = new List<Sprite>();
-            }
+            Flashbacks ??= new List<Sprite>();
+			
 			for(int i = 0; i < Flashbacks.Count; i++)
             {
 				using (new EditorGUILayout.HorizontalScope())
                 {
 					Flashbacks[i] = EditorFields.SpriteField("FB: ", Flashbacks[i], 120, 30);
+
 					if (GUILayout.Button("x", GUILayout.Width(20)))
-					{
-						Flashbacks.RemoveAt(i);
-					}
-				}
+                        Flashbacks.RemoveAt(i);
+                }
 				
 			}
 

@@ -6,29 +6,34 @@ using UnityEditor;
 
 namespace DREditor.Dialogues.Events
 {
+	/// <summary>
+	/// Dialogue event intended to flash the sprite (usually white) of the current character that is speaking.
+	/// </summary>
 	[Serializable]
 	public class SpriteFlash : IDisplayableDialogueEvent
 	{
-		public bool _showHelp = false;
+		/// <summary>
+		/// Whether to show the UI help box for details on this dialogue event.
+		/// </summary>
+		protected bool _showHelp = false;
 
-		public void TriggerDialogueEvent()
-		{
-			DialogueEventSystem.TriggerEvent("SpriteFlash");
-		}
+		/// <inheritdoc/>
+		public virtual void TriggerDialogueEvent() => DialogueEventSystem.TriggerEvent("SpriteFlash");
 
-		#if UNITY_EDITOR
-		public void EditorUI(object value = null)
-		{
-			EditorGUILayout.HelpBox("The current character's sprite will flash at this point.", MessageType.Info, true);
-		}
-		public void ToggleHelpBox()
-		{
-			_showHelp = !_showHelp;
-		}
+#if UNITY_EDITOR
+        /// <inheritdoc/>
+        public virtual void EditorUI(object value = null) =>
+            EditorGUILayout.HelpBox("The current character's sprite will flash at this point.", MessageType.Info, true);
 
-		public void ShowHelpBox()
+        /// <inheritdoc/>
+        public virtual void ToggleHelpBox() => _showHelp = !_showHelp;
+
+        /// <inheritdoc/>
+        public virtual void ShowHelpBox()
 		{
-			if (_showHelp) EditorGUILayout.HelpBox("Make the character's sprite flash.", MessageType.Info, true);
+			if (_showHelp) 
+				EditorGUILayout.HelpBox("Dialogue event intended to flash the sprite (usually white) of the current character that is speaking.", 
+					MessageType.Info, true);
 		}
 		#endif
 	}
