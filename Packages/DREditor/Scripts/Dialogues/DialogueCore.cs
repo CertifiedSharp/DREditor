@@ -22,8 +22,6 @@ namespace DREditor.Dialogues
 
         public void SetName(string DialogueName) => this.DialogueName = DialogueName;
 
-        public abstract void InvokeDialogue(ITypeCallback callback);
-
         public abstract void ConvertEndEvents();
 
         public abstract bool IsNested(DialogueCore dia, List<DialogueCore> history);

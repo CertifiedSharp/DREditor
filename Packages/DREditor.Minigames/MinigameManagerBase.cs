@@ -113,7 +113,8 @@ namespace DREditor.Minigames
         {
             trialMistake.SetValue(true);
 
-            fuckUpDialogue.InvokeDialogue(ServiceLocator.GetService<IDialogueManager>());
+            if (fuckUpDialogue is IGloballyInvocableDialogue dialogue)
+                dialogue.PlayDialogueUsing(ServiceLocator.GetService<IDialogueManager>());
         }
 
         /// <summary>

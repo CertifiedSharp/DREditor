@@ -7,6 +7,7 @@ using DREditor.Dialogues;
 using DREditor.Editor.Utility;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -127,11 +128,11 @@ namespace DREditor.Editor.Dialogues
             }
             else
             {
-                if (!line.Co.enabled && line.Speaker.TrialPosition < 16)
+                if (!line.Co.Enabled && line.Speaker.TrialPosition < 16)
                     cam.SeatFocus = line.Speaker.TrialPosition;
 
-                if (line.Co.enabled)
-                    cam.ApplyOverrides(line.Co.height, line.Co.distance, line.Co.seatFocus, line.DontPan);
+                if (line.Co.Enabled)
+                    cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, line.DontPan);
 
                 List<string> names = cameraAnimDatabase.GetNames();
 
@@ -150,7 +151,7 @@ namespace DREditor.Editor.Dialogues
                 if (cameraLine.Co == null)
                     return;
 
-                if (cameraLine.Co.enabled)
+                if (cameraLine.Co.Enabled)
                     tcoEditor.EditTCO(Lines[i].Speaker, EvaluateDontPan(Lines[i]), cameraLine.Co);
                 else if (HandyFields.Button("Add Camera Override"))
                 {
@@ -298,7 +299,7 @@ namespace DREditor.Editor.Dialogues
         protected virtual void RemoveTCOButton()
         {
             if (GUILayout.Button("X", GUILayout.Width(20)))
-                o.Clear();
+                o = null;
         }
 
         protected virtual void DisplayTCO()
@@ -309,18 +310,18 @@ namespace DREditor.Editor.Dialogues
                 {
                     if (speaker == null || !dontPan)
                     {
-                        o.SetSeat(HandyFields.FloatField("SeatFocus: ", o.seatFocus, 30));
+                        o.SetSeat(HandyFields.FloatField("SeatFocus: ", o.SeatFocus, 30));
                         if (speaker != null && GUILayout.Button("Use Char", GUILayout.Width(100)))
                         {
                             o.SetSeat(speaker.TrialPosition);
                         }
                     }
-                    else if (o.seatFocus != 0)
+                    else if (o.SeatFocus != 0)
                         o.SetSeat(0);
                 }
                 using (new EditorGUILayout.HorizontalScope(GUILayout.MinWidth(tcoMinWidth)))
                 {
-                    o.SetDistance(HandyFields.FloatField("Distance: ", o.distance, 30));
+                    o.SetDistance(HandyFields.FloatField("Distance: ", o.Distance, 30));
                     if (GUILayout.Button("Use Default", GUILayout.Width(100)))
                     {
                         o.SetDistance(8.11f);
@@ -328,7 +329,7 @@ namespace DREditor.Editor.Dialogues
                 }
                 using (new EditorGUILayout.HorizontalScope(GUILayout.MinWidth(tcoMinWidth)))
                 {
-                    o.SetHeight(HandyFields.FloatField("Height: ", o.height, 30));
+                    o.SetHeight(HandyFields.FloatField("Height: ", o.Height, 30));
                     if (speaker != null && GUILayout.Button("Use Char", GUILayout.Width(100)))
                     {
                         o.SetHeight(speaker.TrialHeight);
@@ -352,13 +353,17 @@ namespace DREditor.Editor.Dialogues
                 {
                     if (presetbase.Presets.Count != 0)
                     {
-                        presetNum = EditorGUILayout.IntPopup(presetNum, presetbase.GetNames(), presetbase.GetInts());
+                        presetNum = EditorGUILayout.IntPopup(presetNum, 
+                            presetbase.Presets.Select(preset => preset.PresetName).ToArray(), 
+                            presetbase.Presets.GetInts());
+
                         if (GUILayout.Button("Apply"))
                         {
-                            TCO preset = presetbase.Presets[presetNum].Preset;
-                            o.SetSeat(preset.seatFocus);
-                            o.SetDistance(preset.distance);
-                            o.SetHeight(preset.height);
+                            if (presetbase.Presets[presetNum].Preset is TCO validPreset)
+                                o = validPreset;
+                            //o.SetSeat(preset.SeatFocus);
+                            //o.SetDistance(preset.Distance);
+                            //o.SetHeight(preset.Height);
                         }
                     }
 
@@ -370,7 +375,7 @@ namespace DREditor.Editor.Dialogues
 
                     if (GUILayout.Button("Create New Preset", GUILayout.MaxWidth(150)))
                     {
-                        presetbase.Presets.Add(new TCOPreset(presetName, new TCO(o.seatFocus, o.height, o.distance)));
+                        presetbase.Presets.Add(new TCOPreset(presetName, new TCO(o.SeatFocus, o.Height, o.Distance)));
                     }
                 }
             }

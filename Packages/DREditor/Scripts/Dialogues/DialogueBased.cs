@@ -3,12 +3,12 @@
 namespace DREditor.Dialogues
 {
     /// <summary>
-    /// 
+    /// Class for dialogues that can be invoked globally.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    public class DialogueBased<T> : DialogueBase<T> where T : Line, new()
+    /// <typeparam name="T">The type of line that this dialogue holds.</typeparam>
+    public class DialogueBased<T> : DialogueBase<T>, IGloballyInvocableDialogue where T : Line, new()
     {
         /// <inheritdoc/>
-        public override void InvokeDialogue(ITypeCallback callback) => callback?.Invoke<T>(this);
+        public virtual void PlayDialogueUsing(IInvocableDialogueHandler dialogueManager) => dialogueManager?.Invoke<T>(this);
     }
 }

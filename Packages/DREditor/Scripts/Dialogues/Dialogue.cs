@@ -32,11 +32,11 @@ namespace DREditor.Dialogues
 
         public void SetEndEvent(EndEvent EndEvent) => this.EndEvent = EndEvent;
 
-        public bool IsInstant = false;
+        [FormerlySerializedAs("IsInstant")]
+        [SerializeField] protected bool isInstant = false;
 
-        public virtual bool GetInstant() => IsInstant;
 
-        public virtual void SetInstant(bool IsInstant) => this.IsInstant = IsInstant;
+        public virtual bool IsInstant { get => isInstant; set => isInstant = value; }
 
 
         public override bool IsNested(DialogueCore dia, List<DialogueCore> history)

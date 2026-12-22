@@ -7,7 +7,7 @@ namespace DREditor.Dialogues
     /// <summary>
     ///
     /// </summary>
-    public interface IDialogueManager : ITypeCallback
+    public interface IDialogueManager : IInvocableDialogueHandler
     {
         /// <summary>
         ///
@@ -65,9 +65,16 @@ namespace DREditor.Dialogues
         /// <returns></returns>
         T GetManagerComponent<T>() where T : MonoBehaviour;
 
-
+        /// <summary>
+        /// Stops all Coroutines running on this behaviour.
+        /// </summary>
         void StopAllCoroutines();
 
+        /// <summary>
+        /// Gets an array of all found components matching the specified type.
+        /// </summary>
+        /// <typeparam name="T">The type of component to search for.</typeparam>
+        /// <returns>An array of all found components matching the specified type.</returns>
         T[] GetComponentsInChildren<T>();
     }
 }

@@ -35,9 +35,6 @@ namespace DREditor.Dialogues
         /// <inheritdoc/>
         public override int LineCount => Lines.Count;
 
-        /// <inheritdoc/>
-        public override void InvokeDialogue(ITypeCallback callback) { }
-
 
         public SceneTransition SceneTransition = new();
 

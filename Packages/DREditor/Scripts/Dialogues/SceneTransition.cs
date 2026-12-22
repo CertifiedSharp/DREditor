@@ -4,48 +4,94 @@ using UnityEngine.Serialization;
 
 namespace DREditor.Dialogues
 {
+    /* ALERT: The following should be applied to this script after DREditor Ver.0.1.12 :
+     * Insead of EndEventBase investigate just using IEndEvent.
+     * Investigate moving this script to ???.
+     * Remember to apply the MovedFrom Attribute properly if this script is moved.
+     * If this is moved, also make sure that the Dialogue Event converter tool converts this stuff properly.
+    */
+    /// <summary>
+    /// End event for moving to another scene either during or at the end of dialogue.
+    /// </summary>
     [System.Serializable]
     public class SceneTransition : EndEventBase
     {
+        /// <summary>
+        /// The name of the scene to move to.
+        /// </summary>
         [FormerlySerializedAs("Scene")]
-        public string scene;
+        [SerializeField] protected string scene;
 
-        public string Scene { get => scene; set => scene = value; }
-
-
+        /// <summary>
+        /// Whether the game should fade to black when moving to the target scene.
+        /// </summary>
         [FormerlySerializedAs("ToDark")]
-        public bool toDark;
+        [SerializeField] protected bool toDark;
 
-        public bool ToDark { get => toDark; set => toDark = value; }
-
-
+        /// <summary>
+        /// Whether the scene being moved to is a menu. (Usually the main menu)
+        /// </summary>
         [FormerlySerializedAs("ToMenu")]
-        public bool toMenu;
+        [SerializeField] protected bool toMenu;
 
-        public bool ToMenu { get => toMenu; set => toMenu = value; }
-
-
+        /// <summary>
+        /// An object to signify that the game should wait until all dialogue systems (like the UI) have finished then move to the target scene.
+        /// </summary>
         [FormerlySerializedAs("AtEnd")]
-        public ScriptableObject atEnd;
+        [SerializeField] protected ScriptableObject atEnd;
 
-        public ScriptableObject AtEnd { get => atEnd; set => atEnd = value; }
-
-
+        /// <summary>
+        /// Whether to fade the game out of black after the player loads into the target scene.
+        /// </summary>
         [FormerlySerializedAs("OnLoadNoDark")]
-        public bool onLoadNoDark;
+        [SerializeField] protected bool onLoadNoDark;
 
-        public bool OnLoadNoDark { get => onLoadNoDark; set => onLoadNoDark = value; }
-
-
+        /// <summary>
+        /// The name of the objective to force move to before moving to the target scene.
+        /// </summary>
         [FormerlySerializedAs("MoveToObjective")]
-        public string moveToObjective;
+        [SerializeField] protected string moveToObjective;
 
-        public string MoveToObjective { get => moveToObjective; set => moveToObjective = value; }
-
-
+        /// <summary>
+        /// Whether to force move to the next objective available for progression.
+        /// </summary>
         [FormerlySerializedAs("MoveToNextNaturalObjective")]
-        public bool moveToNextNaturalObjective;
+        [SerializeField] protected bool moveToNextNaturalObjective;
 
-        public bool MoveToNextNaturalObjective { get => moveToNextNaturalObjective; set => moveToNextNaturalObjective = value; }
+
+        /// <summary>
+        /// The name of the scene to move to.
+        /// </summary>
+        public virtual string Scene { get => scene; set => scene = value; }
+
+        /// <summary>
+        /// Whether the game should fade to black when moving to the target scene.
+        /// </summary>
+        public virtual bool ToDark { get => toDark; set => toDark = value; }
+
+        /// <summary>
+        /// Whether the scene being moved to is a menu. (Usually the main menu)
+        /// </summary>
+        public virtual bool ToMenu { get => toMenu; set => toMenu = value; }
+
+        /// <summary>
+        /// An object to signify that the game should wait until all dialogue systems (like the UI) have finished then move to the target scene.
+        /// </summary>
+        public virtual ScriptableObject AtEnd { get => atEnd; set => atEnd = value; }
+
+        /// <summary>
+        /// Whether to fade the game out of black after the player loads into the target scene.
+        /// </summary>
+        public virtual bool OnLoadNoDark { get => onLoadNoDark; set => onLoadNoDark = value; }
+
+        /// <summary>
+        /// The name of the objective to force move to before moving to the target scene.
+        /// </summary>
+        public virtual string MoveToObjective { get => moveToObjective; set => moveToObjective = value; }
+
+        /// <summary>
+        /// Whether to force move to the next objective available for progression.
+        /// </summary>
+        public virtual bool MoveToNextNaturalObjective { get => moveToNextNaturalObjective; set => moveToNextNaturalObjective = value; }
     }
 }

@@ -115,7 +115,7 @@ namespace DREditor.Dialogues.Implementation
 
             SetValueWithEvents(inleaving);
 
-            if (coreDialogues[0] is IInstantAbleDialogue instantable && instantable.GetInstant())
+            if (coreDialogues[0] is IInstantAbleDialogue instantable && instantable.IsInstant)
                 EvaluateInstantDialogue(coreActor, coreDialogues, inleaving);
             else
                 StartCoroutine(BeginDialoguePreparations(coreActor, coreDialogues, inleaving));

@@ -29,6 +29,12 @@ namespace DREditor.Dialogues
             yield break;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="animator"></param>
+        /// <param name="animName"></param>
+        /// <returns></returns>
         public static AnimationClip GetAnimationClip(this Animator animator, string animName)
         {
             foreach (AnimationClip ac in animator.runtimeAnimatorController.animationClips)

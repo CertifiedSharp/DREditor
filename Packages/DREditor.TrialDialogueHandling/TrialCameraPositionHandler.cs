@@ -44,8 +44,8 @@ namespace DREditor.TrialDialogueHandling
         /// <param name="dontPan"></param>
         protected virtual void SetCamPosition(Character character, DRTrialCamera trialCamera, TCO trialCameraOverride, bool dontPan)
         {
-            if (trialCameraOverride != null && trialCameraOverride.enabled)
-                trialCamera.ApplyOverrides(trialCameraOverride.height, trialCameraOverride.distance, trialCameraOverride.seatFocus, dontPan);
+            if (trialCameraOverride != null && trialCameraOverride.Enabled)
+                trialCamera.ApplyOverrides(trialCameraOverride.Height, trialCameraOverride.Distance, trialCameraOverride.SeatFocus, dontPan);
             else
                 EvaluateSetCameraPosition(character, trialCamera, dontPan);
         }

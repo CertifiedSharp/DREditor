@@ -250,11 +250,11 @@ namespace DREditor.Editor.Dialogues
             }
             else
             {
-                if (!line.Co.enabled && line.Speaker.TrialPosition < 16)
+                if (!line.Co.Enabled && line.Speaker.TrialPosition < 16)
                     cam.SeatFocus = line.Speaker.TrialPosition;
-                if (line.Co.enabled)
+                if (line.Co.Enabled)
                 {
-                    cam.ApplyOverrides(line.Co.height, line.Co.distance, line.Co.seatFocus, false);
+                    cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, false);
                 }
                 List<string> names = cameraAnimDatabase.GetNames();
                 cam.TriggerAnimation(names[line.camAnimIdx]);

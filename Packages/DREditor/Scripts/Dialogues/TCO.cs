@@ -1,47 +1,68 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
+using UnityEngine;
+
 namespace DREditor.Dialogues
 {
     /// <summary>
     ///
     /// </summary>
     [System.Serializable]
-    public class TCO
+    public class TCO : ITCOData
     {
-        public bool enabled;
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected bool enabled;
 
-        public float seatFocus;
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected float seatFocus;
 
-        public float height;
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected float height;
 
-        public float distance;
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected float distance;
 
 
-        public TCO()
-        {
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool Enabled { get => enabled; set => enabled = value; }
 
-        }
+        /// <inheritdoc/>
+        public virtual float SeatFocus { get => seatFocus; set => seatFocus = value; }
+
+        /// <inheritdoc/>
+        public virtual float Height { get => height; set => height = value; }
+
+        /// <inheritdoc/>
+        public virtual float Distance { get => distance; set => distance = value; }
+
+
+        public TCO() { }
 
         public TCO(float s, float h, float d)
         {
-            seatFocus = s;
-            height = h;
-            distance = d;
+            SeatFocus = s;
+
+            Height = h;
+
+            Distance = d;
         }
 
-        public void Clear()
-        {
-            enabled = false;
-            seatFocus = 0;
-            height = 0;
-            distance = 0;
-        }
 
-        public void SetEnabled(bool enabled) => this.enabled = enabled;
+        public void SetEnabled(bool enabled) => this.Enabled = enabled;
 
-        public void SetSeat(float seatFocus) => this.seatFocus = seatFocus;
+        public void SetSeat(float seatFocus) => this.SeatFocus = seatFocus;
 
-        public void SetHeight(float height) => this.height = height;
+        public void SetHeight(float height) => this.Height = height;
 
-        public void SetDistance(float distance) => this.distance = distance;
+        public void SetDistance(float distance) => this.Distance = distance;
     }
 }

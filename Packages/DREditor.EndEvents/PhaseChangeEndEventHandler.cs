@@ -21,6 +21,7 @@ namespace DREditor.EndEvents
         [SerializeField] protected SceneEvent cleanUpDialogueReader = null;
 
 
+        /// <inheritdoc/>
         public event Action<StartInvestigation> PhaseChanged;
 
 

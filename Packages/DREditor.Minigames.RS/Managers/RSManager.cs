@@ -205,7 +205,7 @@ namespace DREditor.Minigames.RS.Managers
                 if (isLoadingFile.Value)
                     multiPanelManager.Initialize();
 
-                dialogue.InvokeDialogue(ServiceLocator.GetService<IDialogueManager>());
+                dialogue.PlayDialogueUsing(ServiceLocator.GetService<IDialogueManager>());
 
                 yield return new WaitUntil(() => inDialogue.Value);
 

@@ -194,7 +194,7 @@ namespace DREditor.Editor.Dialogues
         {
             if (dia is IInstantAbleDialogue instantableDialogue)
                 using (new EditorGUILayout.HorizontalScope())
-                    instantableDialogue.SetInstant(HandyFields.Option("Is Instant: ", instantableDialogue.GetInstant()));
+                    instantableDialogue.IsInstant = HandyFields.Option("Is Instant: ", instantableDialogue.IsInstant);
         }
 
         protected virtual void EditPanels()

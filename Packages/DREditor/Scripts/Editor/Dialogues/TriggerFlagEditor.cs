@@ -87,7 +87,7 @@ namespace DREditor.Editor.Dialogues
 
         protected virtual void DisplayObjectivePopup()
         {
-            target.SetObjective(EditorGUILayout.Popup(target.Objective, chapter.GetObjectives()));
+            target.Objective = EditorGUILayout.Popup(target.Objective, chapter.GetObjectives());
 
             objective = chapter.Objectives[target.Objective];
 

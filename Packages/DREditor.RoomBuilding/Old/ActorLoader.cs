@@ -17,29 +17,9 @@ namespace DREditor.RoomBuilding.Old
     {
         public static List<ActorData> Save()
         {
-            CharacterDatabase characterDatabase = GetDatabase();
-            
+            List<GameObject> ActorPrefabs = InitActorPrefabs();
 
-            List<GameObject> ActorPrefabs = new();
-            if (ActorPrefabs.Count < characterDatabase.GetActorPrefabCount())
-            {
-                List<GameObject> p = new();
-
-                foreach (Character c in characterDatabase.Characters)
-                {
-                    if (c.ActorPrefab != null)
-                    {
-                        UnityEngine.Debug.Log("Added " + c.ActorPrefab.name);
-
-                        p.Add(c.ActorPrefab);
-                    }
-                }
-
-                ActorPrefabs = p;
-            }
-
-
-            List<ActorData> ActorListIn = new();
+            List <ActorData> ActorListIn = new();
 
             Actor[] x = (Actor[])FindObjectsByType(typeof(Actor));
 
@@ -299,25 +279,7 @@ namespace DREditor.RoomBuilding.Old
 
         public static void UnloadActors(bool inEditor)
         {
-            CharacterDatabase characterDatabase = GetDatabase();
-
-            List<GameObject> ActorPrefabs = new();
-            if (ActorPrefabs.Count < characterDatabase.GetActorPrefabCount())
-            {
-                List<GameObject> p = new();
-
-                foreach (Character c in characterDatabase.Characters)
-                {
-                    if (c.ActorPrefab != null)
-                    {
-                        UnityEngine.Debug.Log("Added " + c.ActorPrefab.name);
-
-                        p.Add(c.ActorPrefab);
-                    }
-                }
-
-                ActorPrefabs = p;
-            }
+            List<GameObject> ActorPrefabs = InitActorPrefabs();
 
             // Add pop up window that says "Are you sure you want to unload actors? this will remove ALL actors in the scene."
             // Destroy current Actor Objects in the scene
@@ -350,34 +312,32 @@ namespace DREditor.RoomBuilding.Old
             }
         }
 
-
-        
-
-    #if UNITY_EDITOR
-        /// <summary>
-        ///
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <returns></returns>
-        public static List<T> FindAssetsByType<T>() where T : UnityEngine.Object
+        static List<GameObject> InitActorPrefabs()
         {
-            List<T> assets = new();
+            List<GameObject> ActorPrefabs = new();
 
-            string[] guids = AssetDatabase.FindAssets(string.Format("t:{0}", typeof(T)));
+            CharacterDatabase characterDatabase = GetDatabase();
 
-            for (int i = 0; i < guids.Length; i++)
+
+            if (ActorPrefabs.Count < characterDatabase.GetActorPrefabCount())
             {
-                string assetPath = AssetDatabase.GUIDToAssetPath(guids[i]);
+                List<GameObject> p = new();
 
-                T asset = AssetDatabase.LoadAssetAtPath<T>(assetPath);
+                foreach (Character c in characterDatabase.Characters)
+                {
+                    if (c.ActorPrefab != null)
+                    {
+                        UnityEngine.Debug.Log("Added " + c.ActorPrefab.name);
 
-                if (asset != null)
-                    assets.Add(asset);
+                        p.Add(c.ActorPrefab);
+                    }
+                }
+
+                ActorPrefabs = p;
             }
 
-            return assets;
+            return ActorPrefabs;
         }
-    #endif
     }
 
 }
