@@ -235,7 +235,7 @@ namespace DREditor.Editor.Dialogues
                     dia.Lines.Add(new T());
         }
 
-        protected readonly InterfaceEditor<IEndEvent> EndEventEditor = new();
+        protected readonly InterfacesEditor<IEndEvent> EndEventEditor = new();
 
         protected bool showEndEvents = true;
 

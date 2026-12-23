@@ -63,15 +63,16 @@ namespace DREditor.Dialogues
 
         public int camAnimIdx;
 
-        public TCO co = null;
 
+        [SelectType]
+        [SerializeReference] protected ITCOData tcoData = null;
 
         public void SetPanelNum(int panelNum) => this.panelNum = panelNum;
 
 
         public int CamAnimIdx { get => camAnimIdx; set => camAnimIdx = value; }
 
-        public TCO Co { get => co; set => co = value; }
+        public ITCOData Co { get => tcoData; set => tcoData = value; }
 
 
         public virtual TrialLine ConvertToLine()
@@ -80,7 +81,7 @@ namespace DREditor.Dialogues
             {
                 CamAnimIdx = camAnimIdx,
 
-                Co = co
+                Co = tcoData
             };
 
             return line;

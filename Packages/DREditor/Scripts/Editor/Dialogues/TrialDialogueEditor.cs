@@ -5,9 +5,11 @@ using DREditor.Cameras;
 using DREditor.Characters;
 using DREditor.Dialogues;
 using DREditor.Editor.Utility;
+using DREditor.EventObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using UnityEditor;
 using UnityEngine;
 
@@ -128,10 +130,10 @@ namespace DREditor.Editor.Dialogues
             }
             else
             {
-                if (!line.Co.Enabled && line.Speaker.TrialPosition < 16)
+                if (line.Co == null && line.Speaker.TrialPosition < 16)
                     cam.SeatFocus = line.Speaker.TrialPosition;
 
-                if (line.Co.Enabled)
+                if (line.Co != null)
                     cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, line.DontPan);
 
                 List<string> names = cameraAnimDatabase.GetNames();
@@ -140,7 +142,7 @@ namespace DREditor.Editor.Dialogues
             }
         }
 
-
+        
         protected virtual void EditTCO()
         {
             if (Lines[i] is not ITrialLine cameraLine)
@@ -148,29 +150,20 @@ namespace DREditor.Editor.Dialogues
 
             using (new EditorGUILayout.VerticalScope())
             {
-                if (cameraLine.Co == null)
-                    return;
-
-                if (cameraLine.Co.Enabled)
-                    tcoEditor.EditTCO(Lines[i].Speaker, EvaluateDontPan(Lines[i]), cameraLine.Co);
-                else if (HandyFields.Button("Add Camera Override"))
+                if (cameraLine.Co != null)
+                    tcoEditor.EditTCO(propLines.GetArrayElementAtIndex(i).FindPropertyRelative("tcoData"), cameraLine.Co);
+                else if (cameraLine.Co == null && HandyFields.Button("Add Camera Override"))
                 {
-                    cameraLine.Co.SetEnabled(true);
+                    float seatFocus = Lines[i].Speaker != null ? Lines[i].Speaker.TrialPosition : 0;
 
-                    cameraLine.Co.SetDistance(8.11f);
+                    float height = Lines[i].Speaker != null ? Lines[i].Speaker.TrialHeight : 0;
 
-                    if (Lines[i].Speaker != null)
-                    {
-                        cameraLine.Co.SetSeat(Lines[i].Speaker.TrialPosition);
+                    float distance = 8.11f;
 
-                        cameraLine.Co.SetHeight(Lines[i].Speaker.TrialHeight);
-                    }
+                    cameraLine.Co = new TCO(seatFocus, height, distance);
                 }
             }
         }
-
-        protected virtual bool EvaluateDontPan(LineBase line) => line is Line castedLine && castedLine.DontPan;
-
 
         protected override bool SkipDisplayingText() => base.SkipDisplayingText() && !displayText;
     }
@@ -200,31 +193,49 @@ namespace DREditor.Editor.Dialogues
         protected TCO coDebug;
         protected Character debugSpeaker = null;
         protected int SpeakerNumber = 0;
-
+        protected SerializedObject serializedObject;
         protected CharacterDatabase speakers = null;
         protected virtual void DebugApplyTCOToChar()
         {
             if (!applytcoDebug && GUILayout.Button("Apply TCO to All of a Character", GUILayout.Width(200)))
                 applytcoDebug = true;
 
-            if (applytcoDebug)
+            if (!applytcoDebug)
+                return;
+
+            if (GUILayout.Button("Exit", GUILayout.MaxWidth(50)))
+                applytcoDebug = false;
+
+            if (!DatabaseUtility.InitializeDatabase(speakers, out speakers))
+                return;
+
+            var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
+            SpeakerNumber = EditorGUILayout.IntPopup(
+                SpeakerNumber, prependedArray, ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130));
+            debugSpeaker = SpeakerNumber == -1 ? null : speakers.Characters[SpeakerNumber];
+
+            serializedObject ??= new(dia);
+
+            coDebug ??= new TCO();
+
+            if (dia.GetLines<LineBase>()[0] is not ITrialLine cameraLine)
+                return;
+
+            if (cameraLine.Co != null)
+                tcoEditor.EditTCO(serializedObject.FindProperty("lines").GetArrayElementAtIndex(0).FindPropertyRelative("tcoData"), cameraLine.Co);
+            else if (HandyFields.Button("Add Camera Override"))
             {
-                if (GUILayout.Button("Exit", GUILayout.MaxWidth(50)))
-                    applytcoDebug = false;
+                float seatFocus = debugSpeaker != null ? debugSpeaker.TrialPosition : 0;
 
-                if (!DatabaseUtility.InitializeDatabase(speakers, out speakers))
-                    return;
+                float height = debugSpeaker != null ? debugSpeaker.TrialHeight : 0;
 
-                var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
-                SpeakerNumber = EditorGUILayout.IntPopup(
-                    SpeakerNumber, prependedArray, ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130));
-                debugSpeaker = SpeakerNumber == -1 ? null : speakers.Characters[SpeakerNumber];
-                coDebug ??= new TCO();
-                coDebug.SetEnabled(true);
-                tcoEditor.EditTCO(null, false, coDebug);
-                if (GUILayout.Button("Apply", GUILayout.MaxWidth(50)))
-                    DebugSetTCOToChar();
+                float distance = 8.11f;
+
+                cameraLine.Co = new TCO(seatFocus, height, distance);
             }
+
+            if (GUILayout.Button("Apply", GUILayout.MaxWidth(50)))
+                DebugSetTCOToChar();
         }
         protected virtual void DebugSetTCOToChar()
         {
@@ -265,80 +276,37 @@ namespace DREditor.Editor.Dialogues
     }
 
     #region Trial Camera Overrides
+    [System.Serializable]
     public class TCOEditor
     {
-        readonly float tcoMinWidth = 200;
-
         TCODatabase presetbase;
 
         int presetNum = 0;
 
         string presetName;
-        TCO o;
-        bool dontPan;
-        Character speaker;
-        public void EditTCO(Character speaker, bool dontPan, TCO o)
+
+        protected ITCOData o;
+
+        protected readonly InterfaceEditor<ITCOData> TCOInterfaceEditor = new();
+
+        public void EditTCO(SerializedProperty tcoProp,  ITCOData o)
         {
             this.o = o;
 
-            this.dontPan = dontPan;
-
-            this.speaker = speaker;
-
-            RemoveTCOButton();
-
             using (new EditorGUILayout.HorizontalScope())
             {
-                DisplayTCO();
+                TCOInterfaceEditor.DisplayInterfaceInstance(tcoProp);
 
-                DisplayTCOPresets();
+                DisplayTCOPresets(tcoProp);
+
+                if (GUILayout.Button("X", GUILayout.Width(20)))
+                    tcoProp.managedReferenceValue = null;
             }
         }
 
 
-        protected virtual void RemoveTCOButton()
-        {
-            if (GUILayout.Button("X", GUILayout.Width(20)))
-                o = null;
-        }
 
-        protected virtual void DisplayTCO()
-        {
-            using (new GUILayout.VerticalScope("Box", GUILayout.MinWidth(120)))
-            {
-                using (new EditorGUILayout.HorizontalScope(GUILayout.MinWidth(tcoMinWidth)))
-                {
-                    if (speaker == null || !dontPan)
-                    {
-                        o.SetSeat(HandyFields.FloatField("SeatFocus: ", o.SeatFocus, 30));
-                        if (speaker != null && GUILayout.Button("Use Char", GUILayout.Width(100)))
-                        {
-                            o.SetSeat(speaker.TrialPosition);
-                        }
-                    }
-                    else if (o.SeatFocus != 0)
-                        o.SetSeat(0);
-                }
-                using (new EditorGUILayout.HorizontalScope(GUILayout.MinWidth(tcoMinWidth)))
-                {
-                    o.SetDistance(HandyFields.FloatField("Distance: ", o.Distance, 30));
-                    if (GUILayout.Button("Use Default", GUILayout.Width(100)))
-                    {
-                        o.SetDistance(8.11f);
-                    }
-                }
-                using (new EditorGUILayout.HorizontalScope(GUILayout.MinWidth(tcoMinWidth)))
-                {
-                    o.SetHeight(HandyFields.FloatField("Height: ", o.Height, 30));
-                    if (speaker != null && GUILayout.Button("Use Char", GUILayout.Width(100)))
-                    {
-                        o.SetHeight(speaker.TrialHeight);
-                    }
-                }
-            }
-        }
-
-        protected virtual void DisplayTCOPresets()
+        protected virtual void DisplayTCOPresets(SerializedProperty tcoProp)
         {
             using (new GUILayout.VerticalScope("Box"))
             {
@@ -349,39 +317,34 @@ namespace DREditor.Editor.Dialogues
                     presetbase = HandyFields.UnityField(presetbase, 170, 20);
                 }
 
-                if (presetbase != null)
+                if (presetbase == null)
+                    return;
+
+                if (presetbase.Presets.Count != 0)
                 {
-                    if (presetbase.Presets.Count != 0)
-                    {
-                        presetNum = EditorGUILayout.IntPopup(presetNum, 
-                            presetbase.Presets.Select(preset => preset.PresetName).ToArray(), 
-                            presetbase.Presets.GetInts());
+                    presetNum = EditorGUILayout.IntPopup(presetNum,
+                        presetbase.Presets.Select(preset => preset.PresetName).ToArray(),
+                        presetbase.Presets.GetInts());
 
-                        if (GUILayout.Button("Apply"))
-                        {
-                            if (presetbase.Presets[presetNum].Preset is TCO validPreset)
-                                o = validPreset;
-                            //o.SetSeat(preset.SeatFocus);
-                            //o.SetDistance(preset.Distance);
-                            //o.SetHeight(preset.Height);
-                        }
-                    }
-
-                    using (new GUILayout.HorizontalScope())
-                    {
-                        GUILayout.Label("New Preset Name:", GUILayout.MaxWidth(125));
-                        presetName = EditorGUILayout.TextField(presetName);
-                    }
-
-                    if (GUILayout.Button("Create New Preset", GUILayout.MaxWidth(150)))
-                    {
-                        presetbase.Presets.Add(new TCOPreset(presetName, new TCO(o.SeatFocus, o.Height, o.Distance)));
-                    }
+                    if (GUILayout.Button("Apply") && presetbase.Presets[presetNum].Preset is TCO validPreset)
+                        tcoProp.managedReferenceValue = validPreset;
                 }
+
+                using (new GUILayout.HorizontalScope())
+                {
+                    GUILayout.Label("New Preset Name:", GUILayout.MaxWidth(125));
+
+                    presetName = EditorGUILayout.TextField(presetName);
+                }
+
+                if (GUILayout.Button("Create New Preset", GUILayout.MaxWidth(150)))
+                    presetbase.Presets.Add(new TCOPreset(presetName, o));
             }
         }
-    }
 
-#endregion
+
+    }
+    
+    #endregion
 }
 #endif

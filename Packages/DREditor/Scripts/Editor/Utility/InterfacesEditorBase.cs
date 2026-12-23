@@ -5,7 +5,7 @@ namespace DREditor.Editor.Utility
     /// <summary>
     ///
     /// </summary>
-    public class InterfaceEditorBase
+    public class InterfacesEditorBase
     {
         /// <summary>
         ///

@@ -12,7 +12,7 @@ namespace DREditor.Editor.Characters
     [CustomEditor(typeof(Student))]
     public class StudentEditor : UnityEditor.Editor
     {
-        protected readonly InterfaceEditor<ICharacterData> characterDataEditor = new();
+        protected readonly InterfacesEditor<ICharacterData> characterDataEditor = new();
 
         protected bool CharacterDataFoldout = false;
         protected int characterDataIndex;

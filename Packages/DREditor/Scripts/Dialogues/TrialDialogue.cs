@@ -12,6 +12,8 @@ namespace DREditor.Dialogues
         public int skip = 0;
 
         public int Skip { get => skip; set => skip = value; }
+
+        
     }
 
     public interface ITrialSequenceSkippable
@@ -37,8 +39,11 @@ namespace DREditor.Dialogues
         public bool Edit { get => edit; set => edit = value; }
         public TCO co = null;//*
 
+        [SelectType]
+        [SerializeReference] protected ITCOData tcoData = null;
+
         public int CamAnimIdx { get => camAnimIdx; set => camAnimIdx = value; }
 
-        public TCO Co { get => co; set => co = value; }
+        public ITCOData Co { get => tcoData; set => tcoData = value; }
     }
 }

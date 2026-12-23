@@ -9,7 +9,7 @@ namespace DREditor.Editor.Dialogues
     /// <summary>
     ///
     /// </summary>
-    public class DialogueEventEditor : InterfaceEditor<IDialogueEvent>
+    public class DialogueEventEditor : InterfacesEditor<IDialogueEvent>
     {
         public DialogueEventEditor() : base() { }
 

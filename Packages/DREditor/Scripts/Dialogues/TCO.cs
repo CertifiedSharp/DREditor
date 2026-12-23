@@ -12,11 +12,6 @@ namespace DREditor.Dialogues
         /// <summary>
         /// 
         /// </summary>
-        [SerializeField] protected bool enabled;
-
-        /// <summary>
-        /// 
-        /// </summary>
         [SerializeField] protected float seatFocus;
 
         /// <summary>
@@ -29,11 +24,6 @@ namespace DREditor.Dialogues
         /// </summary>
         [SerializeField] protected float distance;
 
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public virtual bool Enabled { get => enabled; set => enabled = value; }
 
         /// <inheritdoc/>
         public virtual float SeatFocus { get => seatFocus; set => seatFocus = value; }
@@ -55,14 +45,5 @@ namespace DREditor.Dialogues
 
             Distance = d;
         }
-
-
-        public void SetEnabled(bool enabled) => this.Enabled = enabled;
-
-        public void SetSeat(float seatFocus) => this.SeatFocus = seatFocus;
-
-        public void SetHeight(float height) => this.Height = height;
-
-        public void SetDistance(float distance) => this.Distance = distance;
     }
 }

@@ -15,6 +15,6 @@ namespace DREditor.Dialogues
         /// <summary>
         /// The trial camera override data held by this line.
         /// </summary>
-        TCO Co { get; set; }
+        ITCOData Co { get; set; }
     }
 }

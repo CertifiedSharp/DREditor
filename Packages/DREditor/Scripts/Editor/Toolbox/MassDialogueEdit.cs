@@ -35,7 +35,7 @@ namespace DREditor.Editor.Toolbox
         /// <summary>
         /// 
         /// </summary>
-        protected readonly InterfaceEditor<IEndEvent> EndEventEditor = new();
+        protected readonly InterfacesEditor<IEndEvent> EndEventEditor = new();
 
 
         /// <summary>

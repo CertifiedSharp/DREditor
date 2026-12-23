@@ -39,7 +39,7 @@ namespace DREditor.Editor.Utility
         /// <summary>
         /// 
         /// </summary>
-        protected InterfaceEditor<T> editor;
+        protected InterfacesEditor<T> editor;
 
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace DREditor.Editor.Utility
 
             cache = parentEditor as INestedEditorCacheable;
 
-            eventIndex = GetFirstParameter<InterfaceEditorBase>().currentlyDisplayedEventIndex;
+            eventIndex = GetFirstParameter<InterfacesEditorBase>().currentlyDisplayedEventIndex;
 
             nestedProp = serializedProperty.GetArrayElementAtIndex(eventIndex).FindPropertyRelative(TargetFieldName);
         }
@@ -114,14 +114,14 @@ namespace DREditor.Editor.Utility
         /// 
         /// </summary>
         /// <returns></returns>
-        protected virtual InterfaceEditor<T> CreateNestedEditor()
+        protected virtual InterfacesEditor<T> CreateNestedEditor()
         {
             if (!cache.VisibilityCaches.TryGetValue(baseTarget, out bool isVisible))
                 isVisible = true;
 
             cache.IndexCaches.TryGetValue(baseTarget, out int index);
 
-            return new InterfaceEditor<T>(parentEditor, Instances, isVisible, index);
+            return new InterfacesEditor<T>(parentEditor, Instances, isVisible, index);
         }
 
         /// <summary>

@@ -190,6 +190,7 @@ namespace DREditor.Editor.Dialogues
                             using (new EditorGUILayout.VerticalScope(GUILayout.Width(170)))
                             {
                                 EditPanelSpeaker(p);
+
                                 EditPanelCamAnim(p);
 
                                 p.SetPanelNum(HandyFields.IntField("Panel Num: ", p.panelNum, 50));
@@ -198,7 +199,12 @@ namespace DREditor.Editor.Dialogues
 
                         }
 
-                        tcoEditor.EditTCO(p.Speaker, false, p.co);
+                        var multipanelTCO = propLines.GetArrayElementAtIndex(i)
+                            .FindPropertyRelative("multiPanels")
+                            .GetArrayElementAtIndex(x)
+                            .FindPropertyRelative("tcoData");
+
+                        tcoEditor.EditTCO(multipanelTCO, p.Co);
 
                         GUILayout.Space(5);
                         if (GUILayout.Button("Remove Panel", GUILayout.Width(170)))
@@ -250,9 +256,9 @@ namespace DREditor.Editor.Dialogues
             }
             else
             {
-                if (!line.Co.Enabled && line.Speaker.TrialPosition < 16)
+                if (line.Co == null && line.Speaker.TrialPosition < 16)
                     cam.SeatFocus = line.Speaker.TrialPosition;
-                if (line.Co.Enabled)
+                if (line.Co != null)
                 {
                     cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, false);
                 }

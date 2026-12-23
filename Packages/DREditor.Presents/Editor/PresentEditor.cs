@@ -48,7 +48,7 @@ namespace DREditor.Presents.Editor
         /// <summary>
         ///
         /// </summary>
-        protected InterfaceEditor<IPresentData> presentDataEditor;
+        protected InterfacesEditor<IPresentData> presentDataEditor;
 
 
         /// <summary>
