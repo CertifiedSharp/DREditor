@@ -72,15 +72,6 @@ namespace DREditor.Editor.Toolbox
             return true;
         }
 
-        protected override T CreateNewDialogue<T>()
-        {
-            T currentDialogue = base.CreateNewDialogue<T>();
-
-            currentDialogue.SetSpeakers(database);
-
-            return currentDialogue;
-        }
-
         protected override void InitializeImport()
         {
             bytesRead = 0;
@@ -200,17 +191,17 @@ namespace DREditor.Editor.Toolbox
             where T : DialogueCore where T2 : Line, new()
         {
             // Trim whitespaces to ensure that there are none before or after the line break character
-            dialogueLine.SetText(lastLine.Text.Trim() + "\n" + line.Trim());
+            dialogueLine.Text = lastLine.Text.Trim() + "\n" + line.Trim();
 
-            dialogueLine.SetSpeakerNum(lastLine.SpeakerNumber);
+            dialogueLine.SpeakerNumber = lastLine.SpeakerNumber;
 
-            dialogueLine.SetSpeaker(lastLine.Speaker);
+            dialogueLine.Speaker = lastLine.Speaker;
 
-            dialogueLine.SetAliasNumber(lastLine.AliasNumber);
+            dialogueLine.AliasNumber = lastLine.AliasNumber;
 
             List<T2> normalizedLines = BreakLine(dialogueLine);
 
-            lastLine.SetText(normalizedLines[0].Text);
+            lastLine.Text = normalizedLines[0].Text;
 
             normalizedLines.RemoveAt(0);
 
@@ -301,25 +292,21 @@ namespace DREditor.Editor.Toolbox
         }
 
         protected virtual T CreateBreakLine<T>(T lineInfo, string text, int aliasIndex = -1)
-            where T : Line, new()
-        {
-            T currentLine = new();
+            where T : Line, new() =>
+            new()
+            {
+                Speaker = lineInfo.Speaker,
 
-            currentLine.SetSpeaker(lineInfo.Speaker);
+                SpeakerNumber = lineInfo.SpeakerNumber,
 
-            currentLine.SetSpeakerNum(lineInfo.SpeakerNumber);
+                Text = text,
 
-            currentLine.SetText(text);
+                Expression = lineInfo.Expression,
 
-            currentLine.SetExpression(lineInfo.Expression);
+                ExpressionNumber = lineInfo.ExpressionNumber,
 
-            currentLine.SetExpressionNum(lineInfo.ExpressionNumber);
-
-            if (aliasIndex != -1)
-                currentLine.SetAliasNumber(aliasIndex);
-
-            return currentLine;
-        }
+                AliasNumber = aliasIndex != -1 ? aliasIndex : 0
+            };
 
 
         protected override void OnImportComplete()

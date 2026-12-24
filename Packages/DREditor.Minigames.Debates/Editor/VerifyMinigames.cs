@@ -85,7 +85,7 @@ namespace DREditor.Minigames.Debates.Editor
         {
             if (currentLine.Speaker.Expressions.Contains(currentLine.Expression))
             {
-                currentLine.SetExpressionNum(currentLine.Speaker.Expressions.IndexOf(currentLine.Expression) + 1);
+                currentLine.ExpressionNumber = currentLine.Speaker.Expressions.IndexOf(currentLine.Expression) + 1;
 
                 UnityEngine.Debug.Log("By Expression, Changed " + dia.name + "'s Line " + lineIndex + " " +
                         currentLine.Speaker.FirstName + "'s expression number for " + currentLine.Expression.Name);
@@ -111,7 +111,7 @@ namespace DREditor.Minigames.Debates.Editor
         {
             Expression expression = currentLine.Speaker.Expressions.FirstOrDefault(expression => expression.Name == currentLine.Expression.Name);
 
-            currentLine.SetExpressionNum(currentLine.Speaker.Expressions.IndexOf(expression) + 1);
+            currentLine.ExpressionNumber = currentLine.Speaker.Expressions.IndexOf(expression) + 1;
 
             UnityEngine.Debug.Log("By Name, Changed: " + dia.name + "'s Line " + lineIndex +
                 " " + currentLine.Speaker.FirstName + "'s expression number for " + expression.Name);

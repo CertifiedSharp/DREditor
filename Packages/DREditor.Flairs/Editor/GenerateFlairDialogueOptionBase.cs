@@ -101,7 +101,7 @@ namespace DREditor.Flairs.Editor
                 "Testing: " + character.FirstName + " " + flairName);
 
             if (flair is IDialogueEvent dialogueEvent)
-                line.DiaEvents.Add(dialogueEvent);
+                line.DialogueEvents.Add(dialogueEvent);
             else
                 UnityEngine.Debug.LogWarning($"ALERT: The sent flair event was not also inheriting {nameof(IDialogueEvent)}!");
 

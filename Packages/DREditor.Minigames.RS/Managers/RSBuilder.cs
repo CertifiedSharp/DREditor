@@ -240,7 +240,7 @@ namespace DREditor.Minigames.RS.Managers
         /// <returns></returns>
         protected virtual bool AssignedMultiPanelNums(IMultiPanelHolder panelHolder)
         {
-            var multiPanels = panelHolder.GetMultiPanels();
+            var multiPanels = panelHolder.MultiPanels;
 
             if (multiPanels == null)
                 return false;
@@ -257,7 +257,7 @@ namespace DREditor.Minigames.RS.Managers
                     int autoPanelNum = assignedPanelNumbers[index];
 
                     if (autoPanelNum != -1)
-                        panel.SetPanelNum(autoPanelNum);
+                        panel.PanelNumber = autoPanelNum;
                 }
             }
 
@@ -276,7 +276,7 @@ namespace DREditor.Minigames.RS.Managers
             ImportSpeaker(foundChars, panel, panel);
 
             if (panel is IMultiPanelHolder panelHolder)
-                foreach (var multiPanel in panelHolder.GetMultiPanels())
+                foreach (var multiPanel in panelHolder.MultiPanels)
                     ImportSpeaker(foundChars, panel, multiPanel);
         }
 

@@ -32,7 +32,7 @@ namespace DREditor.Dialogues
         /// The dialogue to immediately start after the phase change process has completed.
         /// </summary>
         [FormerlySerializedAs("NewDialogue")]
-        [SerializeField] protected Dialogue newDialogue;
+        [SerializeField] protected DialogueCore newDialogue;
 
 
         /// <summary>
@@ -48,6 +48,6 @@ namespace DREditor.Dialogues
         /// <summary>
         /// The dialogue to immediately start after the phase change process has completed.
         /// </summary>
-        public virtual Dialogue NewDialogue { get => newDialogue; set => newDialogue = value; }
+        public virtual DialogueCore NewDialogue { get => newDialogue; set => newDialogue = value; }
     }
 }

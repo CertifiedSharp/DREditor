@@ -36,7 +36,7 @@ namespace DREditor.Editor.Dialogues
 
         protected DialogueCore dia;
 
-
+        protected CharacterDatabase speakers;
         
 
         public virtual void Initialize(DialogueCore dia, SerializedObject serializedObject = null, UnityEditor.Editor parentEditor = null,
@@ -51,6 +51,9 @@ namespace DREditor.Editor.Dialogues
             Lines = lines ?? dia.GetLines<T>();
 
             propLines = serializedObject != null ? linesProperty ?? serializedObject.FindProperty("lines") : null;
+
+            if (speakers == null)
+                speakers = DatabaseUtility.LoadDatabase<CharacterDatabase>();
         }
 
         public override void DrawHoverSprite() => expressionColumnEditor.DrawHoveredSprite();

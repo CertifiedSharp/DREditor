@@ -116,7 +116,7 @@ namespace DREditor.Minigames.RS.Editor
 
             AutoAssignPanels();
 
-            MultiPanelEditorUtility.PanelCharacters(ref builder.assignedPanelNumbers, ref builder.panelCharacterNumbers, builder);
+            PanelCharacters(ref builder.assignedPanelNumbers, ref builder.panelCharacterNumbers, builder);
 
             AdditionalPanelsButton();
         }
@@ -218,14 +218,14 @@ namespace DREditor.Minigames.RS.Editor
         /// <returns></returns>
         protected virtual bool AddMultiPanel(RSPanel panel, int characterNumber)
         {
-            var multiPanel = new MultiPanel
+            MultiPanel multiPanel = new()
             {
-                CamAnimIdx = panel.CamAnimIdx
+                CamAnimIdx = panel.CamAnimIdx,
+
+                SpeakerNumber = characterNumber
             };
 
-            multiPanel.SetSpeakerNum(characterNumber);
-
-            panel.multiPanels.Add(multiPanel);
+            panel.MultiPanels.Add(multiPanel);
 
             return characterNumber == panel.SpeakerNumber;
         }
@@ -389,6 +389,60 @@ namespace DREditor.Minigames.RS.Editor
                 responsePanelEditor.EditLine(i);
 
             EditResponsePanel = EditPanelMode;
+
+            GUILayout.Space(guiSpacing);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="panelNumbers"></param>
+        /// <param name="characterNumbers"></param>
+        /// <param name="dialogue"></param>
+        protected virtual void PanelCharacters(ref List<int> panelNumbers, ref List<int> characterNumbers, DialogueCore dialogue)
+        {
+            int intFieldWidth = 50;
+
+            float guiSpacing = 10;
+
+            if (HandyFields.Button("Add Panel Character"))
+            {
+                panelNumbers.Add(panelNumbers.Count);
+
+                characterNumbers.Add(-1);
+            }
+
+            using (new GUILayout.VerticalScope("Box", GUILayout.Width(170)))
+            {
+                for (int i = 0; i < panelNumbers.Count && i < characterNumbers.Count; i++)
+                {
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        panelNumbers[i] = HandyFields.IntField("", panelNumbers[i], intFieldWidth);
+
+                        EditorGUILayout.LabelField(": ", GUILayout.MaxWidth(intFieldWidth));
+
+                        var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
+
+                        characterNumbers[i] = EditorGUILayout.IntPopup(characterNumbers[i], prependedArray,
+                            ContainerUtil.Iota(prependedArray.Length, -1),
+                            GUILayout.Width(130));
+
+                        GUILayout.Space(guiSpacing);
+
+                        if (HandyFields.Button("x"))
+                        {
+                            panelNumbers.RemoveAt(i);
+
+                            characterNumbers.RemoveAt(i);
+
+                            return;
+                        }
+                    }
+
+                    GUILayout.Space(guiSpacing);
+                }
+            }
 
             GUILayout.Space(guiSpacing);
         }

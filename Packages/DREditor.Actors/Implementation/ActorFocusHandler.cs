@@ -181,7 +181,7 @@ namespace DREditor.Actors.Implementation
         /// <param name="currentLine"></param>
         protected virtual IEnumerator InvokeCameraDialogueEvent<T>(Line currentLine)
         {
-            var cameraEvents = currentLine.DiaEvents.Where(dialogueEvent => dialogueEvent.GetType() == typeof(T));
+            var cameraEvents = currentLine.DialogueEvents.Where(dialogueEvent => dialogueEvent.GetType() == typeof(T));
 
             if (cameraEvents.Count() > 0 && !inFastForwardMode.Value)
             {

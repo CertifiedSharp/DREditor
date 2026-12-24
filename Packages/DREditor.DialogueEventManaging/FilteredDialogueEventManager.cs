@@ -73,7 +73,7 @@ namespace DREditor.DialogueEventManaging
         protected virtual void TriggerDialogueLineEvents(Line currentLine)
         {
             // Because custom events can be called first/handled/called separately, the game needs to filter them out.
-            var events = currentLine.DiaEvents.Where(dialogueEvent => EventShouldBeTriggered(dialogueEvent));
+            var events = currentLine.DialogueEvents.Where(dialogueEvent => EventShouldBeTriggered(dialogueEvent));
 
             TriggerDialogueEvents(events);
 

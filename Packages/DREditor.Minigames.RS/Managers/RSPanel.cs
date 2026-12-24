@@ -3,6 +3,7 @@ using DREditor.Dialogues;
 using DREditor.Minigames.Debates;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace DREditor.Minigames.RS.Managers
 {
@@ -15,25 +16,26 @@ namespace DREditor.Minigames.RS.Managers
         /// <summary>
         ///
         /// </summary>
-        public bool showEditorPanels = false;
+        [SerializeField] protected bool showEditorPanels = false;
 
         /// <summary>
         ///
         /// </summary>
-        public int panelNum = 0;
+        [SerializeField] protected int panelNum = 0;
 
         /// <summary>
-        ///
+        /// 
         /// </summary>
-        public List<MultiPanel> multiPanels = new();
-
-
-        public bool ShowEditorPanels { get => showEditorPanels; set => showEditorPanels = value; }
-
-        public int PanelNumber { get => panelNum; set => panelNum = value; }
+        [SerializeField] protected List<MultiPanel> multiPanels = new();
 
 
         /// <inheritdoc/>
-        public virtual List<MultiPanel> GetMultiPanels() => multiPanels;
+        public bool ShowEditorPanels { get => showEditorPanels; set => showEditorPanels = value; }
+
+        /// <inheritdoc/>
+        public int PanelNumber { get => panelNum; set => panelNum = value; }
+
+        /// <inheritdoc/>
+        public List<MultiPanel> MultiPanels => multiPanels;
     }
 }

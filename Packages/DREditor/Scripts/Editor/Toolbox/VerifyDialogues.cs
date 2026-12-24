@@ -128,7 +128,7 @@ namespace DREditor.Editor.Toolbox
         {
             if (currentLine.Speaker.Expressions.Contains(currentLine.Expression))
             {
-                currentLine.SetExpressionNum(currentLine.Speaker.Expressions.IndexOf(currentLine.Expression) + 1);
+                currentLine.ExpressionNumber = currentLine.Speaker.Expressions.IndexOf(currentLine.Expression) + 1;
 
                 Debug.Log("By Expression Changed " + dia.name + "'s Line " + i + " " +
                         currentLine.Speaker.FirstName + "'s  expression number for " + currentLine.Expression.Name);
@@ -147,7 +147,7 @@ namespace DREditor.Editor.Toolbox
             {
                 if (e.Name == currentLine.Expression.Name)
                 {
-                    currentLine.SetExpressionNum(currentLine.Speaker.Expressions.IndexOf(e) + 1);
+                    currentLine.ExpressionNumber = currentLine.Speaker.Expressions.IndexOf(e) + 1;
 
                     Debug.Log("By Name Changed " + dia.name + "'s Line " + i + " " +
                         currentLine.Speaker.FirstName + "'s expression number for " + e.Name);
@@ -252,7 +252,7 @@ namespace DREditor.Editor.Toolbox
                 {
                     Line currentLine = dia.Lines[x];
 
-                    var vid = currentLine.DiaEvents.Where(n => n.GetType() == typeof(LastActorSprite));
+                    var vid = currentLine.DialogueEvents.Where(n => n.GetType() == typeof(LastActorSprite));
                     if (vid.Count() > 0)
                     {
                         LastActorSprite v = (LastActorSprite)vid.ElementAt(0);
@@ -284,7 +284,7 @@ namespace DREditor.Editor.Toolbox
                 {
                     Line currentLine = dia.Lines[x];
 
-                    var vid = currentLine.DiaEvents.Where(n => n.GetType() == typeof(VideoDisplay));
+                    var vid = currentLine.DialogueEvents.Where(n => n.GetType() == typeof(VideoDisplay));
                     if (vid.Count() > 0)
                     {
                         VideoDisplay v = (VideoDisplay)vid.ElementAt(0);

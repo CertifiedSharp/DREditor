@@ -65,7 +65,7 @@ namespace DREditor.Editor.Toolbox
                 {
                     Line currentLine = dia.Lines[x];
 
-                    if (currentLine.DiaEvents.Count > 0 && currentLine.DiaEvents[0] is VideoDisplay d && d != null)
+                    if (currentLine.DialogueEvents.Count > 0 && currentLine.DialogueEvents[0] is VideoDisplay d && d != null)
                     {
                         if (d.mainClip != null)
                         {
@@ -173,7 +173,7 @@ namespace DREditor.Editor.Toolbox
 
                 if (currentLine != null)
                 {
-                    var list = currentLine.DiaEvents.OfType<CGDisplay>().ToList();
+                    var list = currentLine.DialogueEvents.OfType<CGDisplay>().ToList();
 
                     if (list.Count > 0 && list[0] is CGDisplay display && display != null)
                         inCG = display.CG != null;

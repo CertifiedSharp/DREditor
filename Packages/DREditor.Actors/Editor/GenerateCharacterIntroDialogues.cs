@@ -184,9 +184,7 @@ namespace DREditor.Actors.Editor
         {
             Line introLine = new();
 
-            introLine.SetSpeakerNum(-1);
-
-            introLine.DiaEvents.Add(new CharIntro(character.FirstName));
+            introLine.DialogueEvents.Add(new CharIntro(character.FirstName));
 
             introLine.ShowDiaEvents = true;
 

@@ -57,7 +57,7 @@ namespace DREditor.Editor.Dialogues
             {
                 Line currentLine = dia.Lines[i];
 
-                var dialogueEvent = currentLine.DiaEvents.Where(IsCustomEvent);
+                var dialogueEvent = currentLine.DialogueEvents.Where(IsCustomEvent);
 
                 foreach (CustomEvent ev in dialogueEvent.Cast<CustomEvent>())
                 {

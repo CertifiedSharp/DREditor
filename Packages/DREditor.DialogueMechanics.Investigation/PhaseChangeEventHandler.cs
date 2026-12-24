@@ -167,7 +167,10 @@ namespace DREditor.DialogueMechanics.Investigation
 
             PostPhaseChange.Raise();
 
-            PlayDialogueOnPhaseChanged(phaseData.NewDialogue);
+            if (phaseData.NewDialogue.IsValid(out DialogueBase<Line> result))
+                PlayDialogueOnPhaseChanged(result);
+            else
+                UnityEngine.Debug.LogError("ALERT: The Phase Change New Dialogue is not assignable from type DialogueBase<Line>!");
 
             yield break;
         }
@@ -205,7 +208,7 @@ namespace DREditor.DialogueMechanics.Investigation
         ///
         /// </summary>
         /// <param name="dialogue"></param>
-        protected virtual void PlayDialogueOnPhaseChanged(Dialogue dialogue)
+        protected virtual void PlayDialogueOnPhaseChanged(DialogueBase<Line> dialogue)
         {
             if (dialogue != null)
                 ServiceLocator.GetService<IDialogueManager>().StartDialogue(null, dialogue);

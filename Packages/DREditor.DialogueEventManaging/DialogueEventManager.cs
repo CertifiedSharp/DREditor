@@ -28,7 +28,7 @@ namespace DREditor.DialogueEventManaging
         /// <param name="currentLine"></param>
         protected virtual void TriggerAllDialogueEventsOfType<T>(Line currentLine) where T : IDialogueEvent
         {
-            var events = currentLine.DiaEvents.Where(dialogueEvent => dialogueEvent.GetType() == typeof(T));
+            var events = currentLine.DialogueEvents.Where(dialogueEvent => dialogueEvent.GetType() == typeof(T));
 
             if (events.Count() > 0)
                 foreach (IDialogueEvent dialogueEvent in events)

@@ -61,13 +61,13 @@ namespace DREditor.Editor.Dialogues
 
             if (target.NextDialogue != null)
             {
-                string[] nextDialogueTexts = new string[target.NextDialogue.Lines.Count];
+                string[] nextDialogueTexts = new string[target.NextDialogue.LineCount];
 
-                int[] optValues = new int[target.NextDialogue.Lines.Count];
+                int[] optValues = new int[target.NextDialogue.LineCount];
 
-                for (int j = 0; j < target.NextDialogue.Lines.Count; j++)
+                for (int j = 0; j < target.NextDialogue.LineCount; j++)
                 {
-                    nextDialogueTexts[j] = target.NextDialogue.Lines[j].Text;
+                    nextDialogueTexts[j] = target.NextDialogue.GetLine(j).Text;
 
                     optValues[j] = linePopupIndex;
 

@@ -47,12 +47,12 @@ namespace DREditor.Editor.Toolbox
             if (endCG)
             {
                 endCG = false;
-                l.DiaEvents.Add(new CGDisplay());
+                l.DialogueEvents.Add(new CGDisplay());
             }
             if (endMiniCG)
             {
                 endMiniCG = false;
-                l.DiaEvents.Add(new ShowItem());
+                l.DialogueEvents.Add(new ShowItem());
             }
             if (cg)
             {
@@ -69,7 +69,7 @@ namespace DREditor.Editor.Toolbox
                 }
                 if (s != null)
                 {
-                    l.DiaEvents.Add(new CGDisplay(s));
+                    l.DialogueEvents.Add(new CGDisplay(s));
                     Debug.Log("Added " + cgName);
 
                 }
@@ -94,7 +94,7 @@ namespace DREditor.Editor.Toolbox
 
                 if (s != null)
                 {
-                    l.DiaEvents.Add(new ShowItem(s));
+                    l.DialogueEvents.Add(new ShowItem(s));
                     Debug.Log("Added " + cgName);
                 }
                 else

@@ -39,7 +39,7 @@ namespace DREditor.Triggers
 
             if (dialogues[0] != null)
             {
-                GameObject tryActor = GameObject.Find(dialogues[0].Lines[0].Speaker.FirstName);
+                GameObject tryActor = GameObject.Find(dialogues[0].GetLine(0).Speaker.FirstName);
 
                 SelectableObject actor = null;
 

@@ -22,7 +22,7 @@ namespace DREditor.Minigames.Debates.Editor
             base.DisplayLowerLine();
 
             if (Lines[i] is IMultiPanelHolder panel)
-                panel.ShowEditorPanels = multiPanelEditor.EditMultiPanels(panel.ShowEditorPanels, panel.GetMultiPanels(),
+                panel.ShowEditorPanels = multiPanelEditor.EditMultiPanels(panel.ShowEditorPanels, panel.MultiPanels,
                 dia, "Additional Panel Movements");
         }
 

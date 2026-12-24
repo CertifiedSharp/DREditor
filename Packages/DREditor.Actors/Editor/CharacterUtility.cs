@@ -104,7 +104,7 @@ namespace DREditor.Actors.Editor
 
             using (new AssetDatabase.AssetEditingScope())
             {
-                dialogue.SetName(assetName);
+                dialogue.name = assetName;
 
                 string assetPath = FolderUtility.CreateIntermediateFolders(folderPath) + "/" + assetName + ".asset";
 

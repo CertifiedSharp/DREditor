@@ -187,13 +187,13 @@ namespace DREditor.Minigames.Debates.Editor
                 if (i >= lines.Count)
                     lines.Add(new());
 
-                lines[i].SetSpeakerNum(line.SpeakerNumber);
+                lines[i].SpeakerNumber = line.SpeakerNumber;
 
-                lines[i].SetText(line.Text);
+                lines[i].Text = line.Text;
 
-                lines[i].SetExpressionNum(line.ExpressionNumber);
+                lines[i].ExpressionNumber = line.ExpressionNumber;
 
-                lines[i].SetExpression(line.Expression);
+                lines[i].Expression = line.Expression;
             }
         }
 

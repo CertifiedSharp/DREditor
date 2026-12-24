@@ -1,42 +1,77 @@
-﻿//Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+﻿//Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.Characters;
+using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace DREditor.Dialogues
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [System.Serializable]
     public abstract class LineBase
     {
-        public Character Speaker;
+        /// <summary>
+        /// 
+        /// </summary>
+        [FormerlySerializedAs("Speaker")]
+        [SerializeField] protected Character speaker;
 
-        public int SpeakerNumber = -1;
+        /// <summary>
+        /// 
+        /// </summary>
+        [FormerlySerializedAs("SpeakerNumber")]
+        [SerializeField] protected int speakerNumber = -1;
 
-        public Expression Expression;
+        /// <summary>
+        /// 
+        /// </summary>
+        [FormerlySerializedAs("Expression")]
+        [SerializeField] protected Expression expression;
 
-        public int ExpressionNumber;
+        /// <summary>
+        /// 
+        /// </summary>
+        [FormerlySerializedAs("ExpressionNumber")]
+        [SerializeField] protected int expressionNumber;
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual Character Speaker { get => speaker; set => speaker = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual int SpeakerNumber { get => speakerNumber; set => speakerNumber = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual Expression Expression { get => expression; set => expression = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual int ExpressionNumber { get => expressionNumber; set => expressionNumber = value; }
+
 
         protected LineBase() { }
 
-        protected LineBase(Character Speaker, int SpeakerNumber)
+        protected LineBase(Character speaker, int speakerNumber)
         {
-            this.Speaker = Speaker;
+            this.speaker = speaker;
 
-            this.SpeakerNumber = SpeakerNumber;
+            this.speakerNumber = speakerNumber;
         }
 
-        protected LineBase(Character Speaker, int SpeakerNumber, Expression Expression, int ExpressionNumber) :
-            this(Speaker, SpeakerNumber)
+        protected LineBase(Character speaker, int speakerNumber, Expression expression, int expressionNumber) :
+            this(speaker, speakerNumber)
         {
-            this.Expression = Expression;
+            this.expression = expression;
 
-            this.ExpressionNumber = ExpressionNumber;
+            this.expressionNumber = expressionNumber;
         }
-
-        public void SetSpeaker(Character Speaker) => this.Speaker = Speaker;
-
-        public void SetSpeakerNum(int SpeakerNumber) => this.SpeakerNumber = SpeakerNumber;
-
-        public void SetExpression(Expression Expression) => this.Expression = Expression;
-
-        public void SetExpressionNum(int ExpressionNumber) => this.ExpressionNumber = ExpressionNumber;
     }
 }

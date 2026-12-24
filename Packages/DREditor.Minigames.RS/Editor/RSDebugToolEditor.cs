@@ -71,7 +71,7 @@ namespace DREditor.Minigames.RS.Editor
         /// <param name="panel"></param>
         protected virtual void RandomizeMultiPanelAnims(RSPanel panel)
         {
-            foreach (var multiPanel in panel.multiPanels)
+            foreach (var multiPanel in panel.MultiPanels)
                 if (multiPanel != null)
                     multiPanel.CamAnimIdx = UnityEngine.Random.Range(0, cameraAnimDatabase.Animations.Count);
         }
@@ -93,7 +93,7 @@ namespace DREditor.Minigames.RS.Editor
             foreach (RSGroup section in RSBuilder.Lines)
                 foreach (RSPanel panel in section.Panels)
                     if (panel.Speaker == debugSpeaker)
-                        panel.Co = coDebug;
+                        panel.TCOData = coDebug;
         }
     }
 }

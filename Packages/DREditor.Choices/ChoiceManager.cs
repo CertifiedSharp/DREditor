@@ -240,7 +240,7 @@ namespace DREditor.Choices
 
                 fastForwardModeWasEnabled.SetValue(true);
 
-                Dialogue[] dialogues = { choice.NextDialogue };
+                DialogueCore[] dialogues = { choice.NextDialogue };
 
                 choiceSaveHandler.AddChoice(selectedChoiceIndex);
 

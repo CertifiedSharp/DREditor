@@ -89,13 +89,14 @@ namespace DREditor.Minigames.RS.Managers
                 {
                     if (foundChars[i] != panel.SpeakerNumber)
                     {
-                        var multiPanel = new MultiPanel();
+                        MultiPanel multiPanel = new()
+                        {
+                            SpeakerNumber = foundChars[i],
 
-                        multiPanel.SetSpeakerNum(foundChars[i]);
+                            CamAnimIdx = panel.CamAnimIdx
+                        };
 
-                        multiPanel.CamAnimIdx = panel.CamAnimIdx;
-
-                        panel.multiPanels.Add(multiPanel);
+                        panel.MultiPanels.Add(multiPanel);
                     }
                 }
             }

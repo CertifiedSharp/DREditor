@@ -43,11 +43,11 @@ namespace DREditor.Editor.Toolbox
 
         public virtual void Capture<T>(ref T line, string capturedText) where T : Line
         {
-            line.SetSpeaker(FindCharacterInDB(capturedText, out int speakerIndex, out int aliasIndex));
+            line.Speaker = FindCharacterInDB(capturedText, out int speakerIndex, out int aliasIndex);
 
-            line.SetSpeakerNum(speakerIndex);
+            line.SpeakerNumber = speakerIndex;
 
-            line.SetAliasNumber(aliasIndex);
+            line.AliasNumber = aliasIndex;
         }
 
         public void OnImportComplete()

@@ -14,7 +14,7 @@ namespace DREditor.Dialogues
     public interface IEndEventCollection
     {
         /// <summary>
-        /// The Collection of <see cref="IEndEvent"/>s held by the implementer.
+        /// The Collection of <see cref="IEndEvent"/>s held by an implementer.
         /// </summary>
         List<IEndEvent> EndEvents { get; }
 

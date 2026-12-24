@@ -104,8 +104,8 @@ namespace DREditor.Presents.UI
         /// </summary>
         /// <returns></returns>
         protected virtual Dialogue GetSelectedChoiceDialogue() =>
-            ((Dialogue)ServiceLocator.GetService<IDialogueManager>().GetReader().GetCurrentDialogue())
-                    .GetEndEvent<ChoiceEvent>()?.Choices[noSelectionIndex].As<Choice>().NextDialogue;
+            (Dialogue)(((Dialogue)ServiceLocator.GetService<IDialogueManager>().GetReader().GetCurrentDialogue())
+                    .GetEndEvent<ChoiceEvent>()?.Choices[noSelectionIndex].As<Choice>().NextDialogue);
 
         /// <summary>
         ///

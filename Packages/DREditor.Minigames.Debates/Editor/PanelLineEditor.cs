@@ -170,7 +170,7 @@ namespace DREditor.Minigames.Debates.Editor
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                panel.SetText(HandyFields.StringArea("Panel Text:", panel.Text));
+                panel.Text = HandyFields.StringArea("Panel Text:", panel.Text);
 
                 panel.WaitTime =
                     HandyFields.FloatField("Wait Time after animations finish: ", panel.WaitTime, (int)PanelEditorConstants.EditorSpacing);

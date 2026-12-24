@@ -20,7 +20,7 @@ namespace DREditor.DialogueEventManaging
         /// <inheritdoc/>
         public virtual bool ShouldProcess(Line currentLine)
         {
-            bool hasEvents = currentLine.DiaEvents.Count != 0;
+            bool hasEvents = currentLine.DialogueEvents.Count != 0;
 
             bool hasEventWaiters = LineContainsEventWaiters(currentLine, out _);
 
@@ -41,7 +41,7 @@ namespace DREditor.DialogueEventManaging
         /// <returns></returns>
         protected virtual IEnumerator EvaluateDialogueEvents(Line currentLine)
         {
-            if (currentLine.DiaEvents.Count != 0)
+            if (currentLine.DialogueEvents.Count != 0)
                 if (LineContainsEventWaiters(currentLine, out List<IDialogueEvent> list))
                     yield return SplitTriggeringWaiterEvents(currentLine, list);
                 else
@@ -56,7 +56,7 @@ namespace DREditor.DialogueEventManaging
         /// <returns></returns>
         protected virtual bool LineContainsEventWaiters(Line currentLine, out List<IDialogueEvent> dialogueEvents)
         {
-            dialogueEvents = currentLine.DiaEvents.Where(dialogueEvent => dialogueEvent is EventWaiter).ToList();
+            dialogueEvents = currentLine.DialogueEvents.Where(dialogueEvent => dialogueEvent is EventWaiter).ToList();
 
             return dialogueEvents.Count > 0;
         }
@@ -105,7 +105,7 @@ namespace DREditor.DialogueEventManaging
         /// <param name="currentLine"></param>
         protected virtual void TriggerNonEventWaiters(Line currentLine)
         {
-            List<IDialogueEvent> nonEventWaiterDialogueEvents = currentLine.DiaEvents
+            List<IDialogueEvent> nonEventWaiterDialogueEvents = currentLine.DialogueEvents
                 .Where(dialogueEvent => dialogueEvent is not EventWaiter).ToList();
 
             if (nonEventWaiterDialogueEvents.Count > 0)

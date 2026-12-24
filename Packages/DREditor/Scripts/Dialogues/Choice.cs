@@ -26,7 +26,7 @@ namespace DREditor.Dialogues
         /// The dialogue to move to when this choice is selected.
         /// </summary>
         [FormerlySerializedAs("NextDialogue")]
-        public Dialogue nextDialogue;
+        public DialogueCore nextDialogue;
 
         /// <summary>
         /// The line index to start on when moving to the next dialogue when selecting this choice.
@@ -53,7 +53,7 @@ namespace DREditor.Dialogues
         /// <summary>
         /// The dialogue to move to when this choice is selected.
         /// </summary>
-        public virtual Dialogue NextDialogue { get => nextDialogue; set => nextDialogue = value; }
+        public virtual DialogueCore NextDialogue { get => nextDialogue; set => nextDialogue = value; }
 
         /// <summary>
         /// The line index to start on when moving to the next dialogue when selecting this choice.

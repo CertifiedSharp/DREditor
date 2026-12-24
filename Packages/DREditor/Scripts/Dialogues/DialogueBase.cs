@@ -23,11 +23,13 @@ namespace DREditor.Dialogues
         /// </summary>
         public List<T> Lines { get => lines; }
 
+
         /// <summary>
-        /// The Collection of <see cref="IEndEvent"/>s held by the implementer.
+        /// The Collection of <see cref="IEndEvent"/>s.
         /// </summary>
         [SerializeReference]
         protected List<IEndEvent> endEvents = new();
+
 
         /// <inheritdoc/>
         public virtual List<IEndEvent> EndEvents { get => endEvents; }
@@ -36,12 +38,24 @@ namespace DREditor.Dialogues
         public override int LineCount => Lines.Count;
 
 
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
         public SceneTransition SceneTransition = new();
 
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
         public TriggerFlag FlagTrigger = new();
 
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
         public Variable Variable = new();
 
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
         public DirectTo DirectTo;
 
 

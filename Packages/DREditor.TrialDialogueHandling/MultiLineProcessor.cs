@@ -99,7 +99,7 @@ namespace DREditor.TrialDialogueHandling
         /// <summary>
         ///
         /// </summary>
-        protected virtual void InitializeMultiPanels() => multiPanels = multiLine?.GetMultiPanels();
+        protected virtual void InitializeMultiPanels() => multiPanels = multiLine?.MultiPanels;
 
         /// <summary>
         ///
@@ -144,7 +144,7 @@ namespace DREditor.TrialDialogueHandling
         protected virtual void ProcessMultiPanels()
         {
             foreach (var panel in multiPanels)
-                ProcessLineByCondition(panel.panelNum == 0, panel?.ConvertToLine());
+                ProcessLineByCondition(panel.PanelNumber == 0, panel?.ConvertToLine());
         }
 
 
@@ -160,7 +160,7 @@ namespace DREditor.TrialDialogueHandling
         protected virtual void ProcessNormalLine()
         {
             if (TryGetPanelMatchingSpeaker(out MultiPanel foundPanel))
-                ProcessLineByCondition(foundPanel.panelNum == 0);
+                ProcessLineByCondition(foundPanel.PanelNumber == 0);
             else
                 ProcessLineByCondition(!MultiPanelsHasFirstIndex());
         }
@@ -188,7 +188,7 @@ namespace DREditor.TrialDialogueHandling
         protected virtual bool MultiPanelsHasFirstIndex()
         {
             foreach (var panel in multiPanels)
-                if (panel.panelNum == 0)
+                if (panel.PanelNumber == 0)
                     return true;
 
             return false;

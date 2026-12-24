@@ -50,9 +50,9 @@ namespace DREditor.Editor.Dialogues
             {
                 AutoImportMultiPanels(multi);
 
-                AssignPanelNums(multi, multi.assignedPanelNumbers, multi.panelCharacterNumbers);
+                AssignPanelNums(multi, multi.AssignedPanelNumbers, multi.PanelCharacterNumbers);
 
-                EditPanelCharacterList(ref multi.assignedPanelNumbers, ref multi.panelCharacterNumbers, multi.Speakers);
+                EditPanelCharacterList(multi.AssignedPanelNumbers, multi.PanelCharacterNumbers, speakers);
             }
 
             return exitDebugMode;
@@ -74,9 +74,9 @@ namespace DREditor.Editor.Dialogues
 
         protected void AssignPanelNums(MultiTrialDialogue dia, List<int> p, List<int> n)
         {
-            dia.SetAutoAssign(HandyFields.Option("Auto Assign Panel Nums: ", dia.autoAssignPanelNums));
+            dia.AutoAssignPanelNums = HandyFields.Option("Auto Assign Panel Nums: ", dia.AutoAssignPanelNums);
 
-            if (dia.autoAssignPanelNums && p.Count >= 2)
+            if (dia.AutoAssignPanelNums && p.Count >= 2)
             {
                 for (int i = 0; i < dia.Lines.Count; i++)
                 {
@@ -87,14 +87,14 @@ namespace DREditor.Editor.Dialogues
                         {
                             dia.Lines[i].PanelNumber = autoNum;
                         }
-                        for (int x = 0; x < dia.Lines[i].multiPanels.Count; x++)
+                        for (int x = 0; x < dia.Lines[i].MultiPanels.Count; x++)
                         {
-                            if (n.Contains(dia.Lines[i].multiPanels[x].SpeakerNumber))
+                            if (n.Contains(dia.Lines[i].MultiPanels[x].SpeakerNumber))
                             {
-                                int autoPanelNum = p[n.IndexOf(dia.Lines[i].multiPanels[x].SpeakerNumber)];
+                                int autoPanelNum = p[n.IndexOf(dia.Lines[i].MultiPanels[x].SpeakerNumber)];
                                 if (autoPanelNum != -1)
                                 {
-                                    dia.Lines[i].multiPanels[x].SetPanelNum(autoPanelNum);
+                                    dia.Lines[i].MultiPanels[x].PanelNumber = autoPanelNum;
                                 }
                             }
 
@@ -105,7 +105,7 @@ namespace DREditor.Editor.Dialogues
             }
         }
 
-        protected void EditPanelCharacterList(ref List<int> p, ref List<int> n, CharacterDatabase d)
+        protected void EditPanelCharacterList(List<int> p, List<int> n, CharacterDatabase d)
         {
 
             if (GUILayout.Button("Add PanelChar", GUILayout.Width(170)))
@@ -173,7 +173,7 @@ namespace DREditor.Editor.Dialogues
             {
                 if (GUILayout.Button("Add Panel", GUILayout.Width(170)))
                 {
-                    line.multiPanels.Add(new MultiPanel());
+                    line.MultiPanels.Add(new MultiPanel());
                 }
                 using (new GUILayout.VerticalScope("Box", GUILayout.Width(170)))
                 {
@@ -182,9 +182,9 @@ namespace DREditor.Editor.Dialogues
                     {
 
                     }
-                    for (int x = 0; x < line.multiPanels.Count; x++)
+                    for (int x = 0; x < line.MultiPanels.Count; x++)
                     {
-                        MultiPanel p = line.multiPanels[x];
+                        MultiPanel p = line.MultiPanels[x];
                         using (new EditorGUILayout.HorizontalScope())
                         {
                             using (new EditorGUILayout.VerticalScope(GUILayout.Width(170)))
@@ -193,7 +193,7 @@ namespace DREditor.Editor.Dialogues
 
                                 EditPanelCamAnim(p);
 
-                                p.SetPanelNum(HandyFields.IntField("Panel Num: ", p.panelNum, 50));
+                                p.PanelNumber = HandyFields.IntField("Panel Num: ", p.PanelNumber, 50);
                             }
                             EditExpression(p);
 
@@ -204,12 +204,12 @@ namespace DREditor.Editor.Dialogues
                             .GetArrayElementAtIndex(x)
                             .FindPropertyRelative("tcoData");
 
-                        tcoEditor.EditTCO(multipanelTCO, p.Co);
+                        tcoEditor.EditTCO(multipanelTCO, p.TCOData);
 
                         GUILayout.Space(5);
                         if (GUILayout.Button("Remove Panel", GUILayout.Width(170)))
                         {
-                            line.multiPanels.Remove(p);
+                            line.MultiPanels.Remove(p);
                         }
                     }
                 }
@@ -223,7 +223,7 @@ namespace DREditor.Editor.Dialogues
             using (new EditorGUILayout.HorizontalScope())
             {
                 GUILayout.Label("Cam:", GUILayout.Width(40));
-                currLine.CamAnimIdx = EditorGUILayout.IntPopup(currLine.camAnimIdx,
+                currLine.CamAnimIdx = EditorGUILayout.IntPopup(currLine.CamAnimIdx,
                     cameraAnimDatabase.AnimationNames.ToArray(), ContainerUtil.Iota(cameraAnimDatabase.Animations.Count));
             }
             using (new EditorGUILayout.HorizontalScope())
@@ -256,14 +256,14 @@ namespace DREditor.Editor.Dialogues
             }
             else
             {
-                if (line.Co == null && line.Speaker.TrialPosition < 16)
+                if (line.TCOData == null && line.Speaker.TrialPosition < 16)
                     cam.SeatFocus = line.Speaker.TrialPosition;
-                if (line.Co != null)
+                if (line.TCOData != null)
                 {
-                    cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, false);
+                    cam.ApplyOverrides(line.TCOData.Height, line.TCOData.Distance, line.TCOData.SeatFocus, false);
                 }
                 List<string> names = cameraAnimDatabase.AnimationNames;
-                cam.TriggerAnimation(names[line.camAnimIdx]);
+                cam.TriggerAnimation(names[line.CamAnimIdx]);
             }
 
 
@@ -274,13 +274,13 @@ namespace DREditor.Editor.Dialogues
         #region Speaker
         protected void EditPanelSpeaker(LineBase currLine)
         {
-            var prependedArray = ContainerUtil.PrependedList(dia.GetCharacterNames(), "<No Character>");
+            var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
 
-            currLine.SetSpeakerNum(
+            currLine.SpeakerNumber =
                 EditorGUILayout.IntPopup(currLine.SpeakerNumber, prependedArray, 
-                ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130)));
+                ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130));
 
-            currLine.SetSpeaker(currLine.SpeakerNumber == -1 ? null : dia.Speakers.Characters[currLine.SpeakerNumber]);
+            currLine.Speaker = currLine.SpeakerNumber == -1 ? null : speakers.Characters[currLine.SpeakerNumber];
 
             //if (currLine.Speaker)
             //{
@@ -305,12 +305,8 @@ namespace DREditor.Editor.Dialogues
             {
                 using (new EditorGUILayout.VerticalScope("Box"))
                 {
-                    var exprs = currLine.Speaker.Expressions.Count;
-
-                    if (exprs < currLine.ExpressionNumber)
-                    {
-                        currLine.SetExpressionNum(0);
-                    }
+                    if (currLine.Speaker.Expressions.Count < currLine.ExpressionNumber)
+                        currLine.ExpressionNumber = 0;
 
                     if (currLine.Expression != null)
                     {
@@ -335,17 +331,12 @@ namespace DREditor.Editor.Dialogues
                         expressionNames[j] = currLine.Speaker.Expressions[j - 1].Name;
                     }
 
-                    currLine.SetExpressionNum(EditorGUILayout.IntPopup(currLine.ExpressionNumber,
-                        expressionNames, dia.GetIntValues(currLine.Speaker.Expressions.Count + 1), GUILayout.Width(100)));
+                    currLine.ExpressionNumber = EditorGUILayout.IntPopup(currLine.ExpressionNumber,
+                        expressionNames, currLine.Speaker.Expressions.GetInts(1), GUILayout.Width(100));
 
-                    if (currLine.ExpressionNumber > 0)
-                    {
-                        currLine.SetExpression(currLine.Speaker.Expressions[currLine.ExpressionNumber - 1]);
-                    }
-                    else
-                    {
-                        currLine.SetExpression(new Expression());
-                    }
+                    currLine.Expression = currLine.ExpressionNumber > 0 ?
+                        currLine.Speaker.Expressions[currLine.ExpressionNumber - 1] :
+                        new();
                 }
             }
             else
@@ -369,7 +360,7 @@ namespace DREditor.Editor.Dialogues
             {
                 FindCharactersInLine(dia, line, foundChars, line.SpeakerNumber);
 
-                foreach (var multiPanel in line.multiPanels)
+                foreach (var multiPanel in line.MultiPanels)
                     FindCharactersInLine(dia, line, foundChars, multiPanel.SpeakerNumber);
             }
 
@@ -382,11 +373,11 @@ namespace DREditor.Editor.Dialogues
             {
                 foundChars.Add(speakerNum);
 
-                if (dia.panelCharacterNumbers.Count == 0)
+                if (dia.PanelCharacterNumbers.Count == 0)
                 {
-                    dia.panelCharacterNumbers.Add(line.SpeakerNumber);
+                    dia.PanelCharacterNumbers.Add(line.SpeakerNumber);
 
-                    dia.assignedPanelNumbers.Add(dia.assignedPanelNumbers.Count);
+                    dia.AssignedPanelNumbers.Add(dia.AssignedPanelNumbers.Count);
                 }
             }
         }
@@ -399,13 +390,14 @@ namespace DREditor.Editor.Dialogues
                 {
                     if (foundChars[i] != line.SpeakerNumber)
                     {
-                        var multiPanel = new MultiPanel();
+                        MultiPanel multiPanel = new()
+                        {
+                            SpeakerNumber = foundChars[i],
 
-                        multiPanel.SetSpeakerNum(foundChars[i]);
+                            CamAnimIdx = line.CamAnimIdx
+                        };
 
-                        multiPanel.CamAnimIdx = line.CamAnimIdx;
-
-                        line.multiPanels.Add(multiPanel);
+                        line.MultiPanels.Add(multiPanel);
                     }
                 }
             }

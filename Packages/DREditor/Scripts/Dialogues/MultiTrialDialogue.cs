@@ -4,43 +4,94 @@ using UnityEngine;
 
 namespace DREditor.Dialogues
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [System.Serializable]
     [CreateAssetMenu(menuName = "DREditor/Dialogues/Multi Trial Dialogue", fileName = "New MultiTrial Dialogue")]
     public class MultiTrialDialogue : DialogueBased<MultiTrialLine>, ITrialSequenceSkippable
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected int skip = 0;
 #if UNITY_EDITOR
-        public bool autoAssignPanelNums = true;
-        public List<int> panelCharacterNumbers = new();
-        public List<int> assignedPanelNumbers = new();
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected bool autoAssignPanelNums = true;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected List<int> panelCharacterNumbers = new();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected List<int> assignedPanelNumbers = new();
 #endif
 
-        public int skip = 0;
-
+        /// <inheritdoc/>
         public int Skip { get => skip; set => skip = value; }
-
 #if UNITY_EDITOR
-        public void SetAutoAssign(bool autoAssignPanelNums) => this.autoAssignPanelNums = autoAssignPanelNums;
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool AutoAssignPanelNums { get => autoAssignPanelNums; set => autoAssignPanelNums = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual List<int> PanelCharacterNumbers => panelCharacterNumbers;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual List<int> AssignedPanelNumbers => assignedPanelNumbers;
 #endif
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     [System.Serializable]
     public class MultiTrialLine : TrialLine, IMultiPanelHolder
     {
-        public bool showEditorPanels = false;
-        public int panelNum = 0;
-        public List<MultiPanel> multiPanels = new();
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected bool showEditorPanels = false;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected int panelNum = 0;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected List<MultiPanel> multiPanels = new();
+
+
+        /// <inheritdoc/>
+        public virtual bool ShowEditorPanels { get => showEditorPanels; set => showEditorPanels = value; }
+
+        /// <inheritdoc/>
+        public virtual int PanelNumber { get => panelNum; set => panelNum = value; }
+
+        /// <inheritdoc/>
+        public virtual List<MultiPanel> MultiPanels => multiPanels;
+
 
         public MultiTrialLine() { }
 
         public MultiTrialLine(List<MultiPanel> multiPanels) => this.multiPanels = multiPanels;
-
-        public bool ShowEditorPanels { get => showEditorPanels; set => showEditorPanels = value; }
-
-        public int PanelNumber { get => panelNum; set => panelNum = value; }
-
-        public virtual List<MultiPanel> GetMultiPanels() => multiPanels;
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     public interface IMultiPanelHolder
     {
         /// <summary>
@@ -53,53 +104,80 @@ namespace DREditor.Dialogues
         /// </summary>
         int PanelNumber { get; set; }
 
-        List<MultiPanel> GetMultiPanels();
+        /// <summary>
+        /// 
+        /// </summary>
+        List<MultiPanel> MultiPanels { get; }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     [System.Serializable]
     public class MultiPanel : LineBase, ITrialLine
     {
-        public int panelNum;
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected int panelNum;
 
-        public int camAnimIdx;
+        /// <summary>
+        /// 
+        /// </summary>
+        [SerializeField] protected int camAnimIdx;
 
-
+        /// <summary>
+        /// 
+        /// </summary>
         [SelectType]
         [SerializeReference] protected ITCOData tcoData = null;
 
-        public void SetPanelNum(int panelNum) => this.panelNum = panelNum;
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual int PanelNumber { get => panelNum; set => panelNum = value; }
+
+        /// <inheritdoc/>
+        public virtual int CamAnimIdx { get => camAnimIdx; set => camAnimIdx = value; }
+
+        /// <inheritdoc/>
+        public virtual ITCOData TCOData { get => tcoData; set => tcoData = value; }
 
 
-        public int CamAnimIdx { get => camAnimIdx; set => camAnimIdx = value; }
-
-        public ITCOData Co { get => tcoData; set => tcoData = value; }
-
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public virtual TrialLine ConvertToLine()
         {
             TrialLine line = new(Speaker, SpeakerNumber, Expression, ExpressionNumber)
             {
                 CamAnimIdx = camAnimIdx,
 
-                Co = tcoData
+                TCOData = tcoData
             };
 
             return line;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="line"></param>
         public virtual void Merge(TrialLine line)
         {
-            SetSpeaker(line.Speaker);
+            Speaker = line.Speaker;
 
-            SetSpeakerNum(line.SpeakerNumber);
+            SpeakerNumber = line.SpeakerNumber;
 
-            SetExpression(line.Expression);
+            Expression = line.Expression;
 
-            SetExpressionNum(line.ExpressionNumber);
+            ExpressionNumber = line.ExpressionNumber;
 
             CamAnimIdx = line.CamAnimIdx;
 
-            Co = line.Co;
+            TCOData = line.TCOData;
         }
     }
 }

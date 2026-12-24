@@ -36,7 +36,7 @@ namespace DREditor.Triggers
 
             try
             {
-                tryActor = GameObject.Find(dialogues[0].Lines[0].Speaker.FirstName);
+                tryActor = GameObject.Find(dialogues[0].GetLine(0).Speaker.FirstName);
             }
             catch (NullReferenceException)
             {

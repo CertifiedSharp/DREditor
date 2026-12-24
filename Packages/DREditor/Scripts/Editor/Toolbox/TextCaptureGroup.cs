@@ -9,6 +9,6 @@ namespace DREditor.Editor.Toolbox
     {
         public virtual bool IsPriority => false;
 
-        public virtual void Capture<T>(ref T line, string capturedText) where T : Line => line.SetText(capturedText);
+        public virtual void Capture<T>(ref T line, string capturedText) where T : Line => line.Text = capturedText;
     }
 }

@@ -130,11 +130,11 @@ namespace DREditor.Editor.Dialogues
             }
             else
             {
-                if (line.Co == null && line.Speaker.TrialPosition < 16)
+                if (line.TCOData == null && line.Speaker.TrialPosition < 16)
                     cam.SeatFocus = line.Speaker.TrialPosition;
 
-                if (line.Co != null)
-                    cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, line.DontPan);
+                if (line.TCOData != null)
+                    cam.ApplyOverrides(line.TCOData.Height, line.TCOData.Distance, line.TCOData.SeatFocus, line.DontPan);
 
                 cam.TriggerAnimation(cameraAnimDatabase.AnimationNames[line.CamAnimIdx]);
             }
@@ -148,9 +148,9 @@ namespace DREditor.Editor.Dialogues
 
             using (new EditorGUILayout.VerticalScope())
             {
-                if (cameraLine.Co != null)
-                    tcoEditor.EditTCO(propLines.GetArrayElementAtIndex(i).FindPropertyRelative("tcoData"), cameraLine.Co);
-                else if (cameraLine.Co == null && HandyFields.Button("Add Camera Override"))
+                if (cameraLine.TCOData != null)
+                    tcoEditor.EditTCO(propLines.GetArrayElementAtIndex(i).FindPropertyRelative("tcoData"), cameraLine.TCOData);
+                else if (cameraLine.TCOData == null && HandyFields.Button("Add Camera Override"))
                 {
                     float seatFocus = Lines[i].Speaker != null ? Lines[i].Speaker.TrialPosition : 0;
 
@@ -158,7 +158,7 @@ namespace DREditor.Editor.Dialogues
 
                     float distance = 8.11f;
 
-                    cameraLine.Co = new TCO(seatFocus, height, distance);
+                    cameraLine.TCOData = new TCO(seatFocus, height, distance);
                 }
             }
         }
@@ -229,8 +229,8 @@ namespace DREditor.Editor.Dialogues
             if (dia.GetLines<LineBase>()[0] is not ITrialLine cameraLine)
                 return;
 
-            if (cameraLine.Co != null)
-                tcoEditor.EditTCO(serializedObject.FindProperty("lines").GetArrayElementAtIndex(0).FindPropertyRelative("tcoData"), cameraLine.Co);
+            if (cameraLine.TCOData != null)
+                tcoEditor.EditTCO(serializedObject.FindProperty("lines").GetArrayElementAtIndex(0).FindPropertyRelative("tcoData"), cameraLine.TCOData);
             else if (HandyFields.Button("Add Camera Override"))
             {
                 float seatFocus = debugSpeaker != null ? debugSpeaker.TrialPosition : 0;
@@ -239,7 +239,7 @@ namespace DREditor.Editor.Dialogues
 
                 float distance = 8.11f;
 
-                cameraLine.Co = new TCO(seatFocus, height, distance);
+                cameraLine.TCOData = new TCO(seatFocus, height, distance);
             }
         }
 
@@ -247,7 +247,7 @@ namespace DREditor.Editor.Dialogues
         {
             foreach (TrialLine l in dia.GetLines<T>())
                 if (l.Speaker == debugSpeaker)
-                    l.Co = coDebug;
+                    l.TCOData = coDebug;
 
             ExitDebugMode();
         }

@@ -65,7 +65,7 @@ namespace DREditor.Editor.Dialogues
         protected virtual void DisplaySFX()
         {
             if (Lines[i].SFXs != null)
-                HandyFields.HardPropertyField("SFXs:", propLines.GetArrayElementAtIndex(i).FindPropertyRelative("SFXs"));
+                HandyFields.HardPropertyField("SFXs:", propLines.GetArrayElementAtIndex(i).FindPropertyRelative("sfxs"));
         }
 
 
@@ -73,7 +73,7 @@ namespace DREditor.Editor.Dialogues
         {
             T currentLine = Lines[i];
 
-            dialogueEventEditor.Initialize(parentEditor, currentLine.DiaEvents, currentLine.ShowDiaEvents, diaEventIndex);
+            dialogueEventEditor.Initialize(parentEditor, currentLine.DialogueEvents, currentLine.ShowDiaEvents, diaEventIndex);
 
             var eventListProperty = propLines.GetArrayElementAtIndex(i).FindPropertyRelative("DiaEvents");
 
@@ -81,7 +81,10 @@ namespace DREditor.Editor.Dialogues
 
             currentLine.ShowDiaEvents = dialogueEventEditor.showDiaEvents;
 
-            currentLine.SetDiaEvents(dialogueEventEditor.instances);
+            currentLine.DialogueEvents.Clear();
+
+            foreach (var diaEvent in dialogueEventEditor.instances)
+                currentLine.DialogueEvents.Add(diaEvent);
 
             diaEventIndex = dialogueEventEditor.currentlyPickedIndex;
         }

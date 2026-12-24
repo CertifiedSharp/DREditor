@@ -114,24 +114,24 @@ namespace DREditor.Editor.Dialogues
             {
                 if (i == 0)
                 {
-                    dia.GetLine(i).SetExpressionNum(i + 1);
+                    dia.GetLine(i).ExpressionNumber = i + 1;
 
-                    dia.GetLine(i).SetExpression(character.Expressions[i]);
+                    dia.GetLine(i).Expression = character.Expressions[i];
 
-                    dia.GetLine(i).SetText(dia.GetLine(i).Expression.Name);
+                    dia.GetLine(i).Text = dia.GetLine(i).Expression.Name;
 
                     continue;
                 }
 
                 dia.GetLines<T>().Add(new T());
 
-                dia.GetLine(i).SetSpeakerNum(speakerNum);
+                dia.GetLine(i).SpeakerNumber = speakerNum;
 
-                dia.GetLine(i).SetExpressionNum(i + 1);
+                dia.GetLine(i).ExpressionNumber = i + 1;
 
-                dia.GetLine(i).SetExpression(character.Expressions[i]);
+                dia.GetLine(i).Expression = character.Expressions[i];
 
-                dia.GetLine(i).SetText(dia.GetLine(i).Expression.Name);
+                dia.GetLine(i).Text = dia.GetLine(i).Expression.Name;
             }
         }
 

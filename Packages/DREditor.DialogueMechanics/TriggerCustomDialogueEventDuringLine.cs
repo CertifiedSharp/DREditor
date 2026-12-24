@@ -43,7 +43,7 @@ namespace DREditor.DialogueMechanics
         /// <param name="currentLine"></param>
         protected virtual void ProcessAllEvents(Line currentLine)
         {
-            foreach (var dialogueEvent in currentLine.DiaEvents)
+            foreach (var dialogueEvent in currentLine.DialogueEvents)
                 if (dialogueEvent.GetType().Name == dialogueEventString ||
                     (dialogueEvent is CustomEvent customEvent && customEvent.EventName == dialogueEventString))
                     DialogueEventSystem.TriggerEvent(dialogueEventString);
@@ -55,7 +55,7 @@ namespace DREditor.DialogueMechanics
         /// <param name="currentLine"></param>
         protected virtual void ProcessCustomEvents(Line currentLine)
         {
-            foreach (CustomEvent customEvent in currentLine.DiaEvents.OfType<CustomEvent>())
+            foreach (CustomEvent customEvent in currentLine.DialogueEvents.OfType<CustomEvent>())
                 if (customEvent.EventName == dialogueEventString)
                     DialogueEventSystem.TriggerEvent(dialogueEventString);
         }

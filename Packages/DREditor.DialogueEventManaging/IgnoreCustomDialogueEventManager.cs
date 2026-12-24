@@ -32,7 +32,7 @@ namespace DREditor.DialogueEventManaging
         /// <param name="currentLine"></param>
         protected virtual void InvokeCustomLineEvents(Line currentLine)
         {
-            if (currentLine.DiaEvents.OfType<CustomEvent>().ToList()
+            if (currentLine.DialogueEvents.OfType<CustomEvent>().ToList()
                 is List<CustomEvent> customs && customs.Count > 0)
             {
                 customs = customs.OrderBy(n => n.ExecutionOrder).ToList();

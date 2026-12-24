@@ -15,17 +15,17 @@ namespace DREditor.Editor.Dialogues
         /// <summary>
         /// 
         /// </summary>
-        protected bool editNameFoldout = false;
-
-        /// <summary>
-        /// 
-        /// </summary>
         protected bool debugMode;
 
         /// <summary>
         /// 
         /// </summary>
         protected DialogueBase<T> dia;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected CharacterDatabase speakers;
 
         /// <summary>
         ///
@@ -100,15 +100,8 @@ namespace DREditor.Editor.Dialogues
             EditFooter();
         }
 
-        protected virtual bool DatabasesAreValid()
-        {
-            if (DatabaseUtility.InitializeDatabase(dia.Speakers, out CharacterDatabase speakers) && speakers.IsValid())
-                dia.SetSpeakers(speakers);
-            else
-                return false;
-
-            return true;
-        }
+        protected virtual bool DatabasesAreValid() =>
+            DatabaseUtility.InitializeDatabase(speakers, out speakers) && speakers.IsValid();
 
         protected virtual bool DisplayDebugTool()
         {
@@ -116,16 +109,7 @@ namespace DREditor.Editor.Dialogues
             {
                 debugMode = HandyFields.Option("Debug Mode: ", debugMode);
 
-                EditorGUILayout.LabelField(dia.DialogueName, EditorStyles.boldLabel);
-            }
-
-            if (debugMode)
-            {
-                GUI.enabled = false;
-
-                EditDialogueNameFoldout();
-
-                GUI.enabled = true;
+                EditorGUILayout.LabelField(dia.name, EditorStyles.boldLabel);
             }
 
             if (debugMode && DebugTool.DebugMode(dia))
@@ -144,51 +128,6 @@ namespace DREditor.Editor.Dialogues
         }
 
 
-        protected virtual void EditDialogueNameFoldout()
-        {
-            editNameFoldout = EditorGUILayout.BeginFoldoutHeaderGroup(editNameFoldout, "Edit DialogueName");
-
-            if (editNameFoldout)
-                EditDialogueName();
-
-            EditorGUILayout.EndFoldoutHeaderGroup();
-        }
-        protected virtual void EditDialogueName()
-        {
-
-            using (new EditorGUILayout.VerticalScope("Box"))
-            {
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    if (dia.DialogueName == "")
-                        dia.SetName(target.name);
-
-                    dia.SetName(EditorGUILayout.DelayedTextField("Dialogue Code: ", dia.DialogueName));
-
-                    if (GUILayout.Button("Update", GUILayout.Width(80)))
-                    {
-                        var path = AssetDatabase.GetAssetPath(dia);
-                        var flds = path.Split('/');
-                        var nm = flds[^2];
-
-                        string tx = "";
-                        if (dia.Lines.Count > 0)
-                        {
-                            tx = dia.GetLine(0).Text[..(dia.GetLine(0).Text.Length > 29 ? 30 : dia.GetLine(0).Text.Length)];
-                            tx = tx.Replace('?', ' ');
-                        }
-
-                        string fileName = nm + "_" + dia.DialogueName + "_" + tx;
-
-                        AssetDatabase.RenameAsset(AssetDatabase.GetAssetPath(dia), fileName);
-                        UnityEngine.Debug.Log(fileName);
-                        UnityEngine.Debug.Log(AssetDatabase.GetAssetPath(dia));
-                    }
-                }
-
-                GUI.backgroundColor = Color.white;
-            }
-        }
 
         protected virtual void DisplayDialogueOptions()
         {

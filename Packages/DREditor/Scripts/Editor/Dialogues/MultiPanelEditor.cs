@@ -154,7 +154,7 @@ namespace DREditor.Editor.Dialogues
             if (lines == null)
                 return;
 
-            lines[i].SetPanelNum(HandyFields.IntField("Panel Number: ", lines[i].panelNum, IntFieldWidth));
+            lines[i].PanelNumber = HandyFields.IntField("Panel Number: ", lines[i].PanelNumber, IntFieldWidth);
 
             lineEditor.EditLine(i);
 
@@ -182,66 +182,6 @@ namespace DREditor.Editor.Dialogues
             }
 
             return result;
-        }
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    public static class MultiPanelEditorUtility
-    {
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="panelNumbers"></param>
-        /// <param name="characterNumbers"></param>
-        /// <param name="dialogue"></param>
-        public static void PanelCharacters(ref List<int> panelNumbers, ref List<int> characterNumbers, DialogueCore dialogue)
-        {
-            int intFieldWidth = 50;
-
-            float guiSpacing = 10;
-
-            if (HandyFields.Button("Add Panel Character"))
-            {
-                panelNumbers.Add(panelNumbers.Count);
-
-                characterNumbers.Add(-1);
-            }
-
-            using (new GUILayout.VerticalScope("Box", GUILayout.Width(170)))
-            {
-                for (int i = 0; i < panelNumbers.Count && i < characterNumbers.Count; i++)
-                {
-                    using (new EditorGUILayout.HorizontalScope())
-                    {
-                        panelNumbers[i] = HandyFields.IntField("", panelNumbers[i], intFieldWidth);
-
-                        EditorGUILayout.LabelField(": ", GUILayout.MaxWidth(intFieldWidth));
-
-                        var prependedArray = ContainerUtil.PrependedList(dialogue.Speakers.GetNames(), "<No Character>");
-
-                        characterNumbers[i] = EditorGUILayout.IntPopup(characterNumbers[i], prependedArray,
-                            ContainerUtil.Iota(prependedArray.Length, -1),
-                            GUILayout.Width(130));
-
-                        GUILayout.Space(guiSpacing);
-
-                        if (HandyFields.Button("x"))
-                        {
-                            panelNumbers.RemoveAt(i);
-
-                            characterNumbers.RemoveAt(i);
-
-                            return;
-                        }
-                    }
-
-                    GUILayout.Space(guiSpacing);
-                }
-            }
-
-            GUILayout.Space(guiSpacing);
         }
     }
 }

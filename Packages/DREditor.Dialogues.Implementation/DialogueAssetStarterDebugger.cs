@@ -28,7 +28,7 @@ namespace DREditor.Dialogues.Implementation
 
             dialogue.Lines.Add(new Line());
 
-            dialogue.Lines[0].SetText("THIS CHARACTER HAS NO DIALOGUE PLUGGED IN DO NOT SAVE ON THIS LINE!");
+            dialogue.Lines[0].Text = "THIS CHARACTER HAS NO DIALOGUE PLUGGED IN DO NOT SAVE ON THIS LINE!";
 
             Conversation[0] = dialogue;
 

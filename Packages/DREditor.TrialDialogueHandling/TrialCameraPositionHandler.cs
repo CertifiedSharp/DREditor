@@ -28,7 +28,7 @@ namespace DREditor.TrialDialogueHandling
         public virtual void LineProcess(Line currentLine)
         {
             if (currentLine is TrialLine currentTrialLine && currentTrialLine != null)
-                SetCamPosition(currentTrialLine.Speaker, trialCamera, currentTrialLine.Co, currentTrialLine.DontPan);
+                SetCamPosition(currentTrialLine.Speaker, trialCamera, currentTrialLine.TCOData, currentTrialLine.DontPan);
         }
 
         /// <inheritdoc/>

@@ -6,6 +6,7 @@ using DREditor.Editor.Utility;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using DREditor.Characters;
 
 namespace DREditor.Editor.Dialogues
 {
@@ -16,6 +17,8 @@ namespace DREditor.Editor.Dialogues
         int i;
 
         List<T> Lines;
+
+        protected CharacterDatabase speakers = null;
 
         public virtual void Display(SerializedObject serializedObject, int i, List<T> Lines)
         {
@@ -33,6 +36,9 @@ namespace DREditor.Editor.Dialogues
             this.Lines = Lines;
 
             dia = serializedObject.targetObject as DialogueCore;
+
+            if (speakers == null)
+                speakers = DatabaseUtility.LoadDatabase<CharacterDatabase>();
         }
 
         protected virtual void Resolve()
@@ -53,23 +59,23 @@ namespace DREditor.Editor.Dialogues
 
         protected virtual void DisplayCharacter()
         {
-            var prependedArray = ContainerUtil.PrependedList(dia.GetCharacterNames(), "<No Character>");
+            var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
 
-            Lines[i].SetSpeakerNum(EditorGUILayout.IntPopup(Lines[i].SpeakerNumber, prependedArray,
-                ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.MaxWidth(130)));
+            Lines[i].SpeakerNumber = EditorGUILayout.IntPopup(Lines[i].SpeakerNumber, prependedArray,
+                ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.MaxWidth(130));
 
-            Lines[i].SetSpeaker(Lines[i].SpeakerNumber == -1 ? null : dia.Speakers.Characters[Lines[i].SpeakerNumber]);
+            Lines[i].Speaker = Lines[i].SpeakerNumber == -1 ? null : speakers.Characters[Lines[i].SpeakerNumber];
 
             if (Lines[i].SpeakerNumber == -1)
             {
-                Lines[i].SetSpeaker(null);
+                Lines[i].Speaker = null;
                 Lines[i].VoiceSFX = null;
-                Lines[i].SetExpression(null);
-                Lines[i].SetExpressionNum(0);
-                Lines[i].SetAliasNumber(0);
+                Lines[i].Expression = null;
+                Lines[i].ExpressionNumber = 0;
+                Lines[i].AliasNumber = 0;
             }
             else
-                Lines[i].SetSpeaker(dia.Speakers.Characters[Lines[i].SpeakerNumber]);
+                Lines[i].Speaker = speakers.Characters[Lines[i].SpeakerNumber];
         }
 
         protected virtual void DisplayAlias()
@@ -84,9 +90,9 @@ namespace DREditor.Editor.Dialogues
             for (int j = 1; j < Lines[i].Speaker.Aliases.Count + 1; j++)
                 aliasNames[j] = Lines[i].Speaker.Aliases[j - 1].Name;
 
-            Lines[i].SetAliasNumber(EditorGUILayout.IntPopup(Lines[i].AliasNumber,
-                aliasNames, dia.GetIntValues(Lines[i].Speaker.Aliases.Count + 1),
-                    GUILayout.MaxWidth(130)));
+            Lines[i].AliasNumber = EditorGUILayout.IntPopup(Lines[i].AliasNumber,
+                aliasNames, Lines[i].Speaker.Aliases.GetInts(1),
+                    GUILayout.MaxWidth(130));
         }
 
         protected virtual void DisplaySceneEvents()
@@ -144,12 +150,12 @@ namespace DREditor.Editor.Dialogues
             if (!Lines[i].PanToChar)
                 return;
 
-            var prependedArray = ContainerUtil.PrependedList(dia.GetCharacterNames(), "<No Character>");
+            var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
 
             Lines[i].CharToPanNum = EditorGUILayout.IntPopup(Lines[i].CharToPanNum, prependedArray,
                 ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130));
 
-            Lines[i].CharToPan = Lines[i].CharToPanNum == -1 ? null : dia.Speakers.Characters[Lines[i].CharToPanNum];
+            Lines[i].CharToPan = Lines[i].CharToPanNum == -1 ? null : speakers.Characters[Lines[i].CharToPanNum];
         }
 
         protected virtual void DisplayAutoOption()

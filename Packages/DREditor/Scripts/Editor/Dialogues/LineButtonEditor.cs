@@ -97,7 +97,12 @@ namespace DREditor.Editor.Dialogues
             {
                 T Copy = new()
                 {
-                    TranslationKey = Lines[i].TranslationKey,
+                    Speaker = Lines[i].Speaker,
+                    SpeakerNumber = Lines[i].SpeakerNumber,
+                    Expression = Lines[i].Expression,
+                    ExpressionNumber = Lines[i].ExpressionNumber,
+                    AliasNumber = Lines[i].AliasNumber,
+                    Text = Lines[i].Text,
                     VoiceSFX = Lines[i].VoiceSFX,
                     TimeToNextLine = Lines[i].TimeToNextLine,
                     AutomaticLine = Lines[i].AutomaticLine,
@@ -109,22 +114,10 @@ namespace DREditor.Editor.Dialogues
                 foreach (var sceneEvents in Lines[i].Events)
                     Copy.Events.Add(sceneEvents);
 
-                Copy.SetSpeaker(Lines[i].Speaker);
+                Copy.DialogueEvents.Clear();
 
-                Copy.SetSpeakerNum(Lines[i].SpeakerNumber);
-
-                Copy.SetExpression(Lines[i].Expression);
-
-                Copy.SetExpressionNum(Lines[i].ExpressionNumber);
-
-                Copy.SetText(Lines[i].Text);
-
-                Copy.SetAliasNumber(Lines[i].AliasNumber);
-
-                Copy.SetDiaEvents(new List<IDialogueEvent>());
-
-                foreach (IDialogueEvent ev in Lines[i].DiaEvents)
-                    Copy.DiaEvents.Add(ev);
+                foreach (IDialogueEvent ev in Lines[i].DialogueEvents)
+                    Copy.DialogueEvents.Add(ev);
 
                 Lines.Insert(i + 1, Copy);
 
@@ -136,25 +129,12 @@ namespace DREditor.Editor.Dialogues
         {
             if (GUILayout.Button(new GUIContent("+", "Add a new Line below."), GUILayout.Width(20)))
             {
-                Lines.Insert(i + 1, InsertNewLine());
+                Lines.Insert(i + 1, new());
 
                 serializedObject.Update();
             }
 
             GUILayout.FlexibleSpace();
-        }
-
-        protected virtual T InsertNewLine()
-        {
-            T _neoLine = new();
-
-            _neoLine.SetSpeaker(null);
-
-            _neoLine.SetSpeakerNum(-1);
-
-            _neoLine.SetDiaEvents(new List<IDialogueEvent>());
-
-            return _neoLine;
         }
     }
 }

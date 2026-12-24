@@ -1,5 +1,5 @@
 //Backlog Scriptable Object script for DREditor Author: SeleniumSoul
-// Edited by Benjamin "Sweden" Jillson : Discord: sweden_gaming to use FMOD
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using System.Collections.Generic;
 using UnityEngine;
 using DREditor.Characters;
@@ -28,16 +28,10 @@ namespace DREditor.Dialogues
                 color
                 );
 
+            Lines.Enqueue(_backline);
 
-            if (Lines.Count < Capacity)
-            {
-                Lines.Enqueue(_backline);
-            }
-            else
-            {
-                Lines.Enqueue(_backline);
+            if (Lines.Count >= Capacity)
                 Lines.Dequeue();
-            }
         }
 
         public BacklogData Save()
@@ -99,6 +93,7 @@ namespace DREditor.Dialogues
 
         public Color Color { get => color; set => color = value; }
 
+
         public BacklogLines() { }
 
         public BacklogLines(string CharFirstName, string Text)
@@ -109,12 +104,15 @@ namespace DREditor.Dialogues
         }
 
         public BacklogLines(Character Charfile, string text, 
-            int AliasNum, string Voice, Color color) : this(Charfile != null ? Charfile.FirstName : "", text)
+            int AliasNum, string Voice, Color Color) : this(Charfile != null ? Charfile.FirstName : "", text)
         {
             this.AliasNum = AliasNum;
+
             this.Charfile = Charfile;
+
             this.Voice = Voice;
-            this.color = color;
+
+            this.Color = Color;
         }
     }
 }

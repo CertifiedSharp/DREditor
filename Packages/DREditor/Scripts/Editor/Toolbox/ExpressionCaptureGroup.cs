@@ -33,9 +33,9 @@ namespace DREditor.Editor.Toolbox
 
         public virtual void Capture<T>(ref T line, string capturedText) where T : Line
         {
-            line.SetExpression(FindExpression(capturedText, line.Speaker, out int expressionIndex));
+            line.Expression = FindExpression(capturedText, line.Speaker, out int expressionIndex);
 
-            line.SetExpressionNum(expressionIndex);
+            line.ExpressionNumber = expressionIndex;
         }
 
         protected Expression FindExpression(string exName, Character character, out int exNum)

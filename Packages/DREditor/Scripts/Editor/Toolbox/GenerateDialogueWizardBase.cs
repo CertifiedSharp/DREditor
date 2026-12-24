@@ -78,7 +78,7 @@ namespace DREditor.Editor.Toolbox
             {
                 T dia = dialoguesToSave[i];
 
-                dia.SetName(dialogueNumber + "");
+                dia.name = dialogueNumber + "";
 
                 string diaPath = folder + "/" + assetPrefix + "_" + dialogueNumber + "_.asset";
 

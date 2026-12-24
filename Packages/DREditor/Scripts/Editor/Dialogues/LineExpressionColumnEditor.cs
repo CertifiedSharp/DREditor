@@ -51,12 +51,8 @@ namespace DREditor.Editor.Dialogues
             {
                 using (new EditorGUILayout.VerticalScope("Box", GUILayout.MaxWidth(100)))
                 {
-                    var exprs = currLine.Speaker.Expressions.Count;
-
-                    if (exprs < currLine.ExpressionNumber)
-                    {
-                        currLine.SetExpressionNum(0);
-                    }
+                    if (currLine.Speaker.Expressions.Count < currLine.ExpressionNumber)
+                        currLine.ExpressionNumber = 0;
 
                     if (currLine.Expression != null)
                     {
@@ -83,17 +79,12 @@ namespace DREditor.Editor.Dialogues
                         expressionNames[j] = currLine.Speaker.Expressions[j - 1].Name;
                     }
 
-                    currLine.SetExpressionNum(EditorGUILayout.IntPopup(currLine.ExpressionNumber,
-                        expressionNames, dia.GetIntValues(currLine.Speaker.Expressions.Count + 1), GUILayout.Width(100)));
+                    currLine.ExpressionNumber = EditorGUILayout.IntPopup(currLine.ExpressionNumber,
+                        expressionNames, currLine.Speaker.Expressions.GetInts(1), GUILayout.Width(100));
 
-                    if (currLine.ExpressionNumber > 0)
-                    {
-                        currLine.SetExpression(currLine.Speaker.Expressions[currLine.ExpressionNumber - 1]);
-                    }
-                    else
-                    {
-                        currLine.SetExpression(new Expression());
-                    }
+                    currLine.Expression = currLine.ExpressionNumber > 0 ?
+                        currLine.Speaker.Expressions[currLine.ExpressionNumber - 1] :
+                        new();
 
                     CustomLayoutUtility.MassHorizontal(StopSFXOption, StopEnvOption, ChangeMusicOption);
                 }

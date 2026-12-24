@@ -49,7 +49,7 @@ namespace DREditor.DialogueMechanics.CGs
 
         public virtual IEnumerator LoadEndStates(Line currentLine = null)
         {
-            if (inLoadCGState && lastCGEvent != null && (currentLine == null || !currentLine.DiaEvents.OfType<T>().Any()))
+            if (inLoadCGState && lastCGEvent != null && (currentLine == null || !currentLine.DialogueEvents.OfType<T>().Any()))
             {
                 UnityEngine.Debug.Log($"REPORT: {gameObject.name}: " +
                     $"On Last active CG Type state: " + typeof(T).Name);

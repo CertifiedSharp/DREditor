@@ -6,39 +6,84 @@ using UnityEngine.Serialization;
 
 namespace DREditor.Dialogues
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [System.Serializable]
     [CreateAssetMenu(menuName = "DREditor/Dialogues/Dialogue", fileName = "New Dialogue", order = 1)]
     public class Dialogue : DialogueBased<Line>, IInstantAbleDialogue
     {
+        /// <summary>
+        /// 
+        /// </summary>
         [FormerlySerializedAs("UnlockPause")]
-        public bool unlockPause = false;
-        public bool UnlockPause { get => unlockPause; set => unlockPause = value; }
-
+        [SerializeField] protected bool unlockPause = false;
+        
+        /// <summary>
+        /// 
+        /// </summary>
         [FormerlySerializedAs("UnlockPauseOption")]
-        public bool unlockPauseOption = false;
-        public bool UnlockPauseOption { get => unlockPauseOption; set => unlockPauseOption = value; }
-
+        [SerializeField] protected bool unlockPauseOption = false;
+        
+        /// <summary>
+        /// 
+        /// </summary>
         [FormerlySerializedAs("PauseOptionNum")]
-        public int pauseOptionNum = 0;
-        public int PauseOptionNum { get => pauseOptionNum; set => pauseOptionNum = value; }
-
+        [SerializeField] protected int pauseOptionNum = 0;
+       
+        /// <summary>
+        /// 
+        /// </summary>
         [FormerlySerializedAs("PauseOptionTo")]
-        public bool pauseOptionTo = true;
-        public bool PauseOptionTo { get => pauseOptionTo; set => pauseOptionTo = value; }
+        [SerializeField] protected bool pauseOptionTo = true;
 
-        public List<Choice> Choices = new();
-        public StartInvestigation StartInvestigation = new();
-        public EndEvent EndEvent = new();
-
-        public void SetEndEvent(EndEvent EndEvent) => this.EndEvent = EndEvent;
-
+        /// <summary>
+        /// Whether the dialogue will displayed instantly. (Instant style dialogue)
+        /// </summary>
         [FormerlySerializedAs("IsInstant")]
         [SerializeField] protected bool isInstant = false;
 
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
+        public List<Choice> Choices = new();
 
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
+        public StartInvestigation StartInvestigation = new();
+
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
+        public EndEvent EndEvent = new();
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool UnlockPause { get => unlockPause; set => unlockPause = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool UnlockPauseOption { get => unlockPauseOption; set => unlockPauseOption = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual int PauseOptionNum { get => pauseOptionNum; set => pauseOptionNum = value; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public virtual bool PauseOptionTo { get => pauseOptionTo; set => pauseOptionTo = value; }
+
+        /// <inheritdoc/>
         public virtual bool IsInstant { get => isInstant; set => isInstant = value; }
 
 
+        /// <inheritdoc/>
         public override bool IsNested(DialogueCore dia, List<DialogueCore> history)
         {
             var choices = GetEndEvent<ChoiceEvent>().Choices;
@@ -65,7 +110,6 @@ namespace DREditor.Dialogues
             return base.IsNested(dia, history);
         }
 
-
         /// <summary>
         /// 
         /// </summary>
@@ -79,9 +123,9 @@ namespace DREditor.Dialogues
 
             return false;
         }
-        
 
 #if UNITY_EDITOR
+        /// <inheritdoc/>
         protected override void ConvertEndEventInstances()
         {
             AddExistingChoices();
@@ -93,6 +137,9 @@ namespace DREditor.Dialogues
             base.ConvertEndEventInstances();
         }
 
+        /// <summary>
+        /// Unsummarized since this is temporary code.
+        /// </summary>
         protected virtual void AddExistingChoices()
         {
             if (Choices != null && Choices.Count > 0)
@@ -107,6 +154,7 @@ namespace DREditor.Dialogues
             }
         }
 
+        /// <inheritdoc/>
         protected override void ClearOldEndEvents()
         {
             Choices = null;
