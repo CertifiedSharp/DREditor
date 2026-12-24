@@ -93,10 +93,10 @@ namespace DREditor.Editor.Dialogues
 
             HandyFields.Label("Cam:");
 
-            string[] animNames = cameraAnimDatabase.GetNames().ToArray();
+            string[] animNames = cameraAnimDatabase.AnimationNames.ToArray();
 
             Lines[i].CamAnimIdx = EditorGUILayout.IntPopup(Lines[i].CamAnimIdx,
-                cameraAnimDatabase.GetNames().ToArray(), ContainerUtil.Iota(cameraAnimDatabase.anims.Count),
+                animNames, ContainerUtil.Iota(cameraAnimDatabase.Animations.Count),
                 HandyFields.CalculateWidthOption(animNames[Lines[i].CamAnimIdx], DropdownArrowPadding));
         }
 
@@ -136,9 +136,7 @@ namespace DREditor.Editor.Dialogues
                 if (line.Co != null)
                     cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, line.DontPan);
 
-                List<string> names = cameraAnimDatabase.GetNames();
-
-                cam.TriggerAnimation(names[line.CamAnimIdx]);
+                cam.TriggerAnimation(cameraAnimDatabase.AnimationNames[line.CamAnimIdx]);
             }
         }
 
@@ -209,9 +207,19 @@ namespace DREditor.Editor.Dialogues
             if (!DatabaseUtility.InitializeDatabase(speakers, out speakers))
                 return;
 
+            DisplayDebugTCO();
+
+            if (GUILayout.Button("Apply", GUILayout.MaxWidth(50)))
+                DebugSetTCOToChar();
+        }
+
+        protected virtual void DisplayDebugTCO()
+        {
             var prependedArray = ContainerUtil.PrependedList(speakers.GetNames(), "<No Character>");
+
             SpeakerNumber = EditorGUILayout.IntPopup(
                 SpeakerNumber, prependedArray, ContainerUtil.Iota(prependedArray.Length, -1), GUILayout.Width(130));
+
             debugSpeaker = SpeakerNumber == -1 ? null : speakers.Characters[SpeakerNumber];
 
             serializedObject ??= new(dia);
@@ -233,19 +241,13 @@ namespace DREditor.Editor.Dialogues
 
                 cameraLine.Co = new TCO(seatFocus, height, distance);
             }
-
-            if (GUILayout.Button("Apply", GUILayout.MaxWidth(50)))
-                DebugSetTCOToChar();
         }
+
         protected virtual void DebugSetTCOToChar()
         {
             foreach (TrialLine l in dia.GetLines<T>())
-            {
                 if (l.Speaker == debugSpeaker)
-                {
                     l.Co = coDebug;
-                }
-            }
 
             ExitDebugMode();
         }
@@ -271,7 +273,7 @@ namespace DREditor.Editor.Dialogues
         protected virtual void RandomizeCamAnims()
         {
             for (int i = 0; i < dia.LineCount; i++)
-                dia.GetLines<T>()[i].CamAnimIdx = UnityEngine.Random.Range(0, cameraAnimDatabase.anims.Count);
+                dia.GetLines<T>()[i].CamAnimIdx = UnityEngine.Random.Range(0, cameraAnimDatabase.Animations.Count);
         }
     }
 

@@ -34,7 +34,7 @@ namespace DREditor.Editor.Dialogues
                     if (dialogue is TrialDialogue trialDialogue)
                     {
                         for (int i = 0; i < trialDialogue.Lines.Count; i++)
-                            trialDialogue.Lines[i].CamAnimIdx = Random.Range(0, cameraAnimDatabase.anims.Count - 1);
+                            trialDialogue.Lines[i].CamAnimIdx = Random.Range(0, cameraAnimDatabase.Animations.Count - 1);
 
                         EditorUtility.SetDirty(trialDialogue);
                     }

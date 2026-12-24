@@ -115,12 +115,12 @@ namespace DREditor.Dialogues
         */
 
         /// <summary>
-        /// 
+        /// Unsummarized since this is temporary code.
         /// </summary>
         [SerializeField] protected bool converted = false;
 
         /// <summary>
-        /// 
+        /// Unsummarized since this is temporary code.
         /// </summary>
         protected void SetConverted() => converted = true;
 
@@ -140,7 +140,7 @@ namespace DREditor.Dialogues
         }
 
         /// <summary>
-        /// 
+        /// Unsummarized since this is temporary code.
         /// </summary>
         protected virtual void ConvertEndEventInstances()
         {
@@ -154,9 +154,9 @@ namespace DREditor.Dialogues
         }
 
         /// <summary>
-        /// 
+        /// Unsummarized since this is temporary code.
         /// </summary>
-        /// <param name="endEvent"></param>
+        /// <param name="endEvent">Unsummarized since this is temporary code.</param>
         protected virtual void AddExistingEvent(EndEventBase endEvent)
         {
             if (endEvent != null && endEvent.Enabled)
@@ -164,7 +164,7 @@ namespace DREditor.Dialogues
         }
 
         /// <summary>
-        /// 
+        /// Unsummarized since this is temporary code.
         /// </summary>
         protected virtual void ClearOldEndEvents()
         {

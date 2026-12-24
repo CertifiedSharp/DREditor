@@ -275,16 +275,29 @@ namespace DREditor.Dialogues.Loading
 
             bool directToDialogueIsValid = dialogue.GetEndEvent<DirectTo>()?.NewDialogue != null;
 
-            bool conditionNumNotReached = conditionNum != Conditionals.Count;
-
-            bool choiceNumNotReached = Choices != null && Choices.Count > 0;
-
             if (directToDialogueIsValid)
                 directNum++;
 
             if (directToDialogueIsValid && dialogue.GetEndEvent<DirectTo>().NewDialogue.IsValid(out DialogueBase<T> validResult))
                 return LoadThrough(validResult);
-            else if (conditionNumNotReached) // Pretty sure this can't be reached but putting it here to cover
+            else
+                return LoadNonDirectTo(dialogue);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="dialogue"></param>
+        /// <returns></returns>
+        protected virtual DialogueBase<T>[] LoadNonDirectTo<T>(DialogueBase<T> dialogue)
+            where T : Line
+        {
+            bool conditionNumNotReached = conditionNum != Conditionals.Count;
+
+            bool choiceNumNotReached = Choices != null && Choices.Count > 0;
+
+            if (conditionNumNotReached) // Pretty sure this can't be reached but putting it here to cover
                 return LoadNextSaveCondition(dialogue);
             else if (choiceNumNotReached)
                 return LoadNextSaveChoice(dialogue);

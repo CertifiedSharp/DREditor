@@ -57,7 +57,7 @@ namespace DREditor.TrialDialogueHandling
                 if (useRebind)
                     trialCamera.CameraAnimator.Rebind();
 
-                trialCamera.TriggerAnimation(tCAD.GetNames()[camAnimIdx]);
+                trialCamera.TriggerAnimation(tCAD.AnimationNames[camAnimIdx]);
             }
         }
     }

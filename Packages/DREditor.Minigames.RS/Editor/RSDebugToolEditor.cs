@@ -60,7 +60,7 @@ namespace DREditor.Minigames.RS.Editor
             if (panel == null)
                 return;
 
-            panel.CamAnimIdx = UnityEngine.Random.Range(0, cameraAnimDatabase.anims.Count);
+            panel.CamAnimIdx = UnityEngine.Random.Range(0, cameraAnimDatabase.Animations.Count);
 
             RandomizeMultiPanelAnims(panel);
         }
@@ -73,7 +73,7 @@ namespace DREditor.Minigames.RS.Editor
         {
             foreach (var multiPanel in panel.multiPanels)
                 if (multiPanel != null)
-                    multiPanel.CamAnimIdx = UnityEngine.Random.Range(0, cameraAnimDatabase.anims.Count);
+                    multiPanel.CamAnimIdx = UnityEngine.Random.Range(0, cameraAnimDatabase.Animations.Count);
         }
 
         /// <inheritdoc/>

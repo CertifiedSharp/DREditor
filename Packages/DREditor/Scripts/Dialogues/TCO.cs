@@ -4,23 +4,23 @@ using UnityEngine;
 namespace DREditor.Dialogues
 {
     /// <summary>
-    ///
+    /// Data class for default trial camera override data.
     /// </summary>
     [System.Serializable]
     public class TCO : ITCOData
     {
         /// <summary>
-        /// 
+        /// The seat value the camera is focused on.
         /// </summary>
         [SerializeField] protected float seatFocus;
 
         /// <summary>
-        /// 
+        /// The height offset of the trial camera.
         /// </summary>
         [SerializeField] protected float height;
 
         /// <summary>
-        /// 
+        /// The seat radius for calculating the angle that a seat focus looks at if the radius is locked.
         /// </summary>
         [SerializeField] protected float distance;
 
@@ -39,11 +39,11 @@ namespace DREditor.Dialogues
 
         public TCO(float s, float h, float d)
         {
-            SeatFocus = s;
+            seatFocus = s;
 
-            Height = h;
+            height = h;
 
-            Distance = d;
+            distance = d;
         }
     }
 }

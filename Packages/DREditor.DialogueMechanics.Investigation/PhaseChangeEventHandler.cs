@@ -103,9 +103,6 @@ namespace DREditor.DialogueMechanics.Investigation
         protected IUIVisibility roomLoadPhaseTransitionUI = null;
 
 
-        /// <summary>
-        ///
-        /// </summary>
         protected override void Start()
         {
             base.Start();

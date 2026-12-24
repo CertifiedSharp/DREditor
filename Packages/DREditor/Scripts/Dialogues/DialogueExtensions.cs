@@ -5,15 +5,15 @@ using System.Collections.Generic;
 namespace DREditor.Dialogues
 {
     /// <summary>
-    ///
+    /// Additional extensions to help in handling dialogue.
     /// </summary>
     public static class DialogueExtensions
     {
         /// <summary>
-        ///
+        /// Retrieves a list of unique characters found in the dialogue.
         /// </summary>
-        /// <param name="dialogue"></param>
-        /// <returns></returns>
+        /// <param name="dialogue">The dialogue being scanned.</param>
+        /// <returns>List of unique characters found in the dialogue.</returns>
         public static List<Character> GetCharactersInDialogue(this Dialogue dialogue)
         {
             List<Character> characters = new();
@@ -24,12 +24,12 @@ namespace DREditor.Dialogues
         }
 
         /// <summary>
-        ///
+        /// Updates a sent list to fill with unique characters found in a dialogue asset.
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="characters"></param>
-        /// <param name="dialogue"></param>
-        static void ScanCharactersInDialogue<T>(List<Character> characters, DialogueBase<T> dialogue)
+        /// <typeparam name="T">The target type of line being held by the dialogue.</typeparam>
+        /// <param name="characters">List of unique characters to update.</param>
+        /// <param name="dialogue">The dialogue being scanned.</param>
+        private static void ScanCharactersInDialogue<T>(List<Character> characters, DialogueBase<T> dialogue)
             where T : Line
         {
             foreach (Line line in dialogue.Lines)
@@ -44,12 +44,12 @@ namespace DREditor.Dialogues
         }
 
         /// <summary>
-        /// 
+        /// Checks whether a dialogue is a dialogue base containing lines of type <typeparamref name="T"/> and if so outputs it.
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="dialogue"></param>
-        /// <param name="result"></param>
-        /// <returns></returns>
+        /// <typeparam name="T">The target type of line being held by the dialogue.</typeparam>
+        /// <param name="dialogue">The dialogue being evaluated and casted.</param>
+        /// <param name="result">The dialogue core as a dialogue base containing lines of type <typeparamref name="T"/>.</param>
+        /// <returns>True if the dialogue is that kind of dialogue base.</returns>
         public static bool IsValid<T>(this DialogueCore dialogue, out DialogueBase<T> result)
         {
             result = null;

@@ -1,5 +1,5 @@
 ﻿//Author: Happy30
-//Edited by: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
+//Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using DREditor.Characters;
 using DREditor.Dialogues.Events;
 using DREditor.EventObjects;

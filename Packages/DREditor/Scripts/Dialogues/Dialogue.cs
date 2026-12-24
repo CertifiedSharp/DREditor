@@ -84,6 +84,17 @@ namespace DREditor.Dialogues
 #if UNITY_EDITOR
         protected override void ConvertEndEventInstances()
         {
+            AddExistingChoices();
+
+            AddExistingEvent(StartInvestigation);
+
+            AddExistingEvent(EndEvent);
+
+            base.ConvertEndEventInstances();
+        }
+
+        protected virtual void AddExistingChoices()
+        {
             if (Choices != null && Choices.Count > 0)
             {
                 var choiceEvent = new ChoiceEvent();
@@ -94,12 +105,6 @@ namespace DREditor.Dialogues
 
                 EndEvents.Add(choiceEvent);
             }
-
-            AddExistingEvent(StartInvestigation);
-
-            AddExistingEvent(EndEvent);
-
-            base.ConvertEndEventInstances();
         }
 
         protected override void ClearOldEndEvents()

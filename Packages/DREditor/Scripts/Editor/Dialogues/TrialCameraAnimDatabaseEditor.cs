@@ -25,16 +25,15 @@ namespace DREditor.Editor.Dialogues
             EditHeader();
             
 
-            if (cdb.anims == null)
+            if (cdb.Animations == null)
             {
                 return;
             }
-            if (cdb.animNames.Count != cdb.anims.Count)
+            if (cdb.AnimationNames.Count != cdb.Animations.Count)
             {
-                foreach (AnimationClip clip in cdb.anims)
+                foreach (AnimationClip clip in cdb.Animations)
                 {
-                    cdb.animNames.Add(clip.name);
-                    cdb.animValues.Add(false);
+                    cdb.AnimationNames.Add(clip.name);
                 }
             }
             EditVFXs();
@@ -43,15 +42,12 @@ namespace DREditor.Editor.Dialogues
         private void EditHeader()
         {
             HandyFields.Label("Trial Camera Animation Database");
+
             EditorGUILayout.Space(30);
 
             using (new EditorGUILayout.HorizontalScope())
                 DisplayAnimatorController();
 
-            //if (GUILayout.Button("Refresh Animator Controller"))
-            //{
-            //    RecreateAnimatorController();
-            //}
             EditorGUILayout.Space(30);
         }
 
@@ -59,20 +55,20 @@ namespace DREditor.Editor.Dialogues
         {
             HandyFields.Label("Trial Camera Animator Controller");
 
-            cdb.SetController(HandyFields.UnityField(cdb.controller, 200, 20));
+            cdb.Controller = HandyFields.UnityField(cdb.Controller, 200, 20);
 
-            if (cdb.controller != null && GUILayout.Button("Import Animation Clips") &&
+            if (cdb.Controller != null && GUILayout.Button("Import Animation Clips") &&
                 ConfirmResetClips())
             {
-                cdb.ClearAll();
+                ClearAll();
 
-                foreach (var clip in cdb.controller.animationClips)
-                    cdb.Add(clip);
+                foreach (var clip in cdb.Controller.animationClips)
+                    Add(clip);
             }
         }
 
         protected virtual bool ConfirmResetClips() =>
-            cdb.anims.Count == 0 ||
+            cdb.Animations.Count == 0 ||
             EditorUtility.DisplayDialog("Reset Database", 
                 "ALERT: \nThis will reset bindings and can potentially mess up currently assigned camera animations on ALL trial dialogues, " +
                 "\nare you sure?", 
@@ -82,15 +78,15 @@ namespace DREditor.Editor.Dialogues
         {
             if (GUILayout.Button("Add New Camera Animation"))
             {
-                cdb.Add();
+                Add();
             }
         }
         private void EditVFXs()
         {
-            for (int i = 0; i < cdb.anims.Count; i++)
+            for (int i = 0; i < cdb.Animations.Count; i++)
             {
-                var camAnim = cdb.anims[i];
-                if (camAnim == null && cdb.animNames[i] == "")
+                var camAnim = cdb.Animations[i];
+                if (camAnim == null && cdb.AnimationNames[i] == "")
                 {
                     continue;
                 }
@@ -103,100 +99,46 @@ namespace DREditor.Editor.Dialogues
         }
         private void EditAnim(AnimationClip camAnim, int idx)
         {
-            GUIStyle expr = new GUIStyle();
+            GUIStyle expr = new();
+
             EditorGUILayout.LabelField(GUIContent.none, expr, GUILayout.Width(100), GUILayout.Height(25));
 
             using (new EditorGUILayout.HorizontalScope("Box"))
             {
-                var bigLabelStyle = new GUIStyle()
-                {
-                    fontSize = 25,
-                    fontStyle = FontStyle.Bold
-                };
-                //GUILayout.Label(camAnim.animClip.name, bigLabelStyle);
+                cdb.Animations[idx] = HandyFields.UnityField(camAnim, 170, 20);
 
-                //GUILayout.FlexibleSpace();
-                
+                if (cdb.Animations[idx] != null)
+                {
+                    cdb.AnimationNames[idx] = cdb.Animations[idx].name;
+                }
 
-                if (cdb.animValues[idx])
-                {
-                    cdb.animNames[idx] = EditorGUILayout.TextField(cdb.animNames[idx], GUILayout.Width(170));
-                }
-                else
-                {
-                    cdb.anims[idx] = HandyFields.UnityField(camAnim, 170, 20);
-                    if(cdb.anims[idx] != null)
-                    {
-                        cdb.animNames[idx] = cdb.anims[idx].name;
-                    }
-                }
-                cdb.animValues[idx] = EditorGUILayout.Toggle(cdb.animValues[idx]);
-                
 
                 if (GUILayout.Button("Remove", GUILayout.Width(100)))
                 {
-                    cdb.anims.Remove(camAnim);
-                    cdb.animNames.Remove(cdb.animNames[idx]);
-                    cdb.animValues.Remove(cdb.animValues[idx]);
+                    cdb.Animations.Remove(camAnim);
+
+                    cdb.AnimationNames.Remove(cdb.AnimationNames[idx]);
                 }
             }
         }
-        //private AnimatorController GetAnimatorController()
-        //{
-        //    var dir = System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(cdb));
-        //    var controllerPath = System.IO.Path.Combine(dir, "animDatabaseController.controller");
-        //    var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
-        //    if (controller != null)
-        //    {
-        //        ClearAllStatesAndParameters(controller);
-        //        return controller;
-        //    }
-        //    return AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
-        //}
-        //private void RecreateAnimatorController()
-        //{
-        //    var controller = GetAnimatorController();
-        //    var rootStateMachine = controller.layers[0].stateMachine;
-        //    rootStateMachine.AddEntryTransition(rootStateMachine.AddState("New State"));
-        //    foreach (var anim in cdb.anims)
-        //    {
-        //        if (anim == null)
-        //        {
-        //            continue;
-        //        }
-        //        var animState = controller.AddMotion(anim);
-        //        controller.AddParameter(anim.name, AnimatorControllerParameterType.Trigger);
-        //        var transition = rootStateMachine.AddAnyStateTransition(animState);
-        //        transition.AddCondition(AnimatorConditionMode.If, 0, anim.name);
-        //        transition.duration = 0;
-        //    }
-        //    RefreshAnimationWindow(controller);
-        //}
-        //private void ClearAllStatesAndParameters(AnimatorController controller)
-        //{
-        //    for (int i = controller.parameters.Length - 1; i >= 0; i--)
-        //    {
-        //        controller.RemoveParameter(i);
-        //    }
-        //    var rootStateMachine = controller.layers[0].stateMachine;
-        //    for (int i = rootStateMachine.entryTransitions.Length - 1; i >= 0; i--)
-        //    {
-        //        rootStateMachine.RemoveState(rootStateMachine.entryTransitions[i].destinationState);
-        //    }
-        //    for (int i = rootStateMachine.anyStateTransitions.Length - 1; i >= 0; i--)
-        //    {
-        //        rootStateMachine.RemoveState(rootStateMachine.anyStateTransitions[i].destinationState);
-        //    }
-        //}
 
-        //private void RefreshAnimationWindow(AnimatorController controller)
-        //{
-        //    Selection.activeObject = controller;
-        //    EditorWindow.GetWindow<EditorWindow>("Animator").Close();
-        //    EditorApplication.ExecuteMenuItem("Window/Animation/Animator");
-        //    Selection.activeObject = cdb;
-        //}
+        private void ClearAll()
+        {
+            cdb.Animations.Clear();
+
+            cdb.AnimationNames.Clear();
+        }
+
+        private void Add(AnimationClip clip = null)
+        {
+            clip = clip == null ? new() : clip;
+
+            cdb.Animations.Add(clip);
+
+            cdb.AnimationNames.Add("");
+        }
+
+
     }
 }
-
 #endif

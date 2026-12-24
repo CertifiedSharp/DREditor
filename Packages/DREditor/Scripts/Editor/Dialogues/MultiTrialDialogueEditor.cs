@@ -224,7 +224,7 @@ namespace DREditor.Editor.Dialogues
             {
                 GUILayout.Label("Cam:", GUILayout.Width(40));
                 currLine.CamAnimIdx = EditorGUILayout.IntPopup(currLine.camAnimIdx,
-                    cameraAnimDatabase.GetNames().ToArray(), ContainerUtil.Iota(cameraAnimDatabase.anims.Count));
+                    cameraAnimDatabase.AnimationNames.ToArray(), ContainerUtil.Iota(cameraAnimDatabase.Animations.Count));
             }
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -262,7 +262,7 @@ namespace DREditor.Editor.Dialogues
                 {
                     cam.ApplyOverrides(line.Co.Height, line.Co.Distance, line.Co.SeatFocus, false);
                 }
-                List<string> names = cameraAnimDatabase.GetNames();
+                List<string> names = cameraAnimDatabase.AnimationNames;
                 cam.TriggerAnimation(names[line.camAnimIdx]);
             }
 

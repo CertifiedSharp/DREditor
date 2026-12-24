@@ -55,11 +55,11 @@ namespace DREditor.Dialogues
         /// <summary>
         /// The indexes of the desired flags to be checked that must be true.
         /// </summary>
-        public virtual List<int> Flags { get => flags; set => flags = value; }
+        public virtual List<int> Flags { get => flags; }
 
         /// <summary>
         /// The indexes of the desired flags to be checked that must be false.
         /// </summary>
-        public virtual List<int> FalseFlags { get => falseFlags; set => falseFlags = value; }
+        public virtual List<int> FalseFlags { get => falseFlags; }
     }
 }
