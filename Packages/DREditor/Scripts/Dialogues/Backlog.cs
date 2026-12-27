@@ -2,117 +2,57 @@
 //Rework Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For DREditor
 using System.Collections.Generic;
 using UnityEngine;
-using DREditor.Characters;
-using System;
+using UnityEngine.Serialization;
 
 namespace DREditor.Dialogues
 {
+    /// <summary>
+    /// Scriptable Object that manages the queue of backlog lines during gameplay.
+    /// </summary>
     [System.Serializable]
     [CreateAssetMenu(menuName = "DREditor/Dialogues/Backlog File", fileName = "New Backlog File")]
     public class Backlog : ScriptableObject
     {
-        [Tooltip("")]
-        public int Capacity = 50;
+        /// <summary>
+        /// The total amount of lines the backlog can contain.
+        /// </summary>
+        [Header("Scriptable Object that manages the queue of backlog lines during gameplay.")]
+        [Divider]
+        [Tooltip("The total amount of lines the backlog can contain.")]
+        [FormerlySerializedAs("Capacity")]
+        [SerializeField] protected int capacity = 50;
 
-        public Queue<BacklogLines> Lines = new();
 
-        public virtual BacklogLines[] GetLinesArray() => Lines.ToArray();
+        /// <summary>
+        /// The collection queue of dialogue lines previously spoken in gameplay.
+        /// </summary>
+        [SerializeField] protected Queue<BacklogLineBase> lines = new();
 
-        public void AddLine(Character charfile, string text, int aliasNum, Color color, string voice = null)
+
+        /// <summary>
+        /// The total amount of lines the backlog can contain.
+        /// </summary>
+        public virtual int Capacity { get => capacity; set => capacity = value; }
+
+        /// <summary>
+        /// The collection queue of dialogue lines previously spoken in gameplay.
+        /// </summary>
+        public virtual Queue<BacklogLineBase> Lines => lines;
+
+
+        /// <summary>
+        /// Adds a line to the backlog queue if it inherits <see cref="BacklogLineBase"/>. Will ignore it otherwise.
+        /// </summary>
+        /// <param name="potentialLine">The backlog line assumed to be inheriting <see cref="BacklogLineBase"/>.</param>
+        public virtual void AddLine(object potentialLine)
         {
-            BacklogLines _backline = new(
-                charfile,
-                text,
-                aliasNum,
-                voice,
-                color
-                );
+            if (potentialLine is not BacklogLineBase line)
+                return;
 
-            Lines.Enqueue(_backline);
+            Lines.Enqueue(line);
 
             if (Lines.Count >= Capacity)
                 Lines.Dequeue();
-        }
-
-        public BacklogData Save()
-        {
-            BacklogData data = new();
-
-            data.SetLines(Lines.ToArray());
-
-            return data;
-        }
-
-        public virtual void CreateDebugBacklogLines()
-        {
-            Lines.Clear();
-
-            for (int i = 0; i < Capacity; i++)
-            {
-                BacklogLines line = new ("Tutorial", "Backlog Line: " + i);
-
-                Lines.Enqueue(line);
-            }
-        }
-
-        public void Load(BacklogData data)
-        {
-            try
-            {
-                Lines.Clear();
-
-                foreach (BacklogLines l in data.Lines)
-                {
-                    Lines.Enqueue(l);
-                }
-            }
-            catch (Exception e)
-            {
-                UnityEngine.Debug.LogWarning("WARNING!: The Game could not load Backlog data due to: " + e.ToString());
-            }
-        }
-    }
-
-    [System.Serializable]
-    public class BacklogData
-    {
-        public BacklogLines[] Lines;
-
-        public void SetLines(BacklogLines[] Lines) => this.Lines = Lines;
-    }
-
-    [System.Serializable]
-    public class BacklogLines
-    {
-        public string Text;
-        public string CharFirstName;
-        public int AliasNum = -1;
-        public Character Charfile;
-        public string Voice;
-        public Color color = Color.white;
-
-        public Color Color { get => color; set => color = value; }
-
-
-        public BacklogLines() { }
-
-        public BacklogLines(string CharFirstName, string Text)
-        {
-            this.CharFirstName = CharFirstName;
-
-            this.Text = Text;
-        }
-
-        public BacklogLines(Character Charfile, string text, 
-            int AliasNum, string Voice, Color Color) : this(Charfile != null ? Charfile.FirstName : "", text)
-        {
-            this.AliasNum = AliasNum;
-
-            this.Charfile = Charfile;
-
-            this.Voice = Voice;
-
-            this.Color = Color;
         }
     }
 }

@@ -110,21 +110,24 @@ namespace DREditor.Backlogging
         
         /// <inheritdoc/>
         public virtual void UpdateSlot(int globalIndex, bool selected)
-            => UpdateBacklogSlot(backlog.Lines.ToArray().Reverse().ToArray()[globalIndex], selected);
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="entry"></param>
-        /// <param name="localSelected"></param>
-        protected virtual void UpdateBacklogSlot(BacklogLines entry, bool localSelected)
         {
+            if (backlog.Lines.ToArray().Reverse().ToArray()[globalIndex] is not BacklogLine entry)
+            {
+                UnityEngine.Debug.LogWarning("ALERT: WAS NOT BACK LOG Line");
+
+                return;
+            }
+
             Character character = characterDatabase.GetCharacter(entry.CharFirstName);
 
             if (character == null)
-                return;
+            {
+                UnityEngine.Debug.LogWarning("ALERT: FAILED TO GET CHAR");
 
-            EvaluateMugshot(character, localSelected, entry.AliasNum);
+                return;
+            }
+
+            EvaluateMugshot(character, selected, entry.AliasNum);
 
             nameplate.gameObject.SetActive(true);
 
@@ -132,7 +135,7 @@ namespace DREditor.Backlogging
                 ? characterDatabase.GetCharacter(entry.CharFirstName).Aliases[entry.AliasNum].Nameplate
                 : characterDatabase.GetCharacter(entry.CharFirstName).Nameplate;
 
-            overlayImage.sprite = localSelected ? overlayOn : overlayOff;
+            overlayImage.sprite = selected ? overlayOn : overlayOff;
 
             backlogText.text = entry.Text;
 

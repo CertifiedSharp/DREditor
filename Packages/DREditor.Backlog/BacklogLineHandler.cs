@@ -31,9 +31,8 @@ namespace DREditor.Backlogging
         /// </summary>
         /// <param name="currentLine"></param>
         /// <returns></returns>
-        protected virtual BacklogLines CreateBacklogLine(Line currentLine) =>
-            new(
-                currentLine.Speaker,
+        protected virtual BacklogLine CreateBacklogLine(Line currentLine) =>
+            new(currentLine.Speaker != null ? currentLine.Speaker.FirstName : "",
                 ServiceLocator.GetService<ITextDisplayerHandler>()?.GetTextBox().text,
                 currentLine.AliasNumber - 1,
 #if FMOD_UNITY

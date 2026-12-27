@@ -133,14 +133,23 @@ namespace DREditor.Backlogging
             base.Start();
 
             if (debugMode)
-            {
-                hasMenuAccess.Value = true;
+                GenerateDebugBacklog();
+        }
 
-                backlog.CreateDebugBacklogLines();
+        /// <summary>
+        /// 
+        /// </summary>
+        protected virtual void GenerateDebugBacklog()
+        {
+            hasMenuAccess.Value = true;
 
-                UnityEngine.Debug.LogWarning($"ALERT: {nameof(BacklogUI)} is currently in debug mode! " +
-                    $"Please ensure that it is turned off when you are no longer debugging!");
-            }
+            backlog.Lines.Clear();
+
+            for (int i = 0; i < backlog.Capacity; i++)
+                backlog.Lines.Enqueue(new BacklogLine("Tutorial", "Backlog Line: " + i));
+
+            UnityEngine.Debug.LogWarning($"ALERT: {nameof(BacklogUI)} is currently in debug mode! " +
+                $"Please ensure that it is turned off when you are no longer debugging!");
         }
 
         /// <inheritdoc/>
@@ -277,7 +286,6 @@ namespace DREditor.Backlogging
         /// <summary>
         ///
         /// </summary>
-        /// <returns></returns>
         protected virtual IEnumerator HideProcess()
         {
             if (visibilityComponent != null)
@@ -307,7 +315,8 @@ namespace DREditor.Backlogging
             if (lineCount == 0)
                 return;
 
-            BacklogLines entry = backlog.Lines.ToArray().Reverse().ToArray()[selectedSlotIndex];
+            if (backlog.Lines.ToArray().Reverse().ToArray()[selectedSlotIndex] is not BacklogLine entry)
+                return;
 
             if (entry.Voice == null || entry.Voice == string.Empty || !canPlayVoiceline)
                 return;
@@ -322,7 +331,6 @@ namespace DREditor.Backlogging
         /// <summary>
         ///
         /// </summary>
-        /// <returns></returns>
         protected virtual IEnumerator VoiceLineCooldown()
         {
             yield return new WaitForSecondsRealtime(voicelineCooldown);

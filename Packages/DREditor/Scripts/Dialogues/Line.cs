@@ -282,7 +282,7 @@ namespace DREditor.Dialogues
         
         public Line(string text) => this.text = text;
 
-        public Line(Character Speaker, int SpeakerNumber, string Text) : base(Speaker, SpeakerNumber) => this.Text = Text;
+        public Line(Character Speaker, int SpeakerNumber, string text) : base(Speaker, SpeakerNumber) => this.text = text;
 
         public Line(Character Speaker, int SpeakerNumber, Expression Expression, int ExpressionNumber) :
             base(Speaker, SpeakerNumber, Expression, ExpressionNumber) { }

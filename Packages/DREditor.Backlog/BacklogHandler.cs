@@ -1,6 +1,7 @@
 //Author: Benjamin "Sweden" Jillson : Discord: sweden_gaming For Project Eden's Garden
 using DREditor.Dialogues;
 using DREditor.Saving;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,28 +27,34 @@ namespace DREditor.Backlogging
 
 
         /// <inheritdoc/>
-        public override object[] GetBacklogLines() => backlog.GetLinesArray();
+        public override object[] GetBacklogLines() => backlog.Lines.ToArray();
 
         /// <inheritdoc/>
         public override void ClearLines() => backlog.Lines.Clear();
 
         /// <inheritdoc/>
-        public override void AddLine(object o = null)
+        public override void AddLine(object o = null) => backlog.AddLine(o);
+
+        /// <inheritdoc/>
+        public virtual void Save(Dictionary<string, object> saveData) => 
+            saveData.Set(dataSaveKey, new BacklogData(backlog.Lines.ToArray()));
+
+        /// <inheritdoc/>
+        public virtual void Load(Dictionary<string, object> saveDatas)
         {
-            if (o != null && o is BacklogLines line)
-                backlog.AddLine(line.Charfile, line.Text, line.AliasNum, line.Color, line.Voice);
+            try
+            {
+                BacklogData data = saveDatas.Get<BacklogData>(dataSaveKey);
+
+                backlog.Lines.Clear();
+
+                foreach (var line in data.Lines)
+                    backlog.Lines.Enqueue(line);
+            }
+            catch (Exception exception)
+            {
+                UnityEngine.Debug.LogWarning("ALERT!: The Game could not load Backlog data due to: " + exception.ToString());
+            }
         }
-
-        /// <inheritdoc/>
-        public override object SaveBacklog() => backlog.Save();
-
-        /// <inheritdoc/>
-        public override void LoadBacklog(object o = null) => backlog.Load((BacklogData)o);
-
-        /// <inheritdoc/>
-        public virtual void Save(Dictionary<string, object> saveData) => saveData.Set(dataSaveKey, (BacklogData)SaveBacklog());
-
-        /// <inheritdoc/>
-        public virtual void Load(Dictionary<string, object> saveDatas) => LoadBacklog(saveDatas.Get<BacklogData>(dataSaveKey));
     }
 }

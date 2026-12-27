@@ -6,9 +6,9 @@ namespace DREditor.Saving
     /// <summary>
     ///
     /// </summary>
-    public static class CacheSerializableDictionaryEntry
+    public static class CacheSerializableAssemblies
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void CacheTypesFromRegisteredAsseblies() => SerializableDictionaryEntry.CacheTypesFromRegisteredAsseblies();
+        static void CacheTypesFromRegisteredAsseblies() => SerializableAssemblies.CacheTypesFromRegisteredAsseblies();
     }
 }

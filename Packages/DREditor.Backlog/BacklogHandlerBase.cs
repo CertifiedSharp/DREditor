@@ -74,18 +74,6 @@ namespace DREditor.Backlogging
         /// <param name="o"></param>
         public abstract void AddLine(object o = null);
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <returns></returns>
-        public abstract object SaveBacklog();
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="o"></param>
-        public abstract void LoadBacklog(object o = null);
-
 
         /// <inheritdoc/>
         public virtual void OnEventRaised() => ClearLines();
