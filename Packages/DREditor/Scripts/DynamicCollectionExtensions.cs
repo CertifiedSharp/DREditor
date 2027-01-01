@@ -107,5 +107,33 @@ namespace DREditor
         /// <param name="plus">Int added on to the count of <paramref name="values"/>.</param>
         /// <returns>The int array that counts from 0 to the count value of <paramref name="values"/>.</returns>
         public static int[] GetInts<T>(this IList<T> values, int plus = 0) => Enumerable.Range(0, values.Count + plus).ToArray();
+
+        /// <summary>
+        /// Checks whether the type inherits <typeparamref name="T"/>.
+        /// </summary>
+        /// <typeparam name="T">The base class type <paramref name="type"/> must inherit.</typeparam>
+        /// <param name="type">The type to evaluate.</param>
+        /// <returns>True if the type inherits <typeparamref name="T"/>.</returns>
+        public static bool Inherits<T>(this System.Type type) => typeof(T).IsAssignableFrom(type);
+
+        /// <summary>
+        /// Checks whether the type is an array or list.
+        /// </summary>
+        /// <param name="type">The type to evaluate.</param>
+        /// <returns>True if the type is an array or list.</returns>
+        public static bool IsCollection(this System.Type type) => 
+            type.IsArray ||
+            type.IsGenericType && type.GetGenericTypeDefinition() == typeof(List<>);
+
+        /// <summary>
+        /// Checks whether the type is simple/primitive.
+        /// </summary>
+        /// <param name="type">The type to evaluate.</param>
+        /// <returns>Checks whether the type is simple/primitive.</returns>
+        public static bool IsSimple(this System.Type type) =>
+            type == typeof(int) || 
+            type == typeof(float) || 
+            type == typeof(string) || 
+            type == typeof(bool);
     }
 }

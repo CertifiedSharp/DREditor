@@ -267,7 +267,7 @@ namespace DREditor.Minigames
                     "REPORT: There was no original service.");
             else if (!ServiceLocator.HasService<IDialogueManager>(out var currentManager) || currentManager == manager)
                 RestoreOriginalManager();
-            else if (!ReferenceEquals(currentManager, originalManager))
+            else if (!ReferenceEquals(currentManager, originalManager) && gameObject.activeSelf)
                 StartCoroutine(QueueRestoringManagerRoutine());
             else
                 UnityEngine.Debug.Log($"{gameObject.name} " +
